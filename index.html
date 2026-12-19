@@ -1576,31 +1576,13 @@
 
         <div id="auth-msg" class="auth-msg"></div>
 
-        <div id="form-login">
-          <div class="field-group">
-            <label for="login-email">Địa chỉ Gmail</label>
-            <input type="email" id="login-email" class="input-box" placeholder="dnhi1805@gmail.com hoặc mrtombin1@gmail.com" />
-          </div>
-
-          <div class="field-group">
-            <label for="login-password">Mật khẩu</label>
-            <div class="pw-wrap">
-              <input type="password" id="login-password" class="input-box" placeholder="Nhập mật khẩu..." />
-              <button type="button" class="pw-toggle" onclick="togglePw('login-password', this)">👁️</button>
-            </div>
-          </div>
-
-          <button type="button" class="btn-main" onclick="handleLoginSubmit()">Đăng nhập vào app →</button>
+        <div id="quick-members-section" style="margin-top: 4px;">
+          <div id="quick-members-list"></div>
         </div>
 
         <button type="button" class="btn-google" onclick="handleGoogleCloudLogin()">
           <span>🔐</span> Đăng nhập Google để đồng bộ Firestore
         </button>
-
-        <div id="quick-members-section" style="display: none;">
-          <div class="quick-divider"><span>Hoặc chọn nhanh tài khoản đã lưu</span></div>
-          <div id="quick-members-list"></div>
-        </div>
       </div>
     </div>
 
@@ -2732,7 +2714,6 @@
       const members = loadMembers();
       const sec = document.getElementById('quick-members-section');
       const list = document.getElementById('quick-members-list');
-      if (!members.length) { sec.style.display = 'none'; return; }
       sec.style.display = 'block';
       list.innerHTML = '';
       members.forEach((m, i) => {
