@@ -4952,5 +4952,59 @@
       }
     });
   </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB5d2ij3qTyjgjFrXAl2zLCb2431VBY-MM",
+    authDomain: "tn-wallet-9549f.firebaseapp.com",
+    projectId: "tn-wallet-9549f",
+    storageBucket: "tn-wallet-9549f.firebasestorage.app",
+    messagingSenderId: "303032762408",
+    appId: "1:303032762408:web:023b1abdb45ef92370751d",
+    measurementId: "G-CDS01E5TL3"
+  };
+
+  // Khởi tạo Firebase, Auth và Firestore
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  // Trỏ tới 1 document chung duy nhất cho 2 người
+  const sharedWalletRef = doc(db, "wallets", "tn-shared");
+
+  // Gắn ra window để các hàm sẵn có trong file HTML của bạn gọi được
+  window.tnFirebase = {
+    auth,
+    db,
+    loginGoogle: () => signInWithPopup(auth, provider),
+    saveSharedData: (data) => setDoc(sharedWalletRef, data, { merge: true }),
+    listenSharedData: (callback) => {
+      onSnapshot(sharedWalletRef, (snap) => {
+        if (snap.exists()) callback(snap.data());
+      });
+    }
+  };
+
+  // Tự động theo dõi trạng thái đăng nhập
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log("Đã đăng nhập:", user.email);
+    }
+  });
+</script>
 </body>
 </html>
