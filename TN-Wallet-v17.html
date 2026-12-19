@@ -1,0 +1,4721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>T&N Wallet – Một chiếc ví nhỏ cho những tương lai lớn</title>
+  <style>
+    :root {
+      --bg-outer: #e2e8f0;
+      --bg-app: #f3f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --pink: #ec4899;
+      --dark-card: #1e2022;
+      --app-max-w: 440px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    body {
+      background: var(--bg-outer);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    input, button, select, textarea {
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .phone-shell {
+      width: 100%;
+      max-width: var(--app-max-w);
+      min-height: 100vh;
+      background: var(--bg-app);
+      position: relative;
+      box-shadow: 0 0 36px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== MÀN HÌNH ĐĂNG NHẬP ==================== */
+    #login-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 18px;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 55%, #fdf2f8 100%);
+    }
+
+    .login-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 26px 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      border: 1px solid #eef2f6;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .login-card h1 {
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .login-card p.desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      font-size: 15px;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-box:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-main:active {
+      opacity: 0.9;
+    }
+
+    .quick-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13.5px;
+      margin: 20px 0 12px;
+    }
+
+    .quick-divider::before,
+    .quick-divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .quick-divider span {
+      padding: 0 10px;
+    }
+
+    .member-row-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      background: #ffffff;
+      margin-bottom: 9px;
+    }
+
+    .member-row-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 1;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 16px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ==================== MÀN HÌNH CHÍNH ==================== */
+    #app-screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding-bottom: 76px;
+    }
+
+    .mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(243, 245, 249, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+    }
+
+    .header-user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-user-text {
+      min-width: 0;
+    }
+
+    .header-user-text h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-user-text span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .month-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 11px;
+      padding: 6px 8px;
+    }
+
+    .month-chip input[type="month"] {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      width: 118px;
+    }
+
+    .gear-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .tab-content {
+      padding: 12px 14px 16px;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      width: 100%;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .m-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      border: 1px solid #edf2f7;
+    }
+
+    /* Thẻ đen Thu nhập tháng */
+    .dark-income-box {
+      background: var(--dark-card);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    .dark-income-box .lbl {
+      font-size: 12px;
+      color: #a1a1aa;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .dark-income-box .big-num {
+      font-size: 29px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .dark-split {
+      background: #2b2d30;
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .dark-split > div:first-child {
+      border-right: 1px solid #3f3f46;
+      padding-right: 8px;
+    }
+
+    .dark-split .s-name {
+      font-size: 12.5px;
+      color: #d4d4d8;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dark-split .s-amt {
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    /* Nút chỉnh sửa mốc cơ bản */
+    .base-edit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Thẻ xanh Quỹ TK */
+    .blue-fund-hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+    }
+
+    .blue-fund-hero .lbl {
+      font-size: 12px;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 6px;
+    }
+
+    .blue-fund-hero .big-num {
+      font-size: 29px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .blue-split {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .blue-split .s-name {
+      font-size: 12.5px;
+      opacity: 0.92;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .blue-split .s-amt {
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .inline-edit-badge {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* Thẻ Tiết kiệm bổ sung đồng bộ với các thẻ quỹ tiết kiệm */
+    .extra-save-banner {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 14px 14px 16px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #edf2f7;
+      border-left: 4px solid #10b981;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .extra-save-banner .es-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .extra-save-banner .es-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .extra-save-banner .es-val {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .extra-save-banner .es-val small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .extra-save-banner .es-val strong {
+      font-size: 15.5px;
+      color: #059669;
+    }
+
+    /* Card từng quỹ có viền màu bên trái */
+    .fund-item-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 14px 14px 16px;
+      margin-bottom: 10px;
+      border: 1px solid #edf2f7;
+      border-left: 4px solid #2563eb;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .fund-item-card.green { border-left-color: #10b981; }
+    .fund-item-card.amber { border-left-color: #f59e0b; }
+    .fund-item-card.purple { border-left-color: #a855f7; }
+    .fund-item-card.pink { border-left-color: #ec4899; }
+    .fund-item-card.teal { border-left-color: #14b8a6; }
+
+    .fund-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .fund-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .fund-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .fund-bal {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .fund-bal small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .fund-bal strong {
+      font-size: 15.5px;
+      color: var(--primary);
+    }
+
+    .fund-item-card.green .fund-bal strong { color: #059669; }
+    .fund-item-card.amber .fund-bal strong { color: #d97706; }
+    .fund-item-card.purple .fund-bal strong { color: #9333ea; }
+    .fund-item-card.pink .fund-bal strong { color: #db2777; }
+    .fund-item-card.teal .fund-bal strong { color: #0d9488; }
+
+    .fund-bottom-row {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Lịch sử tiết kiệm theo chu kỳ */
+    .cycle-hist-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .cycle-hist-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .cycle-hist-month {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .cycle-hist-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .cycle-hist-right {
+      text-align: right;
+    }
+
+    .cycle-hist-total {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Chi tiết 7 hạng mục chi tiêu */
+    .spend-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .spend-stat-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 13px 14px;
+      border: 1px solid #edf2f7;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .spend-stat-box .st-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .spend-stat-box .st-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .spend-stat-box .st-val.green {
+      color: var(--green);
+    }
+
+    .spend-cat-row {
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .spend-cat-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .spend-cat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .spend-cat-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .spend-cat-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .spend-cat-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .spend-cat-spent {
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .spend-cat-rem {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .spend-cat-rem.over {
+      color: #dc2626;
+    }
+
+    /* Lịch sử giao dịch theo ngày trong tab Chi tiêu */
+    .tx-day-group {
+      margin-bottom: 14px;
+    }
+
+    .tx-day-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .tx-day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px 11px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .tx-day-header .day-sum {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .tx-item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .tx-item-card:last-child {
+      border-bottom: none;
+    }
+
+    .payer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+
+    .payer-pill.p2 {
+      background: #fdf2f8;
+      color: #be185d;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+      white-space: nowrap;
+    }
+
+    .badge.amber { background: #fef3c7; color: #b45309; }
+    .badge.purple { background: #f3e8ff; color: #7e22ce; }
+    .badge.blue { background: #eff6ff; color: #2563eb; }
+
+    .mini-btn {
+      border: 1px solid #dbeafe;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn.ghost {
+      border-color: var(--border);
+      background: #ffffff;
+      color: #334155;
+    }
+
+    .mini-btn.danger {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .notif-bell-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      width: calc(100% - 28px);
+      max-width: 412px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 11px 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      z-index: 200;
+      font-size: 13.5px;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.25s ease;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .withdraw-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .withdraw-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .prog-block {
+      margin-bottom: 12px;
+    }
+
+    .prog-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .prog-track {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .line-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      padding: 5px 0;
+      color: #334155;
+    }
+
+    .line-item.sub {
+      padding-left: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .thin-divider {
+      border-top: 1px solid #f1f5f9;
+      margin: 8px 0;
+    }
+
+    /* Thu & Thưởng input rows */
+    .salary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .salary-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .salary-member {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .salary-member-info {
+      min-width: 0;
+    }
+
+    .salary-member-info .name {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .salary-member-info .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .num-input {
+      width: 132px;
+      flex-shrink: 0;
+      text-align: right;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .num-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* ==================== TRANG IN LOVE ==================== */
+    #tab-inlove {
+      padding: 0;
+    }
+
+    .inlove-full-wrapper {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .inlove-cover {
+      width: 100%;
+      min-height: 320px;
+      background: linear-gradient(155deg, #3b82f6 0%, #6366f1 55%, #a855f7 100%);
+      background-size: cover;
+      background-position: center;
+      padding: 16px 14px 34px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .inlove-actions {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .inlove-circle {
+      width: 192px;
+      height: 192px;
+      border-radius: 50%;
+      border: 6px solid #f472b6;
+      box-shadow: 0 0 24px rgba(244, 114, 182, 0.45);
+      background: rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 12px 0 6px;
+    }
+
+    .inlove-circle .top-lbl {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .inlove-circle .day-num {
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.08;
+      margin: 3px 0;
+    }
+
+    .inlove-circle .since-pill {
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 5px;
+    }
+
+    .inlove-bottom-sheet {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      margin-top: -20px;
+      padding: 20px 14px 22px;
+    }
+
+    .couple-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .couple-person {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .couple-av {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid #f472b6;
+      background: #fdf2f8;
+      color: #ec4899;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .couple-av.p2 {
+      border-color: #60a5fa;
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .couple-av img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .couple-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .couple-badges {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .c-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #db2777;
+    }
+
+    .c-tag.blue { background: #dbeafe; color: #2563eb; }
+    .c-tag.orange { background: #ffedd5; color: #ea580c; }
+
+    .couple-heart {
+      text-align: center;
+      padding: 0 2px;
+    }
+
+    .couple-heart .h-ico {
+      font-size: 30px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .couple-heart .h-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .more-toggle-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .more-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .more-toggle-btn .arrow {
+      font-size: 13px;
+      transition: transform 0.2s ease;
+    }
+
+    .more-toggle-btn.expanded .arrow {
+      transform: rotate(180deg);
+    }
+
+    .special-days-section {
+      display: none;
+      padding: 4px 2px 10px;
+    }
+
+    .special-days-section.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .special-days-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .special-days-header .title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .special-days-header .sort-lbl {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ec4899;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .special-event-card {
+      background: #ffffff;
+      border: 1px solid #edf2f7;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .ev-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ev-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .ev-info {
+      min-width: 0;
+    }
+
+    .ev-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ev-date {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ev-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .ev-countdown-main {
+      font-size: 15px;
+      font-weight: 700;
+      color: #e11d48;
+      line-height: 1.15;
+    }
+
+    .ev-countdown-main.today {
+      color: #16a34a;
+    }
+
+    .ev-countdown-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ==================== QUY TẮC TÀI CHÍNH TRONG CÀI ĐẶT ==================== */
+    .rules-accordion-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    .rules-box-sub {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    .rules-box-sub .r-head {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .rule-num-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #ffffff;
+      border: 1px solid #edf2f7;
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .rule-num-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ==================== BOTTOM NAV ==================== */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: var(--app-max-w);
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px 8px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 3px 1px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-btn .ico {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    /* ==================== BOTTOM SHEETS ==================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .bottom-sheet-card {
+      width: 100%;
+      max-width: var(--app-max-w);
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px 26px;
+      max-height: 88vh;
+      overflow-y: auto;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .sheet-head h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 12px;
+      border-radius: 13px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .edit-row-grid {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-shell">
+    <div id="app-toast" class="toast-banner"></div>
+
+    <!-- ==================== 1. MÀN HÌNH ĐĂNG NHẬP ==================== -->
+    <div id="login-screen">
+      <div class="login-card">
+        <div class="brand-pill">💳 T&N Wallet</div>
+        <h1>Đăng nhập ví chung</h1>
+        <p class="desc">Nhập Gmail và tên hiển thị của bạn. Hồ sơ sẽ được lưu lại để những lần sau vào nhanh không cần nhập Gmail.</p>
+
+        <div class="field-group">
+          <label for="login-name">Tên hiển thị</label>
+          <input type="text" id="login-name" class="input-box" placeholder="Ví dụ: Anh Tú hoặc Nhi" />
+        </div>
+
+        <div class="field-group">
+          <label for="login-email">Địa chỉ Gmail</label>
+          <input type="email" id="login-email" class="input-box" placeholder="example@gmail.com" />
+        </div>
+
+        <button type="button" class="btn-main" onclick="handleNewLogin()">Đăng nhập vào app →</button>
+
+        <div id="quick-members-section" style="display: none;">
+          <div class="quick-divider"><span>Hoặc chọn nhanh thành viên</span></div>
+          <div id="quick-members-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 2. GIAO DIỆN ỨNG DỤNG MOBILE ==================== -->
+    <div id="app-screen">
+      <header class="mobile-header">
+        <div class="header-user">
+          <div id="header-avatar" class="avatar-sm" style="background: #f59e0b;">N</div>
+          <div class="header-user-text">
+            <h2 id="header-name">Chào, Thành viên</h2>
+            <span id="header-email">user@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="month-chip">
+            <input type="month" id="cycle-picker" onchange="onCycleChanged()" />
+          </div>
+          <button type="button" class="notif-bell-btn" title="Thông báo & Nhắc nhở" onclick="openNotificationsSheet()">
+            🔔
+            <span class="notif-dot" id="notif-unread-dot">0</span>
+          </button>
+          <button type="button" class="gear-btn" title="Cài đặt" onclick="openSettingsSheet()">⚙️</button>
+        </div>
+      </header>
+
+      <main class="tab-content">
+
+        <!-- TAB 1: TỔNG QUAN -->
+        <section id="tab-overview" class="tab-panel active">
+          <div class="dark-income-box">
+            <div id="ov-cycle-title" class="lbl">THU NHẬP THÁNG</div>
+            <div id="ov-total-income" class="big-num">0 ₫</div>
+            <div class="dark-split">
+              <div>
+                <div class="s-name" id="ov-m1-label">Thành viên 1 (0%)</div>
+                <div class="s-amt" id="ov-m1-val">0 ₫</div>
+              </div>
+              <div>
+                <div class="s-name" id="ov-m2-label">Thành viên 2 (0%)</div>
+                <div class="s-amt" id="ov-m2-val">0 ₫</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title">📊 Ngân sách & Phân bổ</div>
+              <button type="button" class="mini-btn" onclick="switchTab('income')">✏️ Nhập thu nhập</button>
+            </div>
+
+            <div class="prog-block">
+              <div class="prog-label">
+                <span id="ov-funds-ratio-lbl">🏦 Quỹ tiết kiệm</span>
+                <span id="ov-funds-amt" style="color: var(--primary);">0 ₫</span>
+              </div>
+              <div class="prog-track">
+                <div id="ov-funds-bar" class="prog-fill" style="width: 0%; background: var(--primary);"></div>
+              </div>
+            </div>
+
+            <div class="prog-block">
+              <div class="prog-label">
+                <span>🛒 Chi tiêu tháng</span>
+                <span id="ov-spend-amt" style="color: var(--amber);">0 ₫</span>
+              </div>
+              <div class="prog-track">
+                <div id="ov-spend-bar" class="prog-fill" style="width: 0%; background: var(--amber);"></div>
+              </div>
+            </div>
+
+            <div class="thin-divider"></div>
+            <div class="line-item">
+              <span>Tổng phân bổ cơ bản:</span>
+              <button type="button" class="base-edit-pill" onclick="openBaseMilestoneSheet()" title="Bấm để chỉnh sửa mốc cơ bản">
+                <span id="ov-base-total">36.000.000 ₫</span>
+                <span style="font-size: 11px;">✏️</span>
+              </button>
+            </div>
+            <div class="line-item">
+              <span>Thu nhập vượt mốc cơ bản:</span>
+              <strong id="ov-over-total" style="color: var(--green);">0 ₫</strong>
+            </div>
+            <div class="line-item sub">
+              <span>↳ Bổ sung Tiết kiệm dài hạn:</span>
+              <span id="ov-over-save" style="color: var(--primary); font-weight: 700;">0 ₫</span>
+            </div>
+            <div class="line-item sub">
+              <span>↳ Bổ sung Phòng hộ dự phòng:</span>
+              <span id="ov-over-emerg" style="color: var(--pink); font-weight: 700;">0 ₫</span>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title">📈 Tỷ trọng phân bổ thực tế</div>
+            </div>
+            <div class="line-item">
+              <span>Quỹ tiết kiệm cố định</span>
+              <span><strong id="rt-save-amt">0 ₫</strong> <span class="badge" id="rt-save-pct">0.0%</span></span>
+            </div>
+            <div class="line-item">
+              <span>Chi tiêu tháng</span>
+              <span><strong id="rt-spend-amt">0 ₫</strong> <span class="badge amber" id="rt-spend-pct">0.0%</span></span>
+            </div>
+            <div class="line-item">
+              <span>Tiết kiệm bổ sung</span>
+              <span><strong id="rt-exsave-amt">0 ₫</strong> <span class="badge" id="rt-exsave-pct">0.0%</span></span>
+            </div>
+            <div class="line-item">
+              <span>Phòng hộ bổ sung</span>
+              <span><strong id="rt-exemerg-amt">0 ₫</strong> <span class="badge purple" id="rt-exemerg-pct">0.0%</span></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: QUỸ TK -->
+        <section id="tab-funds" class="tab-panel">
+          <div class="blue-fund-hero">
+            <div class="lbl">TỔNG SỐ DƯ HIỆN TẠI</div>
+            <div class="big-num" id="funds-total-balance">0 ₫</div>
+            <div class="blue-split">
+              <div>
+                <div class="s-name">
+                  <span>Ngân sách quỹ/tháng</span>
+                  <button type="button" class="inline-edit-badge" onclick="openEditFundMonthlyBudgetSheet()" title="Sửa ngân sách quỹ/tháng">✏️</button>
+                </div>
+                <div class="s-amt" id="funds-monthly-target">0 ₫</div>
+              </div>
+              <div>
+                <div class="s-name">Đã nạp thực tế</div>
+                <div class="s-amt" id="funds-actual-deposited">0 ₫</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec-head" style="flex-wrap: wrap;">
+            <div class="sec-title">Danh sách quỹ tiết kiệm</div>
+            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+              <button type="button" class="mini-btn ghost" onclick="openEditFundsSheet()" title="Chỉnh sửa danh sách quỹ" style="padding: 6px 9px;">✏️</button>
+              <button type="button" class="mini-btn danger" onclick="openWithdrawFundSheet()">- Rút quỹ</button>
+              <button type="button" class="mini-btn" onclick="depositFullMonth()">+ Nạp đủ tháng</button>
+            </div>
+          </div>
+
+          <div id="funds-cards-container"></div>
+
+          <!-- Tiết kiệm bổ sung hiện DƯỚI danh sách quỹ tiết kiệm -->
+          <div class="extra-save-banner">
+            <div>
+              <div class="es-title">Tiết kiệm bổ sung</div>
+              <div class="es-sub">Trích từ phần thu nhập vượt mốc cơ bản trong chu kỳ</div>
+            </div>
+            <div class="es-val">
+              <small>Số tiền chu kỳ</small>
+              <strong id="funds-extra-saving-val">0 ₫</strong>
+            </div>
+          </div>
+
+          <!-- Lịch sử rút quỹ tiết kiệm -->
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title">💸 Lịch sử rút quỹ</div>
+              <span class="badge amber" id="withdraw-count-badge">0 lần rút</span>
+            </div>
+            <div id="funds-withdraw-history-list"></div>
+          </div>
+
+          <!-- Lịch sử tiết kiệm theo chu kỳ (đã bỏ chữ "2 chu kỳ gần nhất") -->
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title">🗓️ Lịch sử tiết kiệm theo chu kỳ</div>
+            </div>
+            <div id="funds-cycle-history-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: CHI TIÊU & LỊCH SỬ GIAO DỊCH THEO NGÀY -->
+        <section id="tab-spending" class="tab-panel">
+          <div class="spend-top-grid">
+            <div class="spend-stat-box">
+              <div class="st-lbl" style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+                <span>Tổng ngân sách tháng</span>
+                <button type="button" onclick="openEditTotalSpendBudgetSheet()" title="Chỉnh sửa tổng ngân sách tháng" style="border:1px solid #bfdbfe; background:#eff6ff; color:#2563eb; border-radius:7px; padding:1px 6px; font-size:11px; font-weight:700; cursor:pointer;">✏️</button>
+              </div>
+              <div class="st-val" id="sp-total-budget">16.000.000 ₫</div>
+            </div>
+            <div class="spend-stat-box">
+              <div class="st-lbl">Đã chi / Còn lại</div>
+              <div class="st-val green" id="sp-remaining-total">Còn 16.000.000 ₫</div>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title" id="sp-cat-heading">🛒 Chi tiết 7 hạng mục chi tiêu</div>
+              <button type="button" class="mini-btn" onclick="openEditSpendCatsSheet()" title="Chỉnh sửa hạng mục chi tiêu" style="padding: 6px 10px;">✏️</button>
+            </div>
+
+            <div id="spend-categories-list"></div>
+          </div>
+
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title">➕ Ghi nhận khoản chi mới</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 9px;">
+              <select id="exp-cat-select" class="input-box"></select>
+              <input type="text" id="exp-note" class="input-box" placeholder="Nội dung chi (VD: Tiền điện, Ăn trưa...)" />
+
+              <div style="display: flex; flex-direction: column; gap: 9px; width: 100%;">
+                <div>
+                  <label style="display:block; font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">📅 Ngày chi</label>
+                  <input type="date" id="exp-date" class="input-box" style="width: 100%; display: block; -webkit-appearance: none; appearance: none; height: 44px; padding: 10px 13px; font-size: 15px;" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:4px;">👤 Người chi</label>
+                  <select id="exp-payer-select" class="input-box" style="width: 100%; display: block; height: 44px; padding: 10px 13px; font-size: 15px;"></select>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 8px;">
+                <input type="number" id="exp-amount" class="input-box" placeholder="Số tiền (₫)" />
+                <button type="button" class="btn-main" style="width: 96px; flex-shrink: 0;" onclick="addExpenseItem()">+ Thêm</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title">📄 Lịch sử giao dịch theo ngày</div>
+              <span class="badge blue" id="tx-count-badge">0 giao dịch</span>
+            </div>
+            <div id="spend-history-by-date"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: THU & THƯỞNG -->
+        <section id="tab-income" class="tab-panel">
+          <!-- 1. THU NHẬP LƯƠNG THÁNG -->
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title">💼 Thu nhập lương tháng</div>
+              <span class="badge" id="sal-actor-badge">Theo tài khoản</span>
+            </div>
+            <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">
+              Mỗi người tự đăng nhập bằng tài khoản của mình để nhập/lưu lương thực nhận trong chu kỳ này:
+            </p>
+
+            <!-- Dòng lương của tài khoản đang đăng nhập -->
+            <div class="salary-row" style="align-items: center;">
+              <div class="salary-member">
+                <div id="inc-my-av" class="avatar-sm" style="background: #f87171;">U</div>
+                <div class="salary-member-info">
+                  <div class="name" id="inc-my-name">Tài khoản của tôi</div>
+                  <div class="sub" id="inc-my-sub">Đang đăng nhập</div>
+                </div>
+              </div>
+              <div id="inc-my-input-wrap" style="display: flex; align-items: center; gap: 6px;">
+                <input type="number" id="inc-my-input" class="num-input" style="width: 120px;" placeholder="Nhập lương" />
+                <button type="button" class="mini-btn" style="background: var(--primary); color: #fff; padding: 8px 11px;" onclick="saveMySalary()">Lưu</button>
+              </div>
+              <div id="inc-my-saved-wrap" style="display: none; align-items: center; gap: 6px;">
+                <strong id="inc-my-saved-val" style="color: var(--primary); font-size: 15px;">0 ₫</strong>
+                <button type="button" class="mini-btn" style="padding: 6px 10px;" onclick="editMySalary()">✏️ Chỉnh sửa</button>
+              </div>
+            </div>
+
+            <!-- Dòng hiển thị lương của thành viên còn lại (chỉ xem, khóa nhập chéo) -->
+            <div class="salary-row" style="align-items: center; opacity: 0.92;">
+              <div class="salary-member">
+                <div id="inc-partner-av" class="avatar-sm" style="background: #f59e0b;">2</div>
+                <div class="salary-member-info">
+                  <div class="name" id="inc-partner-name">Thành viên 2</div>
+                  <div class="sub" id="inc-partner-sub">Tự nhập bằng TK riêng</div>
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <strong id="inc-partner-val" style="color: var(--text); font-size: 15px;">0 ₫</strong>
+                <div style="font-size: 11px; color: var(--muted);">🔒 Chỉ TK này được sửa</div>
+              </div>
+            </div>
+
+            <div class="thin-divider"></div>
+            <div class="line-item" style="font-size: 15.5px;">
+              <strong>Tổng lương tháng:</strong>
+              <strong id="inc-total-display" style="color: var(--primary); font-size: 17px;">0 ₫</strong>
+            </div>
+
+            <!-- Lịch sử lương của từng người -->
+            <div style="margin-top: 12px; background: #f8fafc; border-radius: 12px; padding: 10px 12px; border: 1px solid #e2e8f0;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <strong style="font-size: 13.5px; color: var(--text);">📜 Lịch sử lương mỗi người</strong>
+                <span style="font-size: 11.5px; color: var(--muted);" id="sal-hist-count">0 bản ghi</span>
+              </div>
+              <div id="salary-history-list"></div>
+            </div>
+          </div>
+
+          <!-- 2. TIỀN THƯỞNG LỄ / TẾT (NHẬP NHIỀU LẦN TRONG THÁNG, CỘNG DỒN & CHỈNH SỬA) -->
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title">🧧 Tiền thưởng Lễ / Tết</div>
+              <span class="badge amber">80% Chung • 20% Riêng</span>
+            </div>
+            <p style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">
+              Đang nhập bằng TK của <strong id="bn-current-actor">bạn</strong>. Có nhiều đợt thưởng trong tháng (vd mùng 10, ngày 16...) cứ nhập từng lần và bấm <strong>Lưu</strong>, app sẽ tự cộng tổng và chia tỷ lệ:
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 118px auto; gap: 6px; align-items: center; margin-bottom: 8px;">
+              <input type="text" id="bn-entry-note" class="input-box" style="padding: 8px 10px; font-size: 13.5px;" placeholder="Ghi chú (vd: Thưởng m10)" />
+              <input type="number" id="bn-entry-amount" class="num-input" style="width: 100%; padding: 8px;" placeholder="Số tiền" />
+              <button type="button" id="bn-save-btn" class="mini-btn" style="background: var(--primary); color: #fff; padding: 9px 12px;" onclick="saveBonusEntry()">Lưu</button>
+            </div>
+            <div id="bn-editing-banner" style="display: none; font-size: 12.5px; color: #b45309; background: #fef3c7; padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; justify-content: space-between; align-items: center;">
+              <span>✏️ Đang chỉnh sửa khoản thưởng đã lưu</span>
+              <button type="button" onclick="cancelEditBonusEntry()" style="border:none; background:none; color:#b45309; font-weight:700; cursor:pointer;">Hủy</button>
+            </div>
+
+            <!-- Danh sách các lần nhập thưởng trong tháng -->
+            <div id="bn-entries-list" style="margin-bottom: 8px;"></div>
+
+            <div class="thin-divider"></div>
+            <div class="line-item" style="font-size: 14.5px;">
+              <strong>Tổng thưởng tháng (cả 2 TK):</strong>
+              <strong id="bn-total-display" style="color: var(--primary);">0 ₫</strong>
+            </div>
+            <p style="font-size: 12.5px; color: var(--green); margin-top: 6px; font-weight: 700;">
+              ✓ Tự động cộng trực tiếp vào Quỹ chung & 3 quỹ thành phần bên tab Quỹ TK.
+            </p>
+            <div style="background: #f8fafc; border-radius: 12px; padding: 10px 12px; margin-top: 8px;">
+              <div class="line-item"><span>🤝 Quỹ chung (80%):</span><strong id="bn-shared" style="color: var(--primary);">0 ₫</strong></div>
+              <div class="line-item sub"><span>↳ Tiết kiệm dài hạn (50% quỹ chung):</span><span id="bn-save">0 ₫</span></div>
+              <div class="line-item sub"><span>↳ Sức khỏe & biếu bố mẹ (30% quỹ chung):</span><span id="bn-parents">0 ₫</span></div>
+              <div class="line-item sub"><span>↳ Du lịch (20% quỹ chung):</span><span id="bn-travel">0 ₫</span></div>
+              <div class="line-item"><span>👤 Tiền riêng cá nhân (20%):</span><strong id="bn-personal" style="color: var(--green);">0 ₫</strong></div>
+            </div>
+          </div>
+
+          <!-- 3. TIỀN KIẾM THÊM NGOÀI (NHẬP NHIỀU LẦN TRONG THÁNG, CỘNG DỒN & CHỈNH SỬA) -->
+          <div class="m-card">
+            <div class="sec-head">
+              <div class="sec-title">✨ Tiền kiếm thêm ngoài</div>
+              <span class="badge purple">Mốc &gt; 2 triệu</span>
+            </div>
+            <p style="font-size: 13px; color: var(--muted); margin-bottom: 8px;">
+              Nhập từng khoản kiếm thêm trong tháng bằng tài khoản của <strong id="ex-current-actor">bạn</strong> và bấm <strong>Lưu</strong> (có thể thêm nhiều lần và chỉnh sửa):
+            </p>
+
+            <div style="display: grid; grid-template-columns: 1fr 118px auto; gap: 6px; align-items: center; margin-bottom: 8px;">
+              <input type="text" id="ex-entry-note" class="input-box" style="padding: 8px 10px; font-size: 13.5px;" placeholder="Ghi chú (vd: Job ngoài 16)" />
+              <input type="number" id="ex-entry-amount" class="num-input" style="width: 100%; padding: 8px;" placeholder="Số tiền" />
+              <button type="button" id="ex-save-btn" class="mini-btn" style="background: var(--primary); color: #fff; padding: 9px 12px;" onclick="saveExtraEntry()">Lưu</button>
+            </div>
+            <div id="ex-editing-banner" style="display: none; font-size: 12.5px; color: #b45309; background: #fef3c7; padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; justify-content: space-between; align-items: center;">
+              <span>✏️ Đang chỉnh sửa khoản kiếm thêm đã lưu</span>
+              <button type="button" onclick="cancelEditExtraEntry()" style="border:none; background:none; color:#b45309; font-weight:700; cursor:pointer;">Hủy</button>
+            </div>
+
+            <!-- Danh sách các lần nhập kiếm thêm trong tháng -->
+            <div id="ex-entries-list" style="margin-bottom: 8px;"></div>
+
+            <div class="line-item" style="font-size: 14px; margin-top: 4px;">
+              <span>Tổng kiếm thêm của tôi tháng này:</span>
+              <strong id="ex-my-total-val" style="color: var(--text);">0 ₫</strong>
+            </div>
+            <div id="ex-my-status" style="font-size: 12.5px; color: var(--muted); margin-bottom: 6px;">Dưới 2 triệu (giữ riêng)</div>
+
+            <p style="font-size: 12.5px; color: var(--muted); margin: 8px 0;">
+              * Quy tắc: Khi tổng khoản kiếm thêm trong tháng của từng tài khoản <strong>lớn hơn 2.000.000 ₫</strong> sẽ tự động trích <strong>50%</strong> vào quỹ chung (phân bổ theo tỷ lệ các quỹ).
+            </p>
+            <div style="display: flex; justify-content: space-between;">
+              <div>
+                <div style="font-size: 12.5px; color: var(--muted);">Đóng quỹ chung (50% phần đủ ĐK)</div>
+                <strong id="ex-shared" style="color: var(--primary); font-size: 16px;">0 ₫</strong>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 12.5px; color: var(--muted);">Giữ riêng cá nhân</div>
+                <strong id="ex-personal" style="color: var(--green); font-size: 16px;">0 ₫</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-card" id="bonus-extra-fund-history-card" style="display: none;">
+            <div class="sec-head">
+              <div class="sec-title">📥 Lịch sử thêm vào quỹ</div>
+              <span class="badge" id="be-hist-count">0 mục</span>
+            </div>
+            <div id="bonus-extra-fund-history-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: IN LOVE -->
+        <section id="tab-inlove" class="tab-panel">
+          <div class="inlove-full-wrapper">
+            <div class="inlove-cover" id="inlove-cover-box">
+              <div class="inlove-actions">
+                <button type="button" class="glass-pill" onclick="openLoveSheet()" title="Chỉnh sửa In love & thông tin" style="padding: 7px 11px;">✏️</button>
+                <label class="glass-pill">
+                  🖼️ Đổi nền
+                  <input type="file" accept="image/*" style="display: none;" onchange="changeLoveCover(event)" />
+                </label>
+              </div>
+
+              <div class="inlove-circle">
+                <span class="top-lbl">In love</span>
+                <span class="day-num" id="love-days-num">0</span>
+                <span style="font-size: 15px; font-weight: 700;">Ngày</span>
+                <span class="since-pill" id="love-since-pill">Từ 01/01/2025</span>
+              </div>
+            </div>
+
+            <div class="inlove-bottom-sheet">
+              <div class="couple-row">
+                <div class="couple-person">
+                  <label style="position: relative; cursor: pointer; display: inline-block;" title="Chạm để đổi ảnh đại diện">
+                    <div class="couple-av" id="love-av-1">N</div>
+                    <span style="position: absolute; bottom: 8px; right: 0; background: #fff; border: 1px solid #f472b6; border-radius: 50%; width: 22px; height: 22px; font-size: 11px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">📷</span>
+                    <input type="file" accept="image/*" style="display: none;" onchange="changeLovePersonAvatar(1, event)" />
+                  </label>
+                  <div class="couple-name" id="love-name-1">Nhi</div>
+                  <div class="couple-badges">
+                    <span class="c-tag" id="love-age-1">♀ 27</span>
+                    <span class="c-tag orange" id="love-zodiac-1">♋ Cự Giải</span>
+                  </div>
+                </div>
+
+                <div class="couple-heart">
+                  <span class="h-ico">❤️</span>
+                  <span class="h-sub" id="love-ym-sub">0 năm 0 tháng</span>
+                </div>
+
+                <div class="couple-person">
+                  <label style="position: relative; cursor: pointer; display: inline-block;" title="Chạm để đổi ảnh đại diện">
+                    <div class="couple-av p2" id="love-av-2">Ú</div>
+                    <span style="position: absolute; bottom: 8px; right: 0; background: #fff; border: 1px solid #60a5fa; border-radius: 50%; width: 22px; height: 22px; font-size: 11px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">📷</span>
+                    <input type="file" accept="image/*" style="display: none;" onchange="changeLovePersonAvatar(2, event)" />
+                  </label>
+                  <div class="couple-name" id="love-name-2">Anh Tú</div>
+                  <div class="couple-badges">
+                    <span class="c-tag blue" id="love-age-2">♂ 27</span>
+                    <span class="c-tag orange" id="love-zodiac-2">♈ Bạch Dương</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="more-toggle-wrap">
+                <button type="button" class="more-toggle-btn" id="btn-toggle-special" onclick="toggleSpecialDays()">
+                  <span>Thêm</span>
+                  <span class="arrow">⌄</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="special-days-section" id="special-days-section">
+            <div class="special-days-header">
+              <div class="title">⏳ Đếm ngược các ngày đặc biệt (10 năm tới)</div>
+              <div class="sort-lbl">
+                <span>Sắp tới gần nhất</span>
+                <button type="button" class="mini-btn" style="padding: 4px 8px; font-size: 12px;" onclick="openAddSpecialEventSheet()">+ Thêm ngày</button>
+              </div>
+            </div>
+
+            <div id="special-events-list"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="mobile-bottom-nav">
+        <button type="button" class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">
+          <span class="ico">🏠</span><span>Tổng quan</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="funds" onclick="switchTab('funds')">
+          <span class="ico">🏦</span><span>Quỹ TK</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="spending" onclick="switchTab('spending')">
+          <span class="ico">🛍️</span><span>Chi tiêu</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="income" onclick="switchTab('income')">
+          <span class="ico">🎁</span><span>Thu & Thưởng</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="inlove" onclick="switchTab('inlove')">
+          <span class="ico">🤍</span><span>In love</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 1: CHỈNH SỬA MỐC CƠ BẢN ==================== -->
+  <div class="sheet-backdrop" id="base-milestone-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>✏️ Chỉnh sửa mốc cơ bản</h3>
+        <button type="button" class="sheet-close" onclick="closeBaseMilestoneSheet()">×</button>
+      </div>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
+        Mốc cơ bản dùng để xác định giới hạn phân bổ ngân sách tháng (mặc định <strong>36.000.000 ₫</strong>). Phần thu nhập vượt mốc này sẽ tính vào <em>Thu nhập vượt mốc cơ bản</em>.
+      </p>
+      <div class="field-group">
+        <label for="base-milestone-input">Số tiền mốc cơ bản (₫)</label>
+        <input type="number" id="base-milestone-input" class="input-box" placeholder="36000000" />
+      </div>
+      <button type="button" class="btn-main" onclick="saveBaseMilestone()">Lưu mốc cơ bản</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 1B: SỬA NGÂN SÁCH QUỸ/THÁNG ==================== -->
+  <div class="sheet-backdrop" id="edit-fund-budget-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>✏️ Chỉnh sửa ngân sách quỹ / tháng</h3>
+        <button type="button" class="sheet-close" onclick="closeEditFundMonthlyBudgetSheet()">×</button>
+      </div>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
+        Nhập số tiền mục tiêu <strong>Ngân sách quỹ/tháng</strong> cho chu kỳ đang chọn (để trống hoặc nhập 0 để tự tính theo thu nhập tháng).
+      </p>
+      <div class="field-group">
+        <label for="fund-monthly-budget-input">Ngân sách quỹ / tháng (₫)</label>
+        <input type="number" id="fund-monthly-budget-input" class="input-box" placeholder="Ví dụ: 20000000" />
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button type="button" class="btn-outline" onclick="resetFundMonthlyBudget()">Tự tính theo lương</button>
+        <button type="button" class="btn-main" onclick="saveFundMonthlyBudget()">Lưu ngân sách quỹ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 1C: SỬA TỔNG NGÂN SÁCH CHI TIÊU THÁNG ==================== -->
+  <div class="sheet-backdrop" id="edit-total-spend-budget-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>✏️ Chỉnh sửa tổng ngân sách tháng</h3>
+        <button type="button" class="sheet-close" onclick="closeEditTotalSpendBudgetSheet()">×</button>
+      </div>
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
+        Nhập mức <strong>Tổng ngân sách tháng</strong> muốn áp dụng cho chi tiêu tháng này (hoặc chọn tự động theo tổng các hạng mục chi tiêu).
+      </p>
+      <div class="field-group">
+        <label for="total-spend-budget-input">Tổng ngân sách tháng (₫)</label>
+        <input type="number" id="total-spend-budget-input" class="input-box" placeholder="Ví dụ: 16000000" />
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button type="button" class="btn-outline" onclick="resetTotalSpendBudget()">Theo tổng hạng mục</button>
+        <button type="button" class="btn-main" onclick="saveTotalSpendBudget()">Lưu ngân sách</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 2: CHỈNH SỬA HẠNG MỤC CHI TIÊU ==================== -->
+  <div class="sheet-backdrop" id="edit-spend-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>✏️ Chỉnh sửa hạng mục chi tiêu</h3>
+        <button type="button" class="sheet-close" onclick="closeEditSpendCatsSheet()">×</button>
+      </div>
+      <div id="edit-spend-form-list"></div>
+      <button type="button" class="btn-outline" style="width: 100%; margin-bottom: 10px;" onclick="addNewSpendCategoryRow()">+ Thêm hạng mục mới</button>
+      <button type="button" class="btn-main" onclick="saveEditSpendCats()">Lưu hạng mục chi tiêu</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 3: CHỈNH SỬA & THÊM QUỸ TIẾT KIỆM ==================== -->
+  <div class="sheet-backdrop" id="edit-funds-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>✏️ Chỉnh sửa danh sách quỹ & ngân sách</h3>
+        <button type="button" class="sheet-close" onclick="closeEditFundsSheet()">×</button>
+      </div>
+
+      <div class="field-group" style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:14px; padding:10px 12px;">
+        <label for="sheet-fund-monthly-target" style="color:#1d4ed8;">Ngân sách quỹ / tháng của chu kỳ này (₫)</label>
+        <input type="number" id="sheet-fund-monthly-target" class="input-box" placeholder="Tự động theo thu nhập nếu để trống" />
+      </div>
+
+      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 10px;">
+        Tùy chỉnh tên quỹ, tỷ lệ (%), người quản lý, số dư hoặc thêm/xóa quỹ theo nhu cầu:
+      </p>
+      <div id="edit-funds-form-list"></div>
+      <button type="button" class="btn-outline" style="width: 100%; margin-bottom: 10px;" onclick="addNewFundRow()">+ Thêm quỹ mới</button>
+      <button type="button" class="btn-main" onclick="saveEditFunds()">Lưu thay đổi</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 4: CÀI ĐẶT TÀI KHOẢN, CHU KỲ CHI TIÊU & QUY TẮC TÀI CHÍNH ==================== -->
+  <div class="sheet-backdrop" id="settings-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>⚙️ Cài đặt & Quy tắc tài chính</h3>
+        <button type="button" class="sheet-close" onclick="closeSettingsSheet()">×</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 16px;">
+        <div id="set-av-preview" class="avatar-sm" style="width: 72px; height: 72px; font-size: 26px; background: #f59e0b;">N</div>
+        <label class="btn-outline" style="cursor: pointer;">
+          📷 Đổi ảnh đại diện
+          <input type="file" accept="image/*" style="display: none;" onchange="onSelectNewAvatar(event)" />
+        </label>
+      </div>
+
+      <div class="field-group">
+        <label for="set-name-input">Tên hiển thị</label>
+        <input type="text" id="set-name-input" class="input-box" placeholder="Nhập tên hiển thị mới..." />
+      </div>
+
+      <div class="field-group">
+        <label>Gmail đang dùng</label>
+        <input type="text" id="set-email-box" class="input-box" disabled style="background: #f8fafc; color: #64748b;" />
+      </div>
+
+      <!-- Cài đặt chu kỳ chi tiêu theo mong muốn -->
+      <div class="field-group" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px;">
+        <label for="set-cycle-start-day">🗓️ Ngày bắt đầu chu kỳ chi tiêu hàng tháng (1 – 28)</label>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="number" id="set-cycle-start-day" min="1" max="28" class="input-box" style="width:90px; text-align:center; font-weight:700;" value="1" />
+          <span style="font-size:13.5px; color:var(--muted);">Ví dụ: Nhập <strong>1</strong> (từ ngày 01 đến cuối tháng) hoặc <strong>10</strong> (từ ngày 10 tháng này đến ngày 09 tháng sau).</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-main" onclick="saveProfileChanges()">Lưu cài đặt cá nhân & chu kỳ</button>
+
+      <!-- Quy tắc tài chính cập nhật đầy đủ trong phần cài đặt -->
+      <div class="rules-accordion-card">
+        <div class="sec-head" style="margin-bottom: 10px;">
+          <div class="sec-title" style="font-size: 16.5px;">📜 Quy tắc tài chính</div>
+          <button type="button" class="mini-btn ghost" id="btn-toggle-rules" onclick="toggleRulesInSettings()">Thu gọn ▲</button>
+        </div>
+
+        <div id="settings-rules-body">
+          <div class="rules-box-sub">
+            <div class="r-head">📌 Quy tắc vượt mốc 36 triệu & Phòng hộ:</div>
+            <div>• Thu nhập vượt 36tr: phần <strong>triệu chẵn</strong> vào <em>Tiết kiệm dài hạn</em>, phần <strong>lẻ</strong> cộng thêm vào <em>Phòng hộ – dự phòng</em>.</div>
+            <div>• Mục <strong>Phòng hộ – dự phòng</strong> (1tr/tháng) được cộng dồn nếu chưa dùng hết.</div>
+          </div>
+
+          <div class="rules-box-sub">
+            <div class="r-head">📌 Quy tắc cuối năm – Quỹ Du lịch:</div>
+            <div>Chuyển 50% số dư còn lại sang <em>Tiết kiệm dài hạn</em>; 50% tiếp tục giữ ở quỹ <em>Du lịch</em>.</div>
+            <div style="margin-top: 4px; color: #b45309;">💡 <strong>Lưu ý:</strong> Nhập giao dịch <em>Nạp quỹ</em> hoặc <em>Chi quỹ</em> để số dư tự cập nhật.</div>
+          </div>
+
+          <div style="font-weight: 700; font-size: 15px; margin: 10px 0 8px;">📋 8 Quy tắc vận hành bảng tài chính</div>
+
+          <div class="rule-num-row">
+            <span class="rule-num-badge">1</span>
+            <div><strong>Cập nhật thu nhập:</strong> Sửa tại tab <em>Thu & Thưởng</em> (mặc định Anh Tú 23tr + Nhi 13tr).</div>
+          </div>
+          <div class="rule-num-row">
+            <span class="rule-num-badge">2</span>
+            <div><strong>Ghi nhận chi tiêu:</strong> Chọn <em>Chi tiêu</em>, chọn đúng 1 trong 7 hạng mục để tự trừ ngân sách.</div>
+          </div>
+          <div class="rule-num-row">
+            <span class="rule-num-badge">3</span>
+            <div><strong>Nạp/rút quỹ tiết kiệm:</strong> Bấm <em>+ Nạp đủ tháng</em> hoặc <em>Chỉnh sửa</em> tại tab Quỹ TK để số dư các quỹ tự cập nhật.</div>
+          </div>
+          <div class="rule-num-row">
+            <span class="rule-num-badge">4</span>
+            <div><strong>Thu nhập vượt 36 triệu:</strong> Phần <em>triệu chẵn</em> vào Tiết kiệm dài hạn; phần <em>lẻ</em> vào Phòng hộ.</div>
+          </div>
+          <div class="rule-num-row">
+            <span class="rule-num-badge">5</span>
+            <div><strong>Thưởng Lễ/Tết:</strong> 80% vào quỹ chung (50% Tiết kiệm dài hạn, 30% Sức khỏe & biếu bố mẹ, 20% Du lịch); 20% cá nhân.</div>
+          </div>
+          <div class="rule-num-row">
+            <span class="rule-num-badge">6</span>
+            <div><strong>Tiền kiếm thêm:</strong> Chỉ khi &gt; 2 triệu mới trích 50% vào quỹ chung phân bổ tự động.</div>
+          </div>
+          <div class="rule-num-row">
+            <span class="rule-num-badge">7</span>
+            <div><strong>Cuối năm – Quỹ du lịch:</strong> Chốt số dư quỹ du lịch; chuyển 50% sang Tiết kiệm dài hạn, giữ lại 50%.</div>
+          </div>
+          <div class="rule-num-row" style="margin-bottom: 0;">
+            <span class="rule-num-badge">8</span>
+            <div><strong>Quỹ phòng hộ:</strong> Ngân sách 1 triệu/tháng; phần chưa dùng được cộng dồn tháng sau.</div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-outline" style="width: 100%; margin-top: 10px; border-color: #fed7aa; background: #fff7ed; color: #c2410c;" onclick="resetAllTestData()">🧹 Xóa toàn bộ dữ liệu test (Reset ví)</button>
+      <button type="button" class="btn-logout" onclick="switchAccount()">Đổi tài khoản / Đăng xuất</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 5: CHỈNH SỬA IN LOVE & SINH NHẬT ==================== -->
+  <div class="sheet-backdrop" id="inlove-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>❤️ Chỉnh sửa In love & Sinh nhật</h3>
+        <button type="button" class="sheet-close" onclick="closeLoveSheet()">×</button>
+      </div>
+
+      <div class="field-group">
+        <label for="lv-date-input">Ngày bắt đầu yêu</label>
+        <input type="date" id="lv-date-input" class="input-box" />
+      </div>
+
+      <div style="background: #fdf2f8; border-radius: 12px; padding: 10px; margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+          <div class="couple-av" id="lv-p1-av-preview" style="width: 48px; height: 48px; font-size: 18px; margin-bottom: 0; flex-shrink: 0;">N</div>
+          <div style="flex: 1;">
+            <label class="mini-btn" style="display: inline-flex; cursor: pointer;">
+              📷 Đổi ảnh người 1
+              <input type="file" accept="image/*" style="display: none;" onchange="onStageLoveAvatar(1, event)" />
+            </label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom: 6px;">
+          <label for="lv-p1-name">Tên người 1</label>
+          <input type="text" id="lv-p1-name" class="input-box" />
+        </div>
+        <div class="field-group" style="margin-bottom: 6px;">
+          <label for="lv-p1-bday">Ngày tháng năm sinh người 1 (tự tính tuổi & cung hoàng đạo)</label>
+          <input type="date" id="lv-p1-bday" class="input-box" onchange="onLoveBdayChange(1)" />
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <input type="text" id="lv-p1-age" class="input-box" placeholder="♀ 27" />
+          <input type="text" id="lv-p1-zodiac" class="input-box" placeholder="♋ Cự Giải" />
+        </div>
+      </div>
+
+      <div style="background: #eff6ff; border-radius: 12px; padding: 10px; margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+          <div class="couple-av p2" id="lv-p2-av-preview" style="width: 48px; height: 48px; font-size: 18px; margin-bottom: 0; flex-shrink: 0;">T</div>
+          <div style="flex: 1;">
+            <label class="mini-btn" style="display: inline-flex; cursor: pointer;">
+              📷 Đổi ảnh người 2
+              <input type="file" accept="image/*" style="display: none;" onchange="onStageLoveAvatar(2, event)" />
+            </label>
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom: 6px;">
+          <label for="lv-p2-name">Tên người 2</label>
+          <input type="text" id="lv-p2-name" class="input-box" />
+        </div>
+        <div class="field-group" style="margin-bottom: 6px;">
+          <label for="lv-p2-bday">Ngày tháng năm sinh người 2 (tự tính tuổi & cung hoàng đạo)</label>
+          <input type="date" id="lv-p2-bday" class="input-box" onchange="onLoveBdayChange(2)" />
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <input type="text" id="lv-p2-age" class="input-box" placeholder="♂ 27" />
+          <input type="text" id="lv-p2-zodiac" class="input-box" placeholder="♈ Bạch Dương" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-main" onclick="saveLoveChanges()">Lưu thông tin In love</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 6: THÊM NGÀY ĐẶC BIỆT RIÊNG ==================== -->
+  <div class="sheet-backdrop" id="add-special-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>🎉 Thêm ngày đặc biệt</h3>
+        <button type="button" class="sheet-close" onclick="closeAddSpecialEventSheet()">×</button>
+      </div>
+      <div class="field-group">
+        <label for="sp-ev-icon">Biểu tượng (Emoji)</label>
+        <input type="text" id="sp-ev-icon" class="input-box" value="💖" placeholder="💖, 🎂, ✈️..." />
+      </div>
+      <div class="field-group">
+        <label for="sp-ev-title">Tên sự kiện / ngày kỷ niệm</label>
+        <input type="text" id="sp-ev-title" class="input-box" placeholder="VD: Kỷ niệm chuyến đi Đà Lạt..." />
+      </div>
+      <div class="field-group">
+        <label for="sp-ev-date">Ngày diễn ra</label>
+        <input type="date" id="sp-ev-date" class="input-box" />
+      </div>
+      <div class="field-group" style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" id="sp-ev-yearly" checked style="width: 18px; height: 18px;" />
+        <label for="sp-ev-yearly" style="margin: 0;">Lặp lại hàng năm</label>
+      </div>
+      <button type="button" class="btn-main" onclick="saveNewSpecialEvent()">Thêm vào danh sách đếm ngược</button>
+    </div>
+  </div>
+
+
+  <!-- ==================== SHEET 7: RÚT QUỸ TIẾT KIỆM ==================== -->
+  <div class="sheet-backdrop" id="withdraw-fund-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>💸 Rút quỹ tiết kiệm</h3>
+        <button type="button" class="sheet-close" onclick="closeWithdrawFundSheet()">×</button>
+      </div>
+      <div class="field-group">
+        <label for="wd-fund-select">Quỹ muốn rút</label>
+        <select id="wd-fund-select" class="input-box"></select>
+      </div>
+      <div class="field-group">
+        <label for="wd-amount-input">Số tiền rút (₫)</label>
+        <input type="number" id="wd-amount-input" class="input-box" placeholder="Ví dụ: 2000000" />
+      </div>
+      <div class="field-group">
+        <label for="wd-reason-input">Lý do rút quỹ</label>
+        <input type="text" id="wd-reason-input" class="input-box" placeholder="VD: Mua vé máy bay du lịch, khám sức khỏe..." />
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 11px; margin-bottom: 14px; width: 100%;">
+        <div>
+          <label style="display:block; font-size:13.5px; font-weight:700; color:#334155; margin-bottom:5px;">📅 Ngày rút</label>
+          <input type="date" id="wd-date-input" class="input-box" style="width:100%; display:block; -webkit-appearance:none; appearance:none; height:44px; padding:10px 13px; font-size:15px;" />
+        </div>
+        <div>
+          <label style="display:block; font-size:13.5px; font-weight:700; color:#334155; margin-bottom:5px;">👤 Người rút</label>
+          <select id="wd-by-select" class="input-box" style="width:100%; display:block; height:44px; padding:10px 13px; font-size:15px;"></select>
+        </div>
+      </div>
+      <button type="button" class="btn-main" style="background:#dc2626;" onclick="submitFundWithdrawal()">Xác nhận rút quỹ</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 8: THÔNG BÁO CHỈNH SỬA & NHẮC NHỞ HẰNG NGÀY ==================== -->
+  <div class="sheet-backdrop" id="notifications-sheet">
+    <div class="bottom-sheet-card">
+      <div class="sheet-head">
+        <h3>🔔 Thông báo & Nhắc nhở hằng ngày</h3>
+        <button type="button" class="sheet-close" onclick="closeNotificationsSheet()">×</button>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px; margin-bottom:14px;">
+        <div style="font-weight:700; font-size:15px; margin-bottom:8px;">⏰ Cài đặt nhắc nhở & thông báo</div>
+
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; margin-bottom:9px; cursor:pointer;">
+          <span>Thông báo khi có người chỉnh sửa trong app</span>
+          <input type="checkbox" id="nt-edit-alert" style="width:18px; height:18px;" onchange="saveNotifPreferences()" />
+        </label>
+
+        <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; margin-bottom:9px; cursor:pointer;">
+          <span>Bật nhắc nhở ghi chép chi tiêu hằng ngày</span>
+          <input type="checkbox" id="nt-daily-enable" style="width:18px; height:18px;" onchange="saveNotifPreferences()" />
+        </label>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <span style="font-size:13.5px; color:var(--muted);">Giờ nhắc hằng ngày:</span>
+          <input type="time" id="nt-daily-time" class="input-box" style="width:120px; padding:6px 10px; font-size:14px; font-weight:700;" value="21:00" onchange="saveNotifPreferences()" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="mini-btn" style="justify-content:center;" onclick="requestBrowserNotificationPermission()">📲 Cấp quyền TB thiết bị</button>
+          <button type="button" class="mini-btn ghost" style="justify-content:center;" onclick="sendTestDailyReminder()">🔔 Thử nhắc nhở ngay</button>
+        </div>
+        <p id="nt-perm-status" style="font-size:12px; color:var(--muted); margin-top:7px; line-height:1.4;"></p>
+      </div>
+
+      <div class="sec-head" style="margin-bottom:8px;">
+        <div class="sec-title" style="font-size:15px;">📝 Nhật ký chỉnh sửa gần đây</div>
+        <button type="button" class="mini-btn ghost" style="padding:4px 8px; font-size:12px;" onclick="clearActivityLogs()">Xóa lịch sử</button>
+      </div>
+      <div id="activity-logs-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const DB = {
+      MEMBERS: 'tnw_m_members_v7',
+      CURRENT: 'tnw_m_current_v7',
+      CYCLES: 'tnw_m_cycles_v7',
+      INLOVE: 'tnw_m_inlove_v7',
+      BASE_LIMIT: 'tnw_m_base_limit_v7',
+      CYCLE_START_DAY: 'tnw_m_cycle_start_day_v7',
+      SPEND_CATS: 'tnw_m_spend_cats_v7',
+      FUNDS_CFG: 'tnw_m_funds_cfg_v7',
+      CUSTOM_EVENTS: 'tnw_m_custom_events_v7',
+      FUND_WITHDRAWALS: 'tnw_m_fund_withdrawals_v10',
+      ACTIVITY_LOGS: 'tnw_m_activity_logs_v10',
+      NOTIF_SETTINGS: 'tnw_m_notif_settings_v10'
+    };
+
+    const COLORS = ['#f87171', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
+    let stagedAvatarBase64 = null;
+    let isSpecialDaysOpen = false;
+    let isRulesOpen = true;
+
+    const DEFAULT_SPEND_CATS = [
+      { id: 'c1', name: 'Trọ, điện, nước', note: '2 triệu/người', budget: 4000000 },
+      { id: 'c2', name: 'Ăn uống', note: '3 triệu/người', budget: 6000000 },
+      { id: 'c3', name: 'Mua sắm, quần áo, mỹ phẩm', note: '', budget: 1000000 },
+      { id: 'c4', name: 'Date – hẹn hò', note: '', budget: 1000000 },
+      { id: 'c5', name: 'Bạn bè, xã giao, cà phê', note: '', budget: 2000000 },
+      { id: 'c6', name: 'Phòng hộ – dự phòng', note: 'Cộng dồn nếu chưa dùng', budget: 1000000 },
+      { id: 'c7', name: 'Xăng xe', note: '', budget: 1000000 }
+    ];
+
+    const DEFAULT_FUNDS = [
+      { id: 'f1', name: 'Tiết kiệm dài hạn', manager: '', pct: 75, color: '', deposited: 0, withdrawn: 0 },
+      { id: 'f2', name: 'Du lịch', manager: '', pct: 10, color: 'green', deposited: 0, withdrawn: 0 },
+      { id: 'f3', name: 'Sức khỏe & biếu bố mẹ', manager: '', pct: 10, color: 'amber', deposited: 0, withdrawn: 0 },
+      { id: 'f4', name: 'Hiếu hỉ', manager: '', pct: 5, color: 'purple', deposited: 0, withdrawn: 0 },
+      { id: 'f5', name: 'Phòng hộ', manager: '', pct: 0, color: 'pink', deposited: 0, withdrawn: 0 }
+    ];
+
+    const LUNAR_NEW_YEAR_MAP = {
+      2025: '2025-01-29',
+      2026: '2026-02-17',
+      2027: '2027-02-06',
+      2028: '2028-01-26',
+      2029: '2029-02-13',
+      2030: '2030-02-03',
+      2031: '2031-01-23',
+      2032: '2032-02-11',
+      2033: '2033-01-31',
+      2034: '2034-02-19',
+      2035: '2035-02-08',
+      2036: '2036-01-28',
+      2037: '2037-02-15'
+    };
+
+    const MID_AUTUMN_SOLAR_MAP = {
+      2026: '2026-09-25',
+      2027: '2027-09-15',
+      2028: '2028-10-03',
+      2029: '2029-09-22',
+      2030: '2030-09-12',
+      2031: '2031-10-01',
+      2032: '2032-09-19',
+      2033: '2033-09-08',
+      2034: '2034-09-27',
+      2035: '2035-09-16',
+      2036: '2036-10-04',
+      2037: '2037-09-24'
+    };
+
+    function fmtVND(num) {
+      return Math.round(Number(num) || 0).toLocaleString('vi-VN') + ' ₫';
+    }
+
+    function getLastWordInitial(name) {
+      const parts = (name || 'U').trim().split(/\s+/);
+      return parts[parts.length - 1].charAt(0).toUpperCase();
+    }
+
+    function paintAvatar(el, member, fallbackBg) {
+      if (!el) return;
+      if (member && member.avatar) {
+        el.innerHTML = `<img src="${member.avatar}" alt="" />`;
+      } else {
+        el.style.background = fallbackBg || '#f59e0b';
+        el.textContent = getLastWordInitial(member ? member.name : 'U');
+      }
+    }
+
+    function getThisMonthKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDateVN(dateObj) {
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const yyyy = dateObj.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function formatISODateLabel(isoStr) {
+      if (!isoStr || !isoStr.includes('-')) return isoStr || 'Không rõ ngày';
+      const [y, m, d] = isoStr.split('-');
+      const dt = new Date(Number(y), Number(m) - 1, Number(d));
+      const weekdays = ['Chủ Nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+      const wd = isNaN(dt.getTime()) ? '' : weekdays[dt.getDay()] + ', ';
+      return `${wd}${d}/${m}/${y}`;
+    }
+
+    function formatCycleMonthLabel(monthKey) {
+      if (!monthKey || !monthKey.includes('-')) return monthKey;
+      const [y, m] = monthKey.split('-');
+      return `Tháng ${m}/${y}`;
+    }
+
+    /* ===== CHU KỲ CHI TIÊU TÙY CHỈNH ===== */
+    function getCycleStartDay() {
+      const d = Number(localStorage.getItem(DB.CYCLE_START_DAY));
+      return d >= 1 && d <= 28 ? d : 1;
+    }
+
+    function getCycleRangeLabel(monthKey) {
+      const [yStr, mStr] = monthKey.split('-');
+      const y = Number(yStr);
+      const m = Number(mStr);
+      const startDay = getCycleStartDay();
+      if (startDay === 1) {
+        const lastDay = new Date(y, m, 0).getDate();
+        return `01/${String(m).padStart(2, '0')} – ${String(lastDay).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
+      }
+      const nextM = m === 12 ? 1 : m + 1;
+      const endDay = startDay - 1;
+      return `${String(startDay).padStart(2, '0')}/${String(m).padStart(2, '0')} – ${String(endDay).padStart(2, '0')}/${String(nextM).padStart(2, '0')}`;
+    }
+
+    /* ===== ĐĂNG NHẬP & CHỌN NHANH ===== */
+    function loadMembers() {
+      return JSON.parse(localStorage.getItem(DB.MEMBERS) || '[]');
+    }
+
+    function storeMembers(arr) {
+      localStorage.setItem(DB.MEMBERS, JSON.stringify(arr));
+    }
+
+    function renderQuickMembers() {
+      const members = loadMembers();
+      const sec = document.getElementById('quick-members-section');
+      const list = document.getElementById('quick-members-list');
+
+      if (!members.length) {
+        sec.style.display = 'none';
+        return;
+      }
+
+      sec.style.display = 'block';
+      list.innerHTML = '';
+
+      members.forEach((m, i) => {
+        const bg = COLORS[i % COLORS.length];
+        const row = document.createElement('div');
+        row.className = 'member-row-card';
+        const avHtml = m.avatar
+          ? `<div class="avatar-sm"><img src="${m.avatar}" alt="" /></div>`
+          : `<div class="avatar-sm" style="background:${bg};">${getLastWordInitial(m.name)}</div>`;
+
+        row.innerHTML = `
+          <div class="member-row-left" onclick="quickEnter('${m.email}')">
+            ${avHtml}
+            <div style="min-width:0;">
+              <div style="font-weight:700; font-size:15.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.name}</div>
+              <div style="font-size:13px; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${m.email}</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span onclick="quickEnter('${m.email}')" style="color:#2563eb; font-weight:700; font-size:14px; cursor:pointer;">Vào app →</span>
+            <button type="button" onclick="removeSavedMember('${m.email}')" style="border:none; background:none; color:#94a3b8; font-size:18px; cursor:pointer; padding:0 3px;">×</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function handleNewLogin() {
+      const nameEl = document.getElementById('login-name');
+      const emailEl = document.getElementById('login-email');
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim().toLowerCase();
+
+      if (!name) {
+        alert('Vui lòng nhập tên hiển thị!');
+        nameEl.focus();
+        return;
+      }
+      if (!email || !email.endsWith('@gmail.com')) {
+        alert('Vui lòng nhập địa chỉ Gmail hợp lệ (@gmail.com)!');
+        emailEl.focus();
+        return;
+      }
+
+      const members = loadMembers();
+      const idx = members.findIndex(m => m.email === email);
+      let user;
+
+      if (idx > -1) {
+        members[idx].name = name;
+        user = members[idx];
+      } else {
+        user = { name, email, avatar: '' };
+        members.push(user);
+      }
+
+      storeMembers(members);
+      localStorage.setItem(DB.CURRENT, JSON.stringify(user));
+      nameEl.value = '';
+      emailEl.value = '';
+      bootApp();
+    }
+
+    function quickEnter(email) {
+      const user = loadMembers().find(m => m.email === email);
+      if (!user) return;
+      localStorage.setItem(DB.CURRENT, JSON.stringify(user));
+      bootApp();
+    }
+
+    function removeSavedMember(email) {
+      storeMembers(loadMembers().filter(m => m.email !== email));
+      renderQuickMembers();
+    }
+
+    function resetAllTestData() {
+      if (!confirm('Bạn có chắc muốn xóa toàn bộ dữ liệu thu nhập, tiền thưởng, kiếm thêm, chi tiêu và lịch sử rút/nạp quỹ để bắt đầu lại từ đầu không?')) return;
+      localStorage.removeItem(DB.CYCLES);
+      localStorage.removeItem(DB.FUND_WITHDRAWALS);
+      localStorage.removeItem(DB.ACTIVITY_LOGS);
+      const resetFunds = getFundsConfig().map(f => ({ ...f, deposited: 0, withdrawn: 0 }));
+      saveFundsConfig(resetFunds);
+      editingBonusId = null;
+      editingExtraId = null;
+      isEditingMySalary = false;
+      closeSettingsSheet();
+      renderAll();
+      showAppToast('✓ Đã xóa sạch toàn bộ dữ liệu test!');
+    }
+
+    function switchAccount() {
+      localStorage.removeItem(DB.CURRENT);
+      closeSettingsSheet();
+      document.getElementById('app-screen').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+      renderQuickMembers();
+    }
+
+
+    /* ===== HỆ THỐNG THÔNG BÁO CHỈNH SỬA & NHẮC NHỞ HẰNG NGÀY ===== */
+    function getNotifSettings() {
+      const saved = JSON.parse(localStorage.getItem(DB.NOTIF_SETTINGS) || 'null');
+      return saved || { editAlert: true, dailyEnable: true, dailyTime: '21:00', lastRemindedDate: '' };
+    }
+
+    function saveNotifSettings(obj) {
+      localStorage.setItem(DB.NOTIF_SETTINGS, JSON.stringify(obj));
+    }
+
+    function getActivityLogs() {
+      return JSON.parse(localStorage.getItem(DB.ACTIVITY_LOGS) || '[]');
+    }
+
+    function showAppToast(msg) {
+      const toast = document.getElementById('app-toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3600);
+    }
+
+    function triggerSystemNotification(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
+    }
+
+    function recordActivity(actionText) {
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      const actor = user.name || 'Thành viên';
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} • ${formatDateVN(now)}`;
+      const entry = {
+        id: Date.now(),
+        actor,
+        text: actionText,
+        timeStr,
+        unread: true
+      };
+      const logs = [entry, ...getActivityLogs()].slice(0, 40);
+      localStorage.setItem(DB.ACTIVITY_LOGS, JSON.stringify(logs));
+      updateUnreadNotifBadge();
+
+      const prefs = getNotifSettings();
+      if (prefs.editAlert) {
+        const fullMsg = `🔔 ${actor} ${actionText}`;
+        showAppToast(fullMsg);
+        triggerSystemNotification('T&N Wallet • Cập nhật mới', `${actor} ${actionText}`);
+      }
+    }
+
+    function updateUnreadNotifBadge() {
+      const logs = getActivityLogs();
+      const unreadCount = logs.filter(x => x.unread).length;
+      const dot = document.getElementById('notif-unread-dot');
+      if (!dot) return;
+      if (unreadCount > 0) {
+        dot.style.display = 'flex';
+        dot.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+      } else {
+        dot.style.display = 'none';
+      }
+    }
+
+    function openNotificationsSheet() {
+      const prefs = getNotifSettings();
+      document.getElementById('nt-edit-alert').checked = prefs.editAlert !== false;
+      document.getElementById('nt-daily-enable').checked = prefs.dailyEnable !== false;
+      document.getElementById('nt-daily-time').value = prefs.dailyTime || '21:00';
+      updateNotifPermissionHint();
+
+      // Đánh dấu đã đọc
+      const logs = getActivityLogs().map(x => ({ ...x, unread: false }));
+      localStorage.setItem(DB.ACTIVITY_LOGS, JSON.stringify(logs));
+      updateUnreadNotifBadge();
+      renderActivityLogs();
+
+      document.getElementById('notifications-sheet').classList.add('open');
+    }
+
+    function closeNotificationsSheet() {
+      document.getElementById('notifications-sheet').classList.remove('open');
+    }
+
+    function saveNotifPreferences() {
+      const prev = getNotifSettings();
+      const next = {
+        ...prev,
+        editAlert: document.getElementById('nt-edit-alert').checked,
+        dailyEnable: document.getElementById('nt-daily-enable').checked,
+        dailyTime: document.getElementById('nt-daily-time').value || '21:00'
+      };
+      saveNotifSettings(next);
+      showAppToast('✓ Đã lưu cài đặt thông báo & nhắc nhở');
+    }
+
+    function updateNotifPermissionHint() {
+      const hint = document.getElementById('nt-perm-status');
+      if (!hint) return;
+      if (!('Notification' in window)) {
+        hint.textContent = 'Trình duyệt hiện tại chỉ hỗ trợ thông báo trực tiếp bên trong ứng dụng.';
+      } else if (Notification.permission === 'granted') {
+        hint.textContent = '✓ Đã cấp quyền thông báo đẩy trên thiết bị.';
+        hint.style.color = '#16a34a';
+      } else if (Notification.permission === 'denied') {
+        hint.textContent = '⚠️ Quyền thông báo trình duyệt đang bị chặn (vẫn nhận thông báo trong app).';
+        hint.style.color = '#b45309';
+      } else {
+        hint.textContent = 'Bấm "Cấp quyền TB thiết bị" để nhận thông báo ngay cả khi thu nhỏ trình duyệt.';
+      }
+    }
+
+    function requestBrowserNotificationPermission() {
+      if (!('Notification' in window)) {
+        alert('Trình duyệt của bạn không hỗ trợ thông báo hệ thống, nhưng thông báo trong app vẫn hoạt động!');
+        return;
+      }
+      Notification.requestPermission().then(() => {
+        updateNotifPermissionHint();
+        if (Notification.permission === 'granted') {
+          triggerSystemNotification('T&N Wallet', 'Đã bật thông báo thành công!');
+        }
+      });
+    }
+
+    function sendTestDailyReminder() {
+      const msg = '⏰ Nhắc nhở hằng ngày: Đừng quên ghi lại các khoản chi tiêu hôm nay vào T&N Wallet nhé!';
+      showAppToast(msg);
+      triggerSystemNotification('T&N Wallet • Nhắc nhở hằng ngày', 'Đừng quên ghi lại các khoản chi tiêu hôm nay nhé!');
+    }
+
+    function clearActivityLogs() {
+      localStorage.setItem(DB.ACTIVITY_LOGS, '[]');
+      renderActivityLogs();
+      updateUnreadNotifBadge();
+    }
+
+    function renderActivityLogs() {
+      const logs = getActivityLogs();
+      const box = document.getElementById('activity-logs-list');
+      if (!logs.length) {
+        box.innerHTML = '<p style="font-size:13.5px; color:var(--muted);">Chưa có nhật ký chỉnh sửa nào.</p>';
+        return;
+      }
+      box.innerHTML = logs.map(item => `
+        <div style="padding:9px 0; border-bottom:1px solid #f1f5f9;">
+          <div style="font-size:14px; color:var(--text);"><strong>${item.actor}</strong> ${item.text}</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">🕒 ${item.timeStr}</div>
+        </div>
+      `).join('');
+    }
+
+    function checkDailyReminderLoop() {
+      const prefs = getNotifSettings();
+      if (!prefs.dailyEnable) return;
+      const now = new Date();
+      const todayStr = getTodayISO();
+      if (prefs.lastRemindedDate === todayStr) return;
+
+      const [hh, mm] = (prefs.dailyTime || '21:00').split(':').map(Number);
+      if (now.getHours() > hh || (now.getHours() === hh && now.getMinutes() >= mm)) {
+        prefs.lastRemindedDate = todayStr;
+        saveNotifSettings(prefs);
+        sendTestDailyReminder();
+      }
+    }
+
+    /* ===== RÚT QUỸ TIẾT KIỆM ===== */
+    function getFundWithdrawals() {
+      return JSON.parse(localStorage.getItem(DB.FUND_WITHDRAWALS) || '[]');
+    }
+
+    function saveFundWithdrawals(list) {
+      localStorage.setItem(DB.FUND_WITHDRAWALS, JSON.stringify(list));
+    }
+
+    function openWithdrawFundSheet() {
+      const funds = getFundsConfig();
+      const sel = document.getElementById('wd-fund-select');
+      sel.innerHTML = '';
+      funds.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = f.id;
+        opt.textContent = f.name;
+        sel.appendChild(opt);
+      });
+
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      const members = loadMembers();
+      const m1 = members[0] || user || { name: 'Nhi' };
+      const m2 = members[1] || { name: 'Anh Tú' };
+      const payerNames = Array.from(new Set([user.name, m1.name, m2.name].filter(Boolean)));
+      const bySel = document.getElementById('wd-by-select');
+      bySel.innerHTML = '';
+      payerNames.forEach(n => {
+        const o = document.createElement('option');
+        o.value = n;
+        o.textContent = n;
+        bySel.appendChild(o);
+      });
+      if (user.name) bySel.value = user.name;
+
+      document.getElementById('wd-amount-input').value = '';
+      document.getElementById('wd-reason-input').value = '';
+      document.getElementById('wd-date-input').value = getTodayISO();
+      document.getElementById('withdraw-fund-sheet').classList.add('open');
+    }
+
+    function closeWithdrawFundSheet() {
+      document.getElementById('withdraw-fund-sheet').classList.remove('open');
+    }
+
+    function submitFundWithdrawal() {
+      const fundId = document.getElementById('wd-fund-select').value;
+      const amount = Number(document.getElementById('wd-amount-input').value) || 0;
+      const reason = document.getElementById('wd-reason-input').value.trim();
+      const dateISO = document.getElementById('wd-date-input').value || getTodayISO();
+      const by = document.getElementById('wd-by-select').value || 'Thành viên';
+
+      if (amount <= 0) {
+        alert('Vui lòng nhập số tiền muốn rút hợp lệ!');
+        return;
+      }
+      if (!reason) {
+        alert('Vui lòng nhập lý do rút quỹ!');
+        return;
+      }
+
+      const funds = getFundsConfig();
+      const targetFund = funds.find(f => f.id === fundId);
+      if (!targetFund) return;
+
+      targetFund.withdrawn = (Number(targetFund.withdrawn) || 0) + amount;
+      saveFundsConfig(funds);
+
+      const list = getFundWithdrawals();
+      list.unshift({
+        id: Date.now(),
+        fundId: targetFund.id,
+        fundName: targetFund.name,
+        amount,
+        reason,
+        dateISO,
+        by
+      });
+      saveFundWithdrawals(list);
+
+      closeWithdrawFundSheet();
+      renderAll();
+      recordActivity(`đã rút ${fmtVND(amount)} từ quỹ "${targetFund.name}" (${reason})`);
+    }
+
+    function deleteFundWithdrawal(id) {
+      const list = getFundWithdrawals();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      const funds = getFundsConfig();
+      const targetFund = funds.find(f => f.id === item.fundId || f.name === item.fundName);
+      if (targetFund) {
+        targetFund.withdrawn = Math.max(0, (Number(targetFund.withdrawn) || 0) - (Number(item.amount) || 0));
+        saveFundsConfig(funds);
+      }
+
+      saveFundWithdrawals(list.filter(x => x.id !== id));
+      renderAll();
+      recordActivity(`đã hoàn tác lệnh rút ${fmtVND(item.amount)} ở quỹ "${item.fundName}"`);
+    }
+
+    function renderFundWithdrawalsList() {
+      const list = getFundWithdrawals();
+      const badge = document.getElementById('withdraw-count-badge');
+      const box = document.getElementById('funds-withdraw-history-list');
+      if (!badge || !box) return;
+
+      badge.textContent = `${list.length} lần rút`;
+      if (!list.length) {
+        box.innerHTML = '<p style="font-size:13.5px; color:var(--muted);">Chưa có giao dịch rút quỹ nào.</p>';
+        return;
+      }
+
+      box.innerHTML = list.map(w => `
+        <div class="withdraw-row">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:14.5px; font-weight:700; color:var(--text);">${w.fundName}</div>
+            <div style="font-size:13px; color:#334155; margin-top:2px;">Lý do: ${w.reason}</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">📅 ${formatISODateLabel(w.dateISO)} • 👤 ${w.by}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <strong style="color:#dc2626; font-size:14.5px;">-${fmtVND(w.amount)}</strong>
+            <button type="button" onclick="deleteFundWithdrawal(${w.id})" title="Xóa & hoàn số dư" style="border:none; background:none; color:#94a3b8; font-size:17px; cursor:pointer; padding:2px 4px;">×</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ===== MỐC CƠ BẢN ===== */
+    function getBaseMilestone() {
+      const val = Number(localStorage.getItem(DB.BASE_LIMIT));
+      return val > 0 ? val : 36000000;
+    }
+
+    function openBaseMilestoneSheet() {
+      document.getElementById('base-milestone-input').value = getBaseMilestone();
+      document.getElementById('base-milestone-sheet').classList.add('open');
+    }
+
+    function closeBaseMilestoneSheet() {
+      document.getElementById('base-milestone-sheet').classList.remove('open');
+    }
+
+    function saveBaseMilestone() {
+      const v = Number(document.getElementById('base-milestone-input').value);
+      if (!v || v <= 0) {
+        alert('Vui lòng nhập số tiền mốc cơ bản hợp lệ!');
+        return;
+      }
+      localStorage.setItem(DB.BASE_LIMIT, String(v));
+      closeBaseMilestoneSheet();
+      renderAll();
+      recordActivity(`đã chỉnh sửa mốc cơ bản thành ${fmtVND(v)}`);
+    }
+
+    /* ===== SỬA NGÂN SÁCH QUỸ / THÁNG ===== */
+    function openEditFundMonthlyBudgetSheet() {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      document.getElementById('fund-monthly-budget-input').value = c.customFundBudget > 0 ? c.customFundBudget : '';
+      document.getElementById('edit-fund-budget-sheet').classList.add('open');
+    }
+
+    function closeEditFundMonthlyBudgetSheet() {
+      document.getElementById('edit-fund-budget-sheet').classList.remove('open');
+    }
+
+    function saveFundMonthlyBudget() {
+      const val = Number(document.getElementById('fund-monthly-budget-input').value) || 0;
+      const key = activeCycleKey();
+      patchCycle(key, { customFundBudget: val });
+      closeEditFundMonthlyBudgetSheet();
+      renderAll();
+    }
+
+    function resetFundMonthlyBudget() {
+      const key = activeCycleKey();
+      patchCycle(key, { customFundBudget: 0 });
+      closeEditFundMonthlyBudgetSheet();
+      renderAll();
+    }
+
+    /* ===== SỬA TỔNG NGÂN SÁCH CHI TIÊU THÁNG ===== */
+    function openEditTotalSpendBudgetSheet() {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      const cats = getSpendCategories();
+      const sumCats = cats.reduce((s, x) => s + (Number(x.budget) || 0), 0);
+      const currentVal = (Number(c.customTotalSpendBudget) || 0) > 0 ? Number(c.customTotalSpendBudget) : sumCats;
+      document.getElementById('total-spend-budget-input').value = currentVal;
+      document.getElementById('edit-total-spend-budget-sheet').classList.add('open');
+    }
+
+    function closeEditTotalSpendBudgetSheet() {
+      document.getElementById('edit-total-spend-budget-sheet').classList.remove('open');
+    }
+
+    function saveTotalSpendBudget() {
+      const val = Number(document.getElementById('total-spend-budget-input').value) || 0;
+      const key = activeCycleKey();
+      patchCycle(key, { customTotalSpendBudget: val });
+      closeEditTotalSpendBudgetSheet();
+      renderAll();
+      recordActivity(`đã chỉnh sửa tổng ngân sách chi tiêu tháng thành ${fmtVND(val)}`);
+    }
+
+    function resetTotalSpendBudget() {
+      const key = activeCycleKey();
+      patchCycle(key, { customTotalSpendBudget: 0 });
+      closeEditTotalSpendBudgetSheet();
+      renderAll();
+      recordActivity('đã đặt lại tổng ngân sách tháng theo tổng các hạng mục');
+    }
+
+    /* ===== HẠNG MỤC CHI TIÊU ===== */
+    function getSpendCategories() {
+      const saved = JSON.parse(localStorage.getItem(DB.SPEND_CATS) || 'null');
+      return Array.isArray(saved) && saved.length ? saved : JSON.parse(JSON.stringify(DEFAULT_SPEND_CATS));
+    }
+
+    function saveSpendCategories(list) {
+      localStorage.setItem(DB.SPEND_CATS, JSON.stringify(list));
+    }
+
+    function openEditSpendCatsSheet() {
+      const cats = getSpendCategories();
+      const box = document.getElementById('edit-spend-form-list');
+      box.innerHTML = '';
+      cats.forEach((c, idx) => {
+        box.insertAdjacentHTML('beforeend', `
+          <div class="edit-row-grid" data-idx="${idx}">
+            <div>
+              <input type="text" class="input-box sp-edit-name" value="${c.name}" placeholder="Tên hạng mục" style="margin-bottom:4px;" />
+              <input type="text" class="input-box sp-edit-note" value="${c.note || ''}" placeholder="Ghi chú" style="font-size:13px; padding:7px 10px;" />
+            </div>
+            <input type="number" class="num-input sp-edit-budget" style="width:100%;" value="${c.budget}" placeholder="Ngân sách" />
+          </div>
+        `);
+      });
+      document.getElementById('edit-spend-sheet').classList.add('open');
+    }
+
+    function addNewSpendCategoryRow() {
+      const box = document.getElementById('edit-spend-form-list');
+      box.insertAdjacentHTML('beforeend', `
+        <div class="edit-row-grid">
+          <div>
+            <input type="text" class="input-box sp-edit-name" value="" placeholder="Tên hạng mục mới" style="margin-bottom:4px;" />
+            <input type="text" class="input-box sp-edit-note" value="" placeholder="Ghi chú (tùy chọn)" style="font-size:13px; padding:7px 10px;" />
+          </div>
+          <input type="number" class="num-input sp-edit-budget" style="width:100%;" value="0" placeholder="Ngân sách" />
+        </div>
+      `);
+    }
+
+    function closeEditSpendCatsSheet() {
+      document.getElementById('edit-spend-sheet').classList.remove('open');
+    }
+
+    function saveEditSpendCats() {
+      const rows = document.querySelectorAll('#edit-spend-form-list .edit-row-grid');
+      const next = [];
+      rows.forEach((row, i) => {
+        const name = row.querySelector('.sp-edit-name').value.trim();
+        const note = row.querySelector('.sp-edit-note').value.trim();
+        const budget = Number(row.querySelector('.sp-edit-budget').value) || 0;
+        if (name) {
+          next.push({ id: 'c' + (i + 1), name, note, budget });
+        }
+      });
+      if (!next.length) {
+        alert('Cần ít nhất 1 hạng mục chi tiêu!');
+        return;
+      }
+      saveSpendCategories(next);
+      closeEditSpendCatsSheet();
+      renderAll();
+      recordActivity('đã cập nhật danh sách hạng mục chi tiêu');
+    }
+
+    /* ===== QUỸ TIẾT KIỆM (THÊM / SỬA / XÓA QUỸ & TỰ CỘNG THƯỞNG / THU NHẬP NGOÀI) ===== */
+    function getFundsConfig() {
+      const saved = JSON.parse(localStorage.getItem(DB.FUNDS_CFG) || 'null');
+      if (!Array.isArray(saved) || !saved.length) {
+        return JSON.parse(JSON.stringify(DEFAULT_FUNDS));
+      }
+      const hasPhongHo = saved.some(f => f.id === 'f5' || (f.name && f.name.trim().toLowerCase() === 'phòng hộ'));
+      if (!hasPhongHo) {
+        saved.push({ id: 'f5', name: 'Phòng hộ', manager: '', pct: 0, color: 'pink', deposited: 0, withdrawn: 0 });
+      }
+      return saved;
+    }
+
+    function saveFundsConfig(list) {
+      localStorage.setItem(DB.FUNDS_CFG, JSON.stringify(list));
+    }
+
+    function getActorAccountKey(userObj) {
+      if (userObj && userObj.email) return userObj.email.trim().toLowerCase();
+      if (userObj && userObj.name) return userObj.name.trim().toLowerCase();
+      return 'default_member';
+    }
+
+    /* ===== TÍNH TOÁN THƯỞNG & THU NHẬP NGOÀI (HỖ TRỢ NHIỀU LẦN NHẬP/THÁNG + CHỈNH SỬA) ===== */
+    let editingBonusId = null;
+    let editingExtraId = null;
+    let isEditingMySalary = false;
+    let stagedLoveP1Avatar = null;
+    let stagedLoveP2Avatar = null;
+
+    function normalizeCycleEntries(cycleObj) {
+      const members = loadMembers();
+      const k1 = getActorAccountKey(members[0]) !== 'default_member' ? getActorAccountKey(members[0]) : 'm1';
+      const k2 = getActorAccountKey(members[1]) !== 'default_member' ? getActorAccountKey(members[1]) : 'm2';
+
+      let bonusEntries = Array.isArray(cycleObj.bonusEntries) ? cycleObj.bonusEntries.map(x => ({ ...x })) : null;
+      if (!bonusEntries) {
+        bonusEntries = [];
+        const bMap = cycleObj.bonusByAcct || {};
+        if (Object.keys(bMap).length) {
+          Object.keys(bMap).forEach((accKey, i) => {
+            const amt = Number(bMap[accKey] && bMap[accKey].amount) || 0;
+            if (amt > 0) {
+              bonusEntries.push({
+                id: Date.now() - 50000 - i,
+                acctKey: accKey,
+                actorName: (bMap[accKey] && bMap[accKey].name) || accKey,
+                note: 'Tiền thưởng đã lưu',
+                amount: amt,
+                dateISO: getTodayISO()
+              });
+            }
+          });
+        } else {
+          if (Number(cycleObj.bonusM1)) {
+            bonusEntries.push({ id: 1001, acctKey: k1, actorName: (members[0] && members[0].name) || 'Thành viên 1', note: 'Tiền thưởng', amount: Number(cycleObj.bonusM1), dateISO: getTodayISO() });
+          }
+          if (Number(cycleObj.bonusM2)) {
+            bonusEntries.push({ id: 1002, acctKey: k2, actorName: (members[1] && members[1].name) || 'Thành viên 2', note: 'Tiền thưởng', amount: Number(cycleObj.bonusM2), dateISO: getTodayISO() });
+          }
+        }
+      }
+
+      let extraEntries = Array.isArray(cycleObj.extraEntries) ? [...cycleObj.extraEntries] : null;
+      if (!extraEntries) {
+        extraEntries = [];
+        const eMap = cycleObj.extraByAcct || {};
+        if (Object.keys(eMap).length) {
+          Object.keys(eMap).forEach((accKey, i) => {
+            const amt = Number(eMap[accKey] && eMap[accKey].amount) || 0;
+            if (amt > 0) {
+              extraEntries.push({
+                id: Date.now() - 40000 - i,
+                acctKey: accKey,
+                actorName: (eMap[accKey] && eMap[accKey].name) || accKey,
+                note: 'Kiếm thêm đã lưu',
+                amount: amt,
+                dateISO: getTodayISO()
+              });
+            }
+          });
+        } else {
+          if (Number(cycleObj.extraM1)) {
+            extraEntries.push({ id: 2001, acctKey: k1, actorName: (members[0] && members[0].name) || 'Thành viên 1', note: 'Kiếm thêm', amount: Number(cycleObj.extraM1), dateISO: getTodayISO() });
+          }
+          if (Number(cycleObj.extraM2)) {
+            extraEntries.push({ id: 2002, acctKey: k2, actorName: (members[1] && members[1].name) || 'Thành viên 2', note: 'Kiếm thêm', amount: Number(cycleObj.extraM2), dateISO: getTodayISO() });
+          }
+        }
+      }
+
+      return { bonusEntries, extraEntries };
+    }
+
+    function getCycleBonusAndExtraDetails(cycleObj, currentUserObj = null) {
+      const { bonusEntries, extraEntries } = normalizeCycleEntries(cycleObj);
+      const curUser = currentUserObj || JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      const myKey = getActorAccountKey(curUser);
+
+      const myBonusEntries = bonusEntries.filter(x => x.acctKey === myKey);
+      const myExtraEntries = extraEntries.filter(x => x.acctKey === myKey);
+
+      const myBonus = myBonusEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const myExtra = myExtraEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+
+      const totalBonus = bonusEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const bnShared = totalBonus * 0.8;
+      const bnSave = bnShared * 0.5;     // 50% quỹ chung -> Tiết kiệm dài hạn
+      const bnParents = bnShared * 0.3;  // 30% quỹ chung -> Sức khỏe & biếu bố mẹ
+      const bnTravel = bnShared * 0.2;   // 20% quỹ chung -> Du lịch
+      const bnPersonal = totalBonus * 0.2;
+
+      // Gom tổng tiền kiếm thêm theo từng tài khoản trong tháng để xét mốc > 2 triệu
+      const extraSumByAcct = {};
+      const extraActorNameByAcct = {};
+      extraEntries.forEach(item => {
+        const k = item.acctKey || 'default';
+        extraSumByAcct[k] = (extraSumByAcct[k] || 0) + (Number(item.amount) || 0);
+        extraActorNameByAcct[k] = item.actorName || k;
+      });
+
+      let exShared = 0;
+      let exPersonal = 0;
+      const addedItems = [];
+
+      bonusEntries.forEach(entry => {
+        const amt = Number(entry.amount) || 0;
+        if (amt > 0) {
+          addedItems.push({
+            type: `Thưởng Lễ / Tết${entry.note ? ' (' + entry.note + ')' : ''}`,
+            person: entry.actorName || 'Thành viên',
+            sourceAmt: amt,
+            fundAmt: amt * 0.8
+          });
+        }
+      });
+
+      Object.keys(extraSumByAcct).forEach(accKey => {
+        const amt = Number(extraSumByAcct[accKey]) || 0;
+        if (amt > 0) {
+          if (amt > 2000000) {
+            const toFund = amt * 0.5;
+            exShared += toFund;
+            exPersonal += amt - toFund;
+            addedItems.push({
+              type: 'Tổng kiếm thêm ngoài (> 2tr)',
+              person: extraActorNameByAcct[accKey] || accKey,
+              sourceAmt: amt,
+              fundAmt: toFund
+            });
+          } else {
+            exPersonal += amt;
+          }
+        }
+      });
+
+      const myExtraEligible = myExtra > 2000000;
+      const myExtraShared = myExtraEligible ? myExtra * 0.5 : 0;
+
+      return {
+        bonusEntries,
+        extraEntries,
+        myBonusEntries,
+        myExtraEntries,
+        myBonus,
+        myExtra,
+        myExtraEligible,
+        myExtraShared,
+        totalBonus,
+        bnShared,
+        bnSave,
+        bnParents,
+        bnTravel,
+        bnPersonal,
+        exShared,
+        exPersonal,
+        totalAutoAdded: bnShared + exShared,
+        addedItems
+      };
+    }
+
+    function getAutoBonusAndExtraDistribution(cycleObj) {
+      return getCycleBonusAndExtraDetails(cycleObj);
+    }
+
+    function buildFundEditCardHtml(f, defaultMgr) {
+      return `
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:10px; margin-bottom:10px;" class="fund-edit-card">
+          <div style="display:grid; grid-template-columns:1fr 74px 32px; gap:6px; margin-bottom:6px; align-items:center;">
+            <input type="text" class="input-box f-ed-name" value="${f.name || ''}" placeholder="Tên quỹ mới" />
+            <input type="number" class="num-input f-ed-pct" style="width:100%;" value="${f.pct || 0}" placeholder="%" />
+            <button type="button" onclick="this.closest('.fund-edit-card').remove()" title="Xóa quỹ" style="border:none; background:#fee2e2; color:#dc2626; width:32px; height:36px; border-radius:10px; font-weight:700; cursor:pointer;">×</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+            <input type="text" class="input-box f-ed-mgr" value="${f.manager || defaultMgr}" placeholder="Quản lý" style="font-size:13px; padding:7px 8px;" />
+            <input type="number" class="num-input f-ed-dep" value="${f.deposited || 0}" placeholder="Đã nạp" style="width:100%; font-size:13px; padding:7px 8px;" />
+            <input type="number" class="num-input f-ed-with" value="${f.withdrawn || 0}" placeholder="Đã rút" style="width:100%; font-size:13px; padding:7px 8px;" />
+          </div>
+        </div>
+      `;
+    }
+
+    function openEditFundsSheet() {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      document.getElementById('sheet-fund-monthly-target').value = c.customFundBudget > 0 ? c.customFundBudget : '';
+
+      const funds = getFundsConfig();
+      const members = loadMembers();
+      const m1Name = (members[0] && members[0].name) || 'Nhi';
+      const m2Name = (members[1] && members[1].name) || 'Thành viên 2';
+      const box = document.getElementById('edit-funds-form-list');
+      box.innerHTML = '';
+
+      funds.forEach((f, i) => {
+        const defaultMgr = i % 2 === 0 ? m1Name : m2Name;
+        box.insertAdjacentHTML('beforeend', buildFundEditCardHtml(f, defaultMgr));
+      });
+      document.getElementById('edit-funds-sheet').classList.add('open');
+    }
+
+    function addNewFundRow() {
+      const members = loadMembers();
+      const m1Name = (members[0] && members[0].name) || 'Nhi';
+      const box = document.getElementById('edit-funds-form-list');
+      box.insertAdjacentHTML('beforeend', buildFundEditCardHtml({
+        name: '',
+        pct: 0,
+        manager: m1Name,
+        deposited: 0,
+        withdrawn: 0
+      }, m1Name));
+    }
+
+    function closeEditFundsSheet() {
+      document.getElementById('edit-funds-sheet').classList.remove('open');
+    }
+
+    function saveEditFunds() {
+      const key = activeCycleKey();
+      const customBudgetVal = Number(document.getElementById('sheet-fund-monthly-target').value) || 0;
+      patchCycle(key, { customFundBudget: customBudgetVal });
+
+      const cards = document.querySelectorAll('#edit-funds-form-list .fund-edit-card');
+      const colorClasses = ['', 'green', 'amber', 'purple', 'pink', 'teal'];
+      const next = [];
+      cards.forEach((c, idx) => {
+        const name = c.querySelector('.f-ed-name').value.trim();
+        const pct = Number(c.querySelector('.f-ed-pct').value) || 0;
+        const manager = c.querySelector('.f-ed-mgr').value.trim();
+        const deposited = Number(c.querySelector('.f-ed-dep').value) || 0;
+        const withdrawn = Number(c.querySelector('.f-ed-with').value) || 0;
+        if (name) {
+          next.push({
+            id: 'f' + (idx + 1),
+            name,
+            pct,
+            manager,
+            color: colorClasses[idx % colorClasses.length],
+            deposited,
+            withdrawn
+          });
+        }
+      });
+      if (!next.length) {
+        alert('Cần giữ lại ít nhất 1 quỹ tiết kiệm!');
+        return;
+      }
+      saveFundsConfig(next);
+      closeEditFundsSheet();
+      renderAll();
+      recordActivity('đã chỉnh sửa danh sách quỹ tiết kiệm');
+    }
+
+    /* ===== CHU KỲ THÁNG & KHOẢN CHI ===== */
+    function activeCycleKey() {
+      const picker = document.getElementById('cycle-picker');
+      if (!picker.value) {
+        // Tự động xác định chu kỳ tháng dựa trên ngày bắt đầu chu kỳ
+        const now = new Date();
+        const startDay = getCycleStartDay();
+        let y = now.getFullYear();
+        let m = now.getMonth() + 1;
+        if (startDay > 1 && now.getDate() < startDay) {
+          m -= 1;
+          if (m === 0) {
+            m = 12;
+            y -= 1;
+          }
+        }
+        picker.value = `${y}-${String(m).padStart(2, '0')}`;
+      }
+      return picker.value;
+    }
+
+    function getAllCycles() {
+      return JSON.parse(localStorage.getItem(DB.CYCLES) || '{}');
+    }
+
+    function getCycle(key) {
+      const all = getAllCycles();
+      return all[key] || {
+        m1Income: 0,
+        m2Income: 0,
+        salaryByAcct: {},
+        bonusEntries: [],
+        extraEntries: [],
+        bonus: 0,
+        extra: 0,
+        customFundBudget: 0,
+        depositedThisCycle: 0,
+        expenses: []
+      };
+    }
+
+    function patchCycle(key, patch) {
+      const all = getAllCycles();
+      all[key] = { ...getCycle(key), ...patch };
+      localStorage.setItem(DB.CYCLES, JSON.stringify(all));
+    }
+
+    function onCycleChanged() {
+      isEditingMySalary = false;
+      editingBonusId = null;
+      editingExtraId = null;
+      renderAll();
+    }
+
+    function getCycleSalaries(cycleObj) {
+      const members = loadMembers();
+      const current = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      const m1 = members[0] || current || { name: 'Nhi', email: '' };
+      const m2 = members[1] || { name: 'Anh Tú', email: '' };
+
+      const k1 = getActorAccountKey(m1);
+      const k2 = getActorAccountKey(m2);
+      const salMap = cycleObj.salaryByAcct || {};
+
+      const m1Inc = salMap[k1] !== undefined ? Number(salMap[k1].amount) || 0 : (Number(cycleObj.m1Income) || 0);
+      const m2Inc = salMap[k2] !== undefined ? Number(salMap[k2].amount) || 0 : (Number(cycleObj.m2Income) || 0);
+
+      return { m1, m2, k1, k2, m1Inc, m2Inc, totalSalary: m1Inc + m2Inc };
+    }
+
+    function saveMySalary() {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      if (!user.email && !user.name) {
+        alert('Vui lòng đăng nhập tài khoản trước khi nhập lương!');
+        return;
+      }
+      const amt = Number(document.getElementById('inc-my-input').value) || 0;
+      if (amt <= 0) {
+        alert('Vui lòng nhập số tiền lương hợp lệ!');
+        return;
+      }
+
+      const myKey = getActorAccountKey(user);
+      const members = loadMembers();
+      const m1 = members[0] || user;
+      const m2 = members[1] || { name: 'Anh Tú', email: '' };
+      const k1 = getActorAccountKey(m1);
+      const k2 = getActorAccountKey(m2);
+
+      const salaryByAcct = { ...(c.salaryByAcct || {}) };
+      salaryByAcct[myKey] = {
+        amount: amt,
+        name: user.name || 'Thành viên',
+        email: user.email || '',
+        updatedAt: formatDateVN(new Date())
+      };
+
+      const patch = { salaryByAcct };
+      if (myKey === k1) patch.m1Income = amt;
+      else if (myKey === k2) patch.m2Income = amt;
+      else patch.m1Income = amt;
+
+      patchCycle(key, patch);
+      isEditingMySalary = false;
+      renderAll();
+      recordActivity(`đã lưu lương tháng (${fmtVND(amt)})`);
+    }
+
+    function editMySalary() {
+      isEditingMySalary = true;
+      renderAll(true);
+      const inp = document.getElementById('inc-my-input');
+      if (inp) inp.focus();
+    }
+
+    /* ===== THƯỞNG LỄ / TẾT: NHẬP NHIỀU LẦN, CỘNG DỒN & CHỈNH SỬA ===== */
+    function saveBonusEntry() {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      const acctKey = getActorAccountKey(user);
+      const note = document.getElementById('bn-entry-note').value.trim() || 'Tiền thưởng';
+      const amount = Number(document.getElementById('bn-entry-amount').value) || 0;
+
+      if (amount <= 0) {
+        alert('Vui lòng nhập số tiền thưởng hợp lệ!');
+        return;
+      }
+
+      const { bonusEntries } = normalizeCycleEntries(c);
+      if (editingBonusId !== null) {
+        const idx = bonusEntries.findIndex(x => x.id === editingBonusId);
+        if (idx > -1) {
+          bonusEntries[idx] = {
+            ...bonusEntries[idx],
+            note,
+            amount
+          };
+        }
+        editingBonusId = null;
+      } else {
+        bonusEntries.push({
+          id: Date.now(),
+          acctKey,
+          actorName: user.name || 'Thành viên',
+          email: user.email || '',
+          note,
+          amount,
+          dateISO: getTodayISO()
+        });
+      }
+
+      const totalBonus = bonusEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      patchCycle(key, { bonusEntries, bonus: totalBonus, bonusM1: 0, bonusM2: 0, bonusByAcct: {} });
+
+      document.getElementById('bn-entry-note').value = '';
+      document.getElementById('bn-entry-amount').value = '';
+      renderAll();
+      recordActivity(`đã lưu khoản thưởng "${note}" (${fmtVND(amount)})`);
+    }
+
+    function startEditBonusEntry(id) {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      const { bonusEntries } = normalizeCycleEntries(c);
+      const target = bonusEntries.find(x => x.id === id);
+      if (!target) return;
+
+      editingBonusId = id;
+      document.getElementById('bn-entry-note').value = target.note || '';
+      document.getElementById('bn-entry-amount').value = target.amount || '';
+      document.getElementById('bn-save-btn').textContent = 'Cập nhật';
+      document.getElementById('bn-editing-banner').style.display = 'flex';
+      document.getElementById('bn-entry-amount').focus();
+    }
+
+    function cancelEditBonusEntry() {
+      editingBonusId = null;
+      document.getElementById('bn-entry-note').value = '';
+      document.getElementById('bn-entry-amount').value = '';
+      document.getElementById('bn-save-btn').textContent = 'Lưu';
+      document.getElementById('bn-editing-banner').style.display = 'none';
+    }
+
+    function deleteBonusEntry(id) {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      const { bonusEntries } = normalizeCycleEntries(c);
+      const next = bonusEntries.filter(x => x.id !== id);
+      const totalBonus = next.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      if (editingBonusId === id) cancelEditBonusEntry();
+      patchCycle(key, { bonusEntries: next, bonus: totalBonus, bonusM1: 0, bonusM2: 0, bonusByAcct: {} });
+      renderAll();
+    }
+
+    /* ===== TIỀN KIẾM THÊM NGOÀI: NHẬP NHIỀU LẦN, CỘNG DỒN & CHỈNH SỬA ===== */
+    function saveExtraEntry() {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      const acctKey = getActorAccountKey(user);
+      const note = document.getElementById('ex-entry-note').value.trim() || 'Kiếm thêm ngoài';
+      const amount = Number(document.getElementById('ex-entry-amount').value) || 0;
+
+      if (amount <= 0) {
+        alert('Vui lòng nhập số tiền kiếm thêm hợp lệ!');
+        return;
+      }
+
+      const { extraEntries } = normalizeCycleEntries(c);
+      if (editingExtraId !== null) {
+        const idx = extraEntries.findIndex(x => x.id === editingExtraId);
+        if (idx > -1) {
+          extraEntries[idx] = {
+            ...extraEntries[idx],
+            note,
+            amount
+          };
+        }
+        editingExtraId = null;
+      } else {
+        extraEntries.push({
+          id: Date.now(),
+          acctKey,
+          actorName: user.name || 'Thành viên',
+          email: user.email || '',
+          note,
+          amount,
+          dateISO: getTodayISO()
+        });
+      }
+
+      const totalExtra = extraEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      patchCycle(key, { extraEntries, extra: totalExtra, extraM1: 0, extraM2: 0, extraByAcct: {} });
+
+      document.getElementById('ex-entry-note').value = '';
+      document.getElementById('ex-entry-amount').value = '';
+      renderAll();
+      recordActivity(`đã lưu khoản kiếm thêm "${note}" (${fmtVND(amount)})`);
+    }
+
+    function startEditExtraEntry(id) {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      const { extraEntries } = normalizeCycleEntries(c);
+      const target = extraEntries.find(x => x.id === id);
+      if (!target) return;
+
+      editingExtraId = id;
+      document.getElementById('ex-entry-note').value = target.note || '';
+      document.getElementById('ex-entry-amount').value = target.amount || '';
+      document.getElementById('ex-save-btn').textContent = 'Cập nhật';
+      document.getElementById('ex-editing-banner').style.display = 'flex';
+      document.getElementById('ex-entry-amount').focus();
+    }
+
+    function cancelEditExtraEntry() {
+      editingExtraId = null;
+      document.getElementById('ex-entry-note').value = '';
+      document.getElementById('ex-entry-amount').value = '';
+      document.getElementById('ex-save-btn').textContent = 'Lưu';
+      document.getElementById('ex-editing-banner').style.display = 'none';
+    }
+
+    function deleteExtraEntry(id) {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      const { extraEntries } = normalizeCycleEntries(c);
+      const next = extraEntries.filter(x => x.id !== id);
+      const totalExtra = next.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      if (editingExtraId === id) cancelEditExtraEntry();
+      patchCycle(key, { extraEntries: next, extra: totalExtra, extraM1: 0, extraM2: 0, extraByAcct: {} });
+      renderAll();
+    }
+
+    function getEffectiveMonthlyFundBudget(cycleObj, autoFundsBudget) {
+      return (Number(cycleObj.customFundBudget) || 0) > 0
+        ? Number(cycleObj.customFundBudget)
+        : autoFundsBudget;
+    }
+
+    function depositFullMonth() {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      const { totalSalary } = getCycleSalaries(c);
+      const baseLimit = getBaseMilestone();
+      const baseTotal = Math.min(totalSalary, baseLimit);
+      const autoFundsBudget = Math.round(baseTotal * (20 / 36));
+      const targetFundBudget = getEffectiveMonthlyFundBudget(c, autoFundsBudget);
+
+      if (targetFundBudget <= 0) {
+        alert('Chưa có thu nhập tháng hoặc ngân sách quỹ để nạp!');
+        return;
+      }
+      const funds = getFundsConfig();
+      let addedSum = 0;
+      funds.forEach(f => {
+        const addAmt = Math.round(targetFundBudget * ((Number(f.pct) || 0) / 100));
+        f.deposited = (Number(f.deposited) || 0) + addAmt;
+        addedSum += addAmt;
+      });
+      saveFundsConfig(funds);
+
+      patchCycle(key, {
+        depositedThisCycle: (Number(c.depositedThisCycle) || 0) + addedSum
+      });
+
+      renderAll();
+      recordActivity(`đã nạp đủ quỹ tháng (${fmtVND(addedSum)})`);
+    }
+
+    function addExpenseItem() {
+      const catId = document.getElementById('exp-cat-select').value;
+      const noteEl = document.getElementById('exp-note');
+      const dateEl = document.getElementById('exp-date');
+      const payerEl = document.getElementById('exp-payer-select');
+      const amtEl = document.getElementById('exp-amount');
+
+      const note = noteEl.value.trim();
+      const amount = Number(amtEl.value) || 0;
+      const dateISO = dateEl.value || getTodayISO();
+      const payer = payerEl.value || 'Thành viên';
+
+      if (!note || amount <= 0) {
+        alert('Vui lòng nhập nội dung và số tiền chi tiêu!');
+        return;
+      }
+      const cats = getSpendCategories();
+      const catObj = cats.find(x => x.id === catId) || cats[0];
+      const key = activeCycleKey();
+      const c = getCycle(key);
+
+      const item = {
+        id: Date.now(),
+        catId: catObj.id,
+        catName: catObj.name,
+        note,
+        amount,
+        by: payer,
+        dateISO: dateISO
+      };
+      patchCycle(key, { expenses: [item, ...(c.expenses || [])] });
+      noteEl.value = '';
+      amtEl.value = '';
+      renderAll();
+      recordActivity(`đã thêm khoản chi "${note}" (${fmtVND(amount)})`);
+    }
+
+    function deleteExpenseItem(id) {
+      const key = activeCycleKey();
+      const c = getCycle(key);
+      patchCycle(key, { expenses: (c.expenses || []).filter(x => x.id !== id) });
+      renderAll();
+    }
+
+    /* ===== CÀI ĐẶT AVATAR, CHU KỲ CHI TIÊU & QUY TẮC TÀI CHÍNH ===== */
+    function openSettingsSheet() {
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      stagedAvatarBase64 = null;
+      document.getElementById('set-name-input').value = user.name || '';
+      document.getElementById('set-email-box').value = user.email || '';
+      document.getElementById('set-cycle-start-day').value = getCycleStartDay();
+      paintAvatar(document.getElementById('set-av-preview'), user, '#f59e0b');
+      document.getElementById('settings-sheet').classList.add('open');
+    }
+
+    function closeSettingsSheet() {
+      document.getElementById('settings-sheet').classList.remove('open');
+    }
+
+    function toggleRulesInSettings() {
+      isRulesOpen = !isRulesOpen;
+      const body = document.getElementById('settings-rules-body');
+      const btn = document.getElementById('btn-toggle-rules');
+      body.style.display = isRulesOpen ? 'block' : 'none';
+      btn.textContent = isRulesOpen ? 'Thu gọn ▲' : 'Mở rộng ▼';
+    }
+
+    function onSelectNewAvatar(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        stagedAvatarBase64 = reader.result;
+        document.getElementById('set-av-preview').innerHTML = `<img src="${stagedAvatarBase64}" alt="" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileChanges() {
+      const newName = document.getElementById('set-name-input').value.trim();
+      const startDayInput = Number(document.getElementById('set-cycle-start-day').value);
+      if (startDayInput >= 1 && startDayInput <= 28) {
+        localStorage.setItem(DB.CYCLE_START_DAY, String(startDayInput));
+      } else {
+        alert('Ngày bắt đầu chu kỳ cần nằm trong khoảng từ 1 đến 28!');
+        return;
+      }
+
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      if (!user.email) return;
+
+      const updated = {
+        ...user,
+        name: newName || user.name,
+        avatar: stagedAvatarBase64 !== null ? stagedAvatarBase64 : (user.avatar || '')
+      };
+
+      localStorage.setItem(DB.CURRENT, JSON.stringify(updated));
+
+      const members = loadMembers();
+      const idx = members.findIndex(m => m.email === user.email);
+      if (idx > -1) {
+        members[idx] = updated;
+        storeMembers(members);
+      }
+
+      stagedAvatarBase64 = null;
+      closeSettingsSheet();
+      renderAll();
+      showAppToast(`✓ Đã lưu chu kỳ từ ngày ${startDayInput} hằng tháng`);
+    }
+
+    /* ===== IN LOVE, TỰ TÍNH TUỔI & ĐẾM NGƯỢC 10 NĂM TỚI ===== */
+    function calculateAgeFromBirthday(bdayStr) {
+      if (!bdayStr) return null;
+      const b = new Date(bdayStr + 'T00:00:00');
+      if (isNaN(b.getTime())) return null;
+      const now = new Date();
+      let age = now.getFullYear() - b.getFullYear();
+      const mDiff = now.getMonth() - b.getMonth();
+      if (mDiff < 0 || (mDiff === 0 && now.getDate() < b.getDate())) {
+        age--;
+      }
+      return age >= 0 ? age : null;
+    }
+
+    function getZodiacSignFromDate(bdayStr) {
+      if (!bdayStr) return '';
+      const parts = bdayStr.split('-');
+      if (parts.length < 3) return '';
+      const m = Number(parts[1]);
+      const d = Number(parts[2]);
+      if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return '♈ Bạch Dương';
+      if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return '♉ Kim Ngưu';
+      if ((m === 5 && d >= 21) || (m === 6 && d <= 21)) return '♊ Song Tử';
+      if ((m === 6 && d >= 22) || (m === 7 && d <= 22)) return '♋ Cự Giải';
+      if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) return '♌ Sư Tử';
+      if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) return '♍ Xử Nữ';
+      if ((m === 9 && d >= 23) || (m === 10 && d <= 23)) return '♎ Thiên Bình';
+      if ((m === 10 && d >= 24) || (m === 11 && d <= 22)) return '♏ Bọ Cạp';
+      if ((m === 11 && d >= 23) || (m === 12 && d <= 21)) return '♐ Nhân Mã';
+      if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) return '♑ Ma Kết';
+      if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) return '♒ Bảo Bình';
+      return '♓ Song Ngư';
+    }
+
+    function onLoveBdayChange(personIndex) {
+      const bdayVal = document.getElementById(`lv-p${personIndex}-bday`).value;
+      const age = calculateAgeFromBirthday(bdayVal);
+      const genderSymbol = personIndex === 1 ? '♀' : '♂';
+      if (age !== null) {
+        document.getElementById(`lv-p${personIndex}-age`).value = `${genderSymbol} ${age}`;
+      }
+      const zodiac = getZodiacSignFromDate(bdayVal);
+      if (zodiac) {
+        document.getElementById(`lv-p${personIndex}-zodiac`).value = zodiac;
+      }
+    }
+
+    function getLoveConfig() {
+      const members = loadMembers();
+      const current = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      const m1 = members[0] || current || { name: 'Nhi', avatar: '' };
+      const m2 = members[1] || { name: 'Anh Tú', avatar: '' };
+      const saved = JSON.parse(localStorage.getItem(DB.INLOVE) || 'null');
+      return saved || {
+        startDate: '2021-08-21',
+        p1Name: m1.name,
+        p1Age: '♀ 25',
+        p1Zodiac: '♋ Cự Giải',
+        p1Bday: '2001-07-15',
+        p1Avatar: m1.avatar || '',
+        p2Name: m2.name,
+        p2Age: '♂ 26',
+        p2Zodiac: '♈ Bạch Dương',
+        p2Bday: '2000-04-10',
+        p2Avatar: m2.avatar || '',
+        coverBg: ''
+      };
+    }
+
+    function changeLovePersonAvatar(personIndex, e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const d = getLoveConfig();
+        if (personIndex === 1) d.p1Avatar = reader.result;
+        else d.p2Avatar = reader.result;
+        localStorage.setItem(DB.INLOVE, JSON.stringify(d));
+        renderLoveUI();
+        recordActivity(`đã cập nhật ảnh đại diện trong trang In love`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function onStageLoveAvatar(personIndex, e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (personIndex === 1) {
+          stagedLoveP1Avatar = reader.result;
+          document.getElementById('lv-p1-av-preview').innerHTML = `<img src="${reader.result}" alt="" />`;
+        } else {
+          stagedLoveP2Avatar = reader.result;
+          document.getElementById('lv-p2-av-preview').innerHTML = `<img src="${reader.result}" alt="" />`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openLoveSheet() {
+      const d = getLoveConfig();
+      const members = loadMembers();
+      const current = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      const u1 = members.find(m => m.name === d.p1Name) || members[0] || current;
+      const u2 = members.find(m => m.name === d.p2Name) || members[1] || { name: d.p2Name, avatar: '' };
+
+      stagedLoveP1Avatar = null;
+      stagedLoveP2Avatar = null;
+
+      document.getElementById('lv-date-input').value = d.startDate || '2021-08-21';
+      document.getElementById('lv-p1-name').value = d.p1Name || '';
+      document.getElementById('lv-p1-bday').value = d.p1Bday || '';
+      const autoAge1 = calculateAgeFromBirthday(d.p1Bday);
+      document.getElementById('lv-p1-age').value = autoAge1 !== null ? `♀ ${autoAge1}` : (d.p1Age || '');
+      document.getElementById('lv-p1-zodiac').value = d.p1Zodiac || '';
+
+      document.getElementById('lv-p2-name').value = d.p2Name || '';
+      document.getElementById('lv-p2-bday').value = d.p2Bday || '';
+      const autoAge2 = calculateAgeFromBirthday(d.p2Bday);
+      document.getElementById('lv-p2-age').value = autoAge2 !== null ? `♂ ${autoAge2}` : (d.p2Age || '');
+      document.getElementById('lv-p2-zodiac').value = d.p2Zodiac || '';
+
+      paintAvatar(document.getElementById('lv-p1-av-preview'), { name: d.p1Name, avatar: d.p1Avatar || u1.avatar }, '#fbcfe8');
+      paintAvatar(document.getElementById('lv-p2-av-preview'), { name: d.p2Name, avatar: d.p2Avatar || u2.avatar }, '#dbeafe');
+
+      document.getElementById('inlove-sheet').classList.add('open');
+    }
+
+    function closeLoveSheet() {
+      document.getElementById('inlove-sheet').classList.remove('open');
+    }
+
+    function saveLoveChanges() {
+      const prev = getLoveConfig();
+      const p1Bday = document.getElementById('lv-p1-bday').value || prev.p1Bday;
+      const p2Bday = document.getElementById('lv-p2-bday').value || prev.p2Bday;
+
+      const calcAge1 = calculateAgeFromBirthday(p1Bday);
+      const calcAge2 = calculateAgeFromBirthday(p2Bday);
+
+      const rawAge1 = document.getElementById('lv-p1-age').value.trim();
+      const rawAge2 = document.getElementById('lv-p2-age').value.trim();
+
+      const next = {
+        ...prev,
+        startDate: document.getElementById('lv-date-input').value || prev.startDate,
+        p1Name: document.getElementById('lv-p1-name').value.trim() || prev.p1Name,
+        p1Bday,
+        p1Age: calcAge1 !== null ? `♀ ${calcAge1}` : rawAge1,
+        p1Zodiac: document.getElementById('lv-p1-zodiac').value.trim() || getZodiacSignFromDate(p1Bday),
+        p1Avatar: stagedLoveP1Avatar !== null ? stagedLoveP1Avatar : (prev.p1Avatar || ''),
+        p2Name: document.getElementById('lv-p2-name').value.trim() || prev.p2Name,
+        p2Bday,
+        p2Age: calcAge2 !== null ? `♂ ${calcAge2}` : rawAge2,
+        p2Zodiac: document.getElementById('lv-p2-zodiac').value.trim() || getZodiacSignFromDate(p2Bday),
+        p2Avatar: stagedLoveP2Avatar !== null ? stagedLoveP2Avatar : (prev.p2Avatar || '')
+      };
+      localStorage.setItem(DB.INLOVE, JSON.stringify(next));
+      stagedLoveP1Avatar = null;
+      stagedLoveP2Avatar = null;
+      closeLoveSheet();
+      renderLoveUI();
+      recordActivity('đã chỉnh sửa thông tin trang In love');
+    }
+
+    function changeLoveCover(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const d = getLoveConfig();
+        d.coverBg = reader.result;
+        localStorage.setItem(DB.INLOVE, JSON.stringify(d));
+        renderLoveUI();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleSpecialDays() {
+      isSpecialDaysOpen = !isSpecialDaysOpen;
+      const sec = document.getElementById('special-days-section');
+      const btn = document.getElementById('btn-toggle-special');
+      sec.classList.toggle('open', isSpecialDaysOpen);
+      btn.classList.toggle('expanded', isSpecialDaysOpen);
+      if (isSpecialDaysOpen) {
+        renderSpecialEventsList();
+      }
+    }
+
+    function openAddSpecialEventSheet() {
+      document.getElementById('sp-ev-icon').value = '💖';
+      document.getElementById('sp-ev-title').value = '';
+      document.getElementById('sp-ev-date').value = '';
+      document.getElementById('sp-ev-yearly').checked = true;
+      document.getElementById('add-special-sheet').classList.add('open');
+    }
+
+    function closeAddSpecialEventSheet() {
+      document.getElementById('add-special-sheet').classList.remove('open');
+    }
+
+    function saveNewSpecialEvent() {
+      const icon = document.getElementById('sp-ev-icon').value.trim() || '💖';
+      const title = document.getElementById('sp-ev-title').value.trim();
+      const dateStr = document.getElementById('sp-ev-date').value;
+      const yearly = document.getElementById('sp-ev-yearly').checked;
+
+      if (!title || !dateStr) {
+        alert('Vui lòng nhập tên ngày đặc biệt và chọn ngày!');
+        return;
+      }
+
+      const custom = JSON.parse(localStorage.getItem(DB.CUSTOM_EVENTS) || '[]');
+      custom.push({ id: Date.now(), icon, title, dateStr, yearly });
+      localStorage.setItem(DB.CUSTOM_EVENTS, JSON.stringify(custom));
+      closeAddSpecialEventSheet();
+      renderSpecialEventsList();
+    }
+
+    function deleteCustomEvent(id) {
+      const custom = JSON.parse(localStorage.getItem(DB.CUSTOM_EVENTS) || '[]').filter(x => x.id !== id);
+      localStorage.setItem(DB.CUSTOM_EVENTS, JSON.stringify(custom));
+      renderSpecialEventsList();
+    }
+
+    function getNextAnnualOccurrence(month, day, todayZero) {
+      let candidate = new Date(todayZero.getFullYear(), month - 1, day);
+      if (candidate < todayZero) {
+        candidate = new Date(todayZero.getFullYear() + 1, month - 1, day);
+      }
+      return candidate;
+    }
+
+    function renderSpecialEventsList() {
+      const d = getLoveConfig();
+      const now = new Date();
+      const todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const horizonDate = new Date(todayZero.getFullYear() + 10, todayZero.getMonth(), todayZero.getDate());
+      const start = new Date(d.startDate + 'T00:00:00');
+      const totalDays = Math.max(0, Math.floor((todayZero - start) / 86400000));
+
+      const events = [];
+
+      // 1. Các ngày lễ cố định & ngày tình yêu trong 10 năm tới
+      const annualHolidays = [
+        { icon: '🎆', title: 'Tết Dương Lịch (01/01)', m: 1, day: 1 },
+        { icon: '💝', title: 'Lễ Tình Nhân Valentine (14/02)', m: 2, day: 14 },
+        { icon: '🌷', title: 'Quốc tế Phụ nữ (08/03)', m: 3, day: 8 },
+        { icon: '🤍', title: 'Valentine Trắng (14/03)', m: 3, day: 14 },
+        { icon: '🇻🇳', title: 'Lễ Giải phóng 30/04', m: 4, day: 30 },
+        { icon: '👷', title: 'Quốc tế Lao động (01/05)', m: 5, day: 1 },
+        { icon: '🧸', title: 'Quốc tế Thiếu nhi (01/06)', m: 6, day: 1 },
+        { icon: '💋', title: 'Ngày Quốc tế Nụ Hôn (06/07)', m: 7, day: 6 },
+        { icon: '🎊', title: 'Quốc Khánh (02/09)', m: 9, day: 2 },
+        { icon: '💐', title: 'Phụ nữ Việt Nam (20/10)', m: 10, day: 20 },
+        { icon: '🎃', title: 'Lễ Hội Halloween (31/10)', m: 10, day: 31 },
+        { icon: '👨', title: 'Quốc tế Nam giới (19/11)', m: 11, day: 19 },
+        { icon: '🎄', title: 'Lễ Giáng Sinh Noel (25/12)', m: 12, day: 25 }
+      ];
+
+      for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
+        annualHolidays.forEach(h => {
+          const dt = new Date(yr, h.m - 1, h.day);
+          if (dt >= todayZero && dt <= horizonDate) {
+            events.push({ icon: h.icon, title: `${h.title} • ${yr}`, date: dt });
+          }
+        });
+      }
+
+      // 2. Tết Nguyên Đán & Tết Trung Thu trong 10 năm tới
+      Object.keys(LUNAR_NEW_YEAR_MAP).forEach(yrStr => {
+        const candidate = new Date(LUNAR_NEW_YEAR_MAP[yrStr] + 'T00:00:00');
+        if (candidate >= todayZero && candidate <= horizonDate) {
+          events.push({ icon: '🧧', title: `Tết Nguyên Đán ${yrStr} (Mùng 1 Tết)`, date: candidate });
+        }
+      });
+
+      Object.keys(MID_AUTUMN_SOLAR_MAP).forEach(yrStr => {
+        const candidate = new Date(MID_AUTUMN_SOLAR_MAP[yrStr] + 'T00:00:00');
+        if (candidate >= todayZero && candidate <= horizonDate) {
+          events.push({ icon: '🏮', title: `Tết Trung Thu ${yrStr} (Rằm tháng 8)`, date: candidate });
+        }
+      });
+
+      // 3. Kỷ niệm năm yêu nhau & các cột mốc tròn 100 / 500 / 1000 ngày trong 10 năm tới
+      if (!isNaN(start.getTime())) {
+        for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
+          const annivDate = new Date(yr, start.getMonth(), start.getDate());
+          const yearsCount = yr - start.getFullYear();
+          if (yearsCount > 0 && annivDate >= todayZero && annivDate <= horizonDate) {
+            const label = yearsCount === 5 ? '💍 Kỷ niệm 5 năm yêu nhau (Đám cưới Gỗ)'
+              : yearsCount === 10 ? '💎 Kỷ niệm 10 năm yêu nhau (Đám cưới Thiếc)'
+              : `💍 Kỷ niệm ${yearsCount} năm yêu nhau`;
+            events.push({
+              icon: yearsCount % 5 === 0 ? '👑' : '💍',
+              title: label,
+              date: annivDate
+            });
+          }
+        }
+
+        const firstMilestone = (Math.floor(totalDays / 100) + 1) * 100;
+        for (let ms = firstMilestone; ms <= totalDays + 3660; ms += 100) {
+          const milestoneDate = new Date(start.getTime() + ms * 86400000);
+          if (milestoneDate >= todayZero && milestoneDate <= horizonDate) {
+            const isMajor = ms % 500 === 0;
+            events.push({
+              icon: isMajor ? '🏆' : '💯',
+              title: `Kỷ niệm ${ms} ngày bên nhau`,
+              date: milestoneDate
+            });
+          }
+        }
+      }
+
+      // 4. Sinh nhật 2 người trong 10 năm tới (kèm số tuổi đón mừng)
+      if (d.p1Bday) {
+        const b1 = new Date(d.p1Bday + 'T00:00:00');
+        if (!isNaN(b1.getTime())) {
+          for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
+            const dt = new Date(yr, b1.getMonth(), b1.getDate());
+            const turningAge = yr - b1.getFullYear();
+            if (dt >= todayZero && dt <= horizonDate && turningAge > 0) {
+              events.push({
+                icon: '🎂',
+                title: `Sinh nhật ${d.p1Name} (tròn ${turningAge} tuổi)`,
+                date: dt
+              });
+            }
+          }
+        }
+      }
+      if (d.p2Bday) {
+        const b2 = new Date(d.p2Bday + 'T00:00:00');
+        if (!isNaN(b2.getTime())) {
+          for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
+            const dt = new Date(yr, b2.getMonth(), b2.getDate());
+            const turningAge = yr - b2.getFullYear();
+            if (dt >= todayZero && dt <= horizonDate && turningAge > 0) {
+              events.push({
+                icon: '🎁',
+                title: `Sinh nhật ${d.p2Name} (tròn ${turningAge} tuổi)`,
+                date: dt
+              });
+            }
+          }
+        }
+      }
+
+      // 5. Các ngày tự thêm
+      const customEvents = JSON.parse(localStorage.getItem(DB.CUSTOM_EVENTS) || '[]');
+      customEvents.forEach(ev => {
+        const raw = new Date(ev.dateStr + 'T00:00:00');
+        if (isNaN(raw.getTime())) return;
+        if (ev.yearly) {
+          for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
+            const dt = new Date(yr, raw.getMonth(), raw.getDate());
+            if (dt >= todayZero && dt <= horizonDate) {
+              events.push({ id: ev.id, icon: ev.icon || '💖', title: `${ev.title} (${yr})`, date: dt, isCustom: true });
+            }
+          }
+        } else if (raw >= todayZero && raw <= horizonDate) {
+          events.push({ id: ev.id, icon: ev.icon || '💖', title: ev.title, date: raw, isCustom: true });
+        }
+      });
+
+      events.sort((a, b) => a.date - b.date);
+
+      const container = document.getElementById('special-events-list');
+      container.innerHTML = '';
+
+      events.forEach(ev => {
+        const diffDays = Math.round((ev.date - todayZero) / 86400000);
+        const rightHtml = diffDays === 0
+          ? `<div class="ev-countdown-main today">Hôm nay</div><div class="ev-countdown-sub">🎉 Đang diễn ra</div>`
+          : `<div class="ev-countdown-main">Còn ${diffDays}</div><div class="ev-countdown-sub">ngày nữa</div>`;
+
+        const delBtn = ev.isCustom
+          ? `<button type="button" onclick="deleteCustomEvent(${ev.id})" style="border:none; background:none; color:#94a3b8; font-size:15px; margin-left:4px; cursor:pointer;">×</button>`
+          : '';
+
+        container.insertAdjacentHTML('beforeend', `
+          <div class="special-event-card">
+            <div class="ev-left">
+              <div class="ev-icon-box">${ev.icon}</div>
+              <div class="ev-info">
+                <div class="ev-title">${ev.title}</div>
+                <div class="ev-date">📅 ${formatDateVN(ev.date)}</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center;">
+              <div class="ev-right">${rightHtml}</div>
+              ${delBtn}
+            </div>
+          </div>
+        `);
+      });
+    }
+
+    function renderLoveUI() {
+      const d = getLoveConfig();
+      const members = loadMembers();
+      const current = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+
+      const cover = document.getElementById('inlove-cover-box');
+      if (d.coverBg) {
+        cover.style.backgroundImage = `linear-gradient(rgba(15,23,42,0.22), rgba(15,23,42,0.34)), url(${d.coverBg})`;
+      }
+
+      const start = new Date(d.startDate + 'T00:00:00');
+      const days = Math.max(0, Math.floor((new Date() - start) / 86400000));
+      const years = Math.floor(days / 365);
+      const months = Math.floor((days % 365) / 30);
+
+      document.getElementById('love-days-num').textContent = days;
+      document.getElementById('love-since-pill').textContent = `Từ ${start.toLocaleDateString('vi-VN')}`;
+      document.getElementById('love-ym-sub').textContent = `${years} năm ${months} tháng`;
+
+      const u1 = members.find(m => m.name === d.p1Name) || members[0] || current;
+      const u2 = members.find(m => m.name === d.p2Name) || members[1] || { name: d.p2Name, avatar: '' };
+
+      // Tự động cập nhật tuổi theo ngày tháng năm sinh nếu đã nhập
+      const autoAge1 = calculateAgeFromBirthday(d.p1Bday);
+      const displayAge1 = autoAge1 !== null ? `♀ ${autoAge1}` : d.p1Age;
+      const autoAge2 = calculateAgeFromBirthday(d.p2Bday);
+      const displayAge2 = autoAge2 !== null ? `♂ ${autoAge2}` : d.p2Age;
+
+      document.getElementById('love-name-1').textContent = d.p1Name;
+      document.getElementById('love-age-1').textContent = displayAge1;
+      document.getElementById('love-zodiac-1').textContent = d.p1Zodiac;
+      paintAvatar(document.getElementById('love-av-1'), { name: d.p1Name, avatar: d.p1Avatar || u1.avatar }, '#fbcfe8');
+
+      document.getElementById('love-name-2').textContent = d.p2Name;
+      document.getElementById('love-age-2').textContent = displayAge2;
+      document.getElementById('love-zodiac-2').textContent = d.p2Zodiac;
+      paintAvatar(document.getElementById('love-av-2'), { name: d.p2Name, avatar: d.p2Avatar || u2.avatar }, '#dbeafe');
+
+      if (isSpecialDaysOpen) {
+        renderSpecialEventsList();
+      }
+    }
+
+    /* ===== RENDER LỊCH SỬ TIẾT KIỆM THEO CHU KỲ (2 CHU KỲ GẦN NHẤT) ===== */
+    function renderFundsCycleHistory(activeKey, baseLimit) {
+      const allCycles = getAllCycles();
+      const keysSet = new Set(Object.keys(allCycles));
+      keysSet.add(activeKey);
+
+      const recentTwoKeys = Array.from(keysSet)
+        .sort((a, b) => b.localeCompare(a))
+        .slice(0, 2);
+
+      const box = document.getElementById('funds-cycle-history-list');
+      box.innerHTML = '';
+
+      recentTwoKeys.forEach(k => {
+        const cyc = getCycle(k);
+        const { totalSalary: sal } = getCycleSalaries(cyc);
+        const bTot = Math.min(sal, baseLimit);
+        const autoFBudget = Math.round(bTot * (20 / 36));
+        const fBudget = getEffectiveMonthlyFundBudget(cyc, autoFBudget);
+        const ovTot = Math.max(0, sal - baseLimit);
+        const ovSave = Math.floor(ovTot / 1000000) * 1000000;
+        const autoBE = getAutoBonusAndExtraDistribution(cyc);
+        const depositedAmt = (Number(cyc.depositedThisCycle) || 0) + autoBE.totalAutoAdded;
+
+        box.insertAdjacentHTML('beforeend', `
+          <div class="cycle-hist-row">
+            <div>
+              <div class="cycle-hist-month">${formatCycleMonthLabel(k)} <span style="font-size:12px; color:var(--muted); font-weight:normal;">(${getCycleRangeLabel(k)})</span> ${k === activeKey ? '<span class="badge" style="margin-left:4px;">Hiện tại</span>' : ''}</div>
+              <div class="cycle-hist-sub">Quỹ tháng: ${fmtVND(fBudget)} • TK bổ sung: ${fmtVND(ovSave)}</div>
+            </div>
+            <div class="cycle-hist-right">
+              <div class="cycle-hist-total">${fmtVND(fBudget + ovSave + autoBE.totalAutoAdded)}</div>
+              <div style="font-size:12px; color:var(--green); font-weight:700;">Đã nạp quỹ: ${fmtVND(depositedAmt)}</div>
+            </div>
+          </div>
+        `);
+      });
+    }
+
+    /* ===== RENDER LỊCH SỬ LƯƠNG MỖI NGƯỜI ===== */
+    function renderSalaryHistory(m1, m2) {
+      const allCycles = getAllCycles();
+      const sortedKeys = Object.keys(allCycles).sort((a, b) => b.localeCompare(a));
+      const box = document.getElementById('salary-history-list');
+      const countBadge = document.getElementById('sal-hist-count');
+      if (!box) return;
+
+      const rows = [];
+      sortedKeys.forEach(k => {
+        const cyc = getCycle(k);
+        const { m1Inc, m2Inc } = getCycleSalaries(cyc);
+        if (m1Inc > 0 || m2Inc > 0) {
+          rows.push({
+            cycleLabel: `${formatCycleMonthLabel(k)} (${getCycleRangeLabel(k)})`,
+            m1Name: m1.name,
+            m1Inc,
+            m2Name: m2.name,
+            m2Inc
+          });
+        }
+      });
+
+      countBadge.textContent = `${rows.length} chu kỳ`;
+      if (!rows.length) {
+        box.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Chưa có dữ liệu lương nào được lưu.</div>';
+        return;
+      }
+
+      box.innerHTML = rows.map(r => `
+        <div style="padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 13px;">
+          <div style="font-weight: 700; color: var(--text); margin-bottom: 2px;">📅 ${r.cycleLabel}</div>
+          <div style="display: flex; justify-content: space-between; color: #334155;">
+            <span>• ${r.m1Name}: <strong>${fmtVND(r.m1Inc)}</strong></span>
+            <span>• ${r.m2Name}: <strong>${fmtVND(r.m2Inc)}</strong></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ===== RENDER LỊCH SỬ GIAO DỊCH THEO NGÀY ===== */
+    function renderGroupedTransactions(expenses, m2Name) {
+      const container = document.getElementById('spend-history-by-date');
+      const badge = document.getElementById('tx-count-badge');
+      badge.textContent = `${expenses.length} giao dịch`;
+
+      if (!expenses.length) {
+        container.innerHTML = '<p style="font-size:14px; color:var(--muted);">Chưa có giao dịch chi tiêu nào trong chu kỳ này.</p>';
+        return;
+      }
+
+      const groups = {};
+      expenses.forEach(item => {
+        const dKey = item.dateISO || item.date || getTodayISO();
+        if (!groups[dKey]) groups[dKey] = [];
+        groups[dKey].push(item);
+      });
+
+      const sortedDates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+
+      container.innerHTML = '';
+      sortedDates.forEach(dKey => {
+        const dayItems = groups[dKey];
+        const daySum = dayItems.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+
+        const rowsHtml = dayItems.map(e => {
+          const isSecondPerson = e.by && e.by === m2Name;
+          return `
+            <div class="tx-item-card">
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:14.5px; font-weight:700; color:var(--text);">${e.note}</div>
+                <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">
+                  ${e.catName || 'Chi tiêu'}
+                </div>
+                <span class="payer-pill ${isSecondPerson ? 'p2' : ''}">👤 Người chi: ${e.by || 'Thành viên'}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                <strong style="color:#dc2626; font-size:15px;">-${fmtVND(e.amount)}</strong>
+                <button type="button" onclick="deleteExpenseItem(${e.id})" title="Xóa" style="border:none; background:none; color:#94a3b8; font-size:17px; cursor:pointer; padding:2px 4px;">×</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.insertAdjacentHTML('beforeend', `
+          <div class="tx-day-group">
+            <div class="tx-day-header">
+              <span>📅 ${formatISODateLabel(dKey)}</span>
+              <span class="day-sum">-${fmtVND(daySum)}</span>
+            </div>
+            <div>${rowsHtml}</div>
+          </div>
+        `);
+      });
+    }
+
+    /* ===== RENDER TỔNG THỂ ===== */
+    function renderAll(syncInputs = true) {
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      const members = loadMembers();
+
+      document.getElementById('header-name').textContent = `Chào, ${user.name || 'Bạn'}`;
+      document.getElementById('header-email').textContent = user.email || '';
+      paintAvatar(document.getElementById('header-avatar'), user, '#f59e0b');
+
+      const key = activeCycleKey();
+      const [y, m] = key.split('-');
+      const rangeStr = getCycleRangeLabel(key);
+      document.getElementById('ov-cycle-title').textContent = `THU NHẬP THÁNG • THÁNG ${m}/${y} (${rangeStr})`;
+
+      const c = getCycle(key);
+      const { m1, m2, k1, k2, m1Inc, m2Inc, totalSalary } = getCycleSalaries(c);
+
+      // Xác định tài khoản hiện tại đang đăng nhập là ai để khóa nhập lương của người kia
+      const myKey = getActorAccountKey(user);
+      const isSecond = myKey === k2;
+      const mySavedSalary = isSecond ? m2Inc : m1Inc;
+      const partnerMember = isSecond ? m1 : m2;
+      const partnerSalary = isSecond ? m1Inc : m2Inc;
+
+      document.getElementById('sal-actor-badge').textContent = `TK: ${user.name || 'Bạn'}`;
+      document.getElementById('inc-my-name').textContent = `${user.name || 'Bạn'} (Tôi)`;
+      document.getElementById('inc-my-sub').textContent = user.email || 'Tài khoản đang đăng nhập';
+      paintAvatar(document.getElementById('inc-my-av'), user, '#f87171');
+
+      const inputWrap = document.getElementById('inc-my-input-wrap');
+      const savedWrap = document.getElementById('inc-my-saved-wrap');
+      if (mySavedSalary > 0 && !isEditingMySalary) {
+        inputWrap.style.display = 'none';
+        savedWrap.style.display = 'flex';
+        document.getElementById('inc-my-saved-val').textContent = fmtVND(mySavedSalary);
+      } else {
+        inputWrap.style.display = 'flex';
+        savedWrap.style.display = 'none';
+        if (syncInputs) {
+          document.getElementById('inc-my-input').value = mySavedSalary || '';
+        }
+      }
+
+      document.getElementById('inc-partner-name').textContent = partnerMember.name || 'Thành viên 2';
+      document.getElementById('inc-partner-sub').textContent = partnerMember.email || 'Tự nhập bằng TK riêng';
+      paintAvatar(document.getElementById('inc-partner-av'), partnerMember, '#f59e0b');
+      document.getElementById('inc-partner-val').textContent = fmtVND(partnerSalary);
+
+      document.getElementById('inc-total-display').textContent = fmtVND(totalSalary);
+      renderSalaryHistory(m1, m2);
+
+      // Tổng quan Thu nhập tháng
+      document.getElementById('ov-total-income').textContent = fmtVND(totalSalary);
+      const p1 = totalSalary > 0 ? ((m1Inc / totalSalary) * 100).toFixed(1) : '0.0';
+      const p2 = totalSalary > 0 ? ((m2Inc / totalSalary) * 100).toFixed(1) : '0.0';
+      document.getElementById('ov-m1-label').textContent = `${m1.name} (${p1}%)`;
+      document.getElementById('ov-m1-val').textContent = fmtVND(m1Inc);
+      document.getElementById('ov-m2-label').textContent = `${m2.name} (${p2}%)`;
+      document.getElementById('ov-m2-val').textContent = fmtVND(m2Inc);
+
+      // Mốc cơ bản & Phân bổ
+      const baseLimit = getBaseMilestone();
+      const baseTotal = Math.min(totalSalary, baseLimit);
+      const autoFundsBudget = Math.round(baseTotal * (20 / 36));
+      const fundsBudget = getEffectiveMonthlyFundBudget(c, autoFundsBudget);
+      const spendBudget = Math.max(0, baseTotal - autoFundsBudget);
+      const overTotal = Math.max(0, totalSalary - baseLimit);
+      const overSave = Math.floor(overTotal / 1000000) * 1000000;
+      const overEmerg = overTotal - overSave;
+
+      document.getElementById('ov-funds-amt').textContent = fmtVND(fundsBudget);
+      document.getElementById('ov-spend-amt').textContent = fmtVND(spendBudget);
+      document.getElementById('ov-funds-bar').style.width = totalSalary > 0 ? '55.6%' : '0%';
+      document.getElementById('ov-spend-bar').style.width = totalSalary > 0 ? '44.4%' : '0%';
+
+      document.getElementById('ov-base-total').textContent = fmtVND(totalSalary > 0 ? baseTotal : baseLimit);
+      document.getElementById('ov-over-total').textContent = fmtVND(overTotal);
+      document.getElementById('ov-over-save').textContent = fmtVND(overSave);
+      document.getElementById('ov-over-emerg').textContent = fmtVND(overEmerg);
+
+      const pct = (v) => (totalSalary > 0 ? ((v / totalSalary) * 100).toFixed(1) + '%' : '0.0%');
+      document.getElementById('rt-save-amt').textContent = fmtVND(fundsBudget);
+      document.getElementById('rt-save-pct').textContent = pct(fundsBudget);
+      document.getElementById('rt-spend-amt').textContent = fmtVND(spendBudget);
+      document.getElementById('rt-spend-pct').textContent = pct(spendBudget);
+      document.getElementById('rt-exsave-amt').textContent = fmtVND(overSave);
+      document.getElementById('rt-exsave-pct').textContent = pct(overSave);
+      document.getElementById('rt-exemerg-amt').textContent = fmtVND(overEmerg);
+      document.getElementById('rt-exemerg-pct').textContent = pct(overEmerg);
+
+      // Tính tự động phần cộng thêm từ Tiền thưởng Lễ/Tết, Tiền kiếm thêm ngoài & Phòng hộ bổ sung
+      const allCycles = getAllCycles();
+      const autoBonusExtraByFund = { f1: 0, f2: 0, f3: 0, f4: 0, f5: 0 };
+
+      Object.keys(allCycles).forEach(k => {
+        const cyc = allCycles[k];
+        const dist = getAutoBonusAndExtraDistribution(cyc);
+        const { totalSalary: cycSal } = getCycleSalaries(cyc);
+        const cycOver = Math.max(0, cycSal - baseLimit);
+        const cycOverSave = Math.floor(cycOver / 1000000) * 1000000;
+        const cycOverEmerg = cycOver - cycOverSave;
+
+        autoBonusExtraByFund.f1 += dist.bnSave + Math.round(dist.exShared * 0.75);
+        autoBonusExtraByFund.f2 += dist.bnTravel + Math.round(dist.exShared * 0.10);
+        autoBonusExtraByFund.f3 += dist.bnParents + Math.round(dist.exShared * 0.10);
+        autoBonusExtraByFund.f4 += Math.round(dist.exShared * 0.05);
+        autoBonusExtraByFund.f5 += cycOverEmerg;
+      });
+
+      // Tab Quỹ TK
+      const fundsList = getFundsConfig();
+      let totalDep = 0;
+      let totalBal = 0;
+      const fundsContainer = document.getElementById('funds-cards-container');
+      fundsContainer.innerHTML = '';
+
+      fundsList.forEach((f, idx) => {
+        const manualDep = Number(f.deposited) || 0;
+        const autoAdd = autoBonusExtraByFund[f.id] || 0;
+        const dep = manualDep + autoAdd;
+        const wdr = Number(f.withdrawn) || 0;
+        const bal = Math.max(0, dep - wdr);
+        totalDep += dep;
+        totalBal += bal;
+        const mgr = f.manager || (idx % 2 === 0 ? m1.name : m2.name);
+
+        const isPhongHoFund = f.id === 'f5' || (f.name && f.name.trim().toLowerCase() === 'phòng hộ');
+        const autoSourceLabel = isPhongHoFund ? 'từ Phòng hộ bổ sung' : 'từ Thưởng & Kiếm thêm';
+        const autoBadge = autoAdd > 0
+          ? `<div style="font-size:11.5px; color:var(--green); font-weight:700; margin-top:2px;">+ ${fmtVND(autoAdd)} ${autoSourceLabel}</div>`
+          : '';
+
+        fundsContainer.insertAdjacentHTML('beforeend', `
+          <div class="fund-item-card ${f.color || ''}">
+            <div class="fund-top-row">
+              <div>
+                <div class="fund-title">${f.name}</div>
+                <div class="fund-meta">Quản lý: ${mgr} • ${f.pct}% quỹ</div>
+                ${autoBadge}
+              </div>
+              <div class="fund-bal">
+                <small>Số dư hiện tại</small>
+                <strong>${fmtVND(bal)}</strong>
+              </div>
+            </div>
+            <div class="fund-bottom-row">
+              <span>Đã nạp: ${fmtVND(dep)}</span>
+              <span>Đã rút: ${fmtVND(wdr)}</span>
+            </div>
+          </div>
+        `);
+      });
+
+      document.getElementById('funds-total-balance').textContent = fmtVND(totalBal);
+      document.getElementById('funds-monthly-target').textContent = fmtVND(fundsBudget);
+      document.getElementById('funds-actual-deposited').textContent = fmtVND(totalDep);
+      document.getElementById('funds-extra-saving-val').textContent = fmtVND(overSave);
+
+      renderFundWithdrawalsList();
+      renderFundsCycleHistory(key, baseLimit);
+
+      // Tab Chi tiêu
+      const spendCats = getSpendCategories();
+      const expenses = c.expenses || [];
+      let totalCatBudget = 0;
+      let totalSpent = 0;
+
+      const catListEl = document.getElementById('spend-categories-list');
+      const catSelectEl = document.getElementById('exp-cat-select');
+      const prevSelectedCat = catSelectEl.value;
+      catListEl.innerHTML = '';
+      catSelectEl.innerHTML = '';
+
+      spendCats.forEach(cat => {
+        const b = Number(cat.budget) || 0;
+        totalCatBudget += b;
+        const spent = expenses
+          .filter(e => e.catId === cat.id)
+          .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        totalSpent += spent;
+
+        const rem = b - spent;
+        const pctUsed = b > 0 ? Math.min(100, Math.round((spent / b) * 100)) : 0;
+        const subText = cat.note ? `${cat.note} • Ngân sách: ${fmtVND(b)}` : `Ngân sách: ${fmtVND(b)}`;
+
+        catListEl.insertAdjacentHTML('beforeend', `
+          <div class="spend-cat-row">
+            <div class="spend-cat-top">
+              <div>
+                <div class="spend-cat-name">${cat.name}</div>
+                <div class="spend-cat-sub">${subText}</div>
+              </div>
+              <div class="spend-cat-right">
+                <div class="spend-cat-spent">Đã chi: ${fmtVND(spent)}</div>
+                <div class="spend-cat-rem ${rem < 0 ? 'over' : ''}">
+                  ${rem >= 0 ? 'Còn lại: ' + fmtVND(rem) : 'Vượt: ' + fmtVND(Math.abs(rem))}
+                </div>
+              </div>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width: ${pctUsed}%; background: ${rem < 0 ? '#dc2626' : '#16a34a'};"></div>
+            </div>
+          </div>
+        `);
+
+        const opt = document.createElement('option');
+        opt.value = cat.id;
+        opt.textContent = cat.name;
+        catSelectEl.appendChild(opt);
+      });
+
+      if (prevSelectedCat) catSelectEl.value = prevSelectedCat;
+
+      const payerSelect = document.getElementById('exp-payer-select');
+      const prevPayer = payerSelect.value;
+      const payerNames = Array.from(new Set([user.name, m1.name, m2.name].filter(Boolean)));
+      payerSelect.innerHTML = '';
+      payerNames.forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        payerSelect.appendChild(opt);
+      });
+      if (prevPayer && payerNames.includes(prevPayer)) {
+        payerSelect.value = prevPayer;
+      } else if (user.name) {
+        payerSelect.value = user.name;
+      }
+
+      const expDateInput = document.getElementById('exp-date');
+      if (!expDateInput.value) {
+        expDateInput.value = getTodayISO();
+      }
+
+      const effectiveTotalBudget = (Number(c.customTotalSpendBudget) || 0) > 0
+        ? Number(c.customTotalSpendBudget)
+        : totalCatBudget;
+
+      document.getElementById('sp-cat-heading').textContent = `🛒 Chi tiết ${spendCats.length} hạng mục chi tiêu (${rangeStr})`;
+      document.getElementById('sp-total-budget').textContent = fmtVND(effectiveTotalBudget);
+      const totalRem = effectiveTotalBudget - totalSpent;
+      const remTopEl = document.getElementById('sp-remaining-total');
+      remTopEl.textContent = totalRem >= 0 ? `Còn ${fmtVND(totalRem)}` : `Vượt ${fmtVND(Math.abs(totalRem))}`;
+      remTopEl.style.color = totalRem >= 0 ? 'var(--green)' : '#dc2626';
+
+      renderGroupedTransactions(expenses, m2.name);
+
+      // Thưởng & Kiếm thêm (danh sách từng lần nhập + nút chỉnh sửa + chia tỷ lệ)
+      const detailsBE = getCycleBonusAndExtraDetails(c, user);
+      const actorLabel = user.name || 'bạn';
+
+      document.getElementById('bn-current-actor').textContent = actorLabel;
+      document.getElementById('ex-current-actor').textContent = actorLabel;
+
+      if (editingBonusId === null) {
+        document.getElementById('bn-save-btn').textContent = 'Lưu';
+        document.getElementById('bn-editing-banner').style.display = 'none';
+      }
+      if (editingExtraId === null) {
+        document.getElementById('ex-save-btn').textContent = 'Lưu';
+        document.getElementById('ex-editing-banner').style.display = 'none';
+      }
+
+      const bnListEl = document.getElementById('bn-entries-list');
+      if (detailsBE.bonusEntries.length > 0) {
+        bnListEl.innerHTML = detailsBE.bonusEntries.map(item => {
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:7px 8px; background:#f8fafc; border-radius:10px; margin-bottom:5px; border:1px solid #e2e8f0;">
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:13.5px; font-weight:700; color:var(--text);">${item.note}</div>
+                <div style="font-size:11.5px; color:var(--muted);">👤 ${item.actorName} • 📅 ${formatISODateLabel(item.dateISO)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                <strong style="color:var(--primary); font-size:14px;">${fmtVND(item.amount)}</strong>
+                <button type="button" onclick="startEditBonusEntry(${item.id})" style="border:none; background:#e0f2fe; color:#0369a1; border-radius:6px; padding:3px 7px; font-size:11.5px; font-weight:700; cursor:pointer;">✏️ Sửa</button>
+                <button type="button" onclick="deleteBonusEntry(${item.id})" title="Xóa" style="border:none; background:none; color:#94a3b8; font-size:16px; cursor:pointer;">×</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        bnListEl.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Chưa lưu khoản thưởng nào trong tháng này.</div>';
+      }
+
+      const exListEl = document.getElementById('ex-entries-list');
+      if (detailsBE.extraEntries.length > 0) {
+        exListEl.innerHTML = detailsBE.extraEntries.map(item => {
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:7px 8px; background:#f8fafc; border-radius:10px; margin-bottom:5px; border:1px solid #e2e8f0;">
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:13.5px; font-weight:700; color:var(--text);">${item.note}</div>
+                <div style="font-size:11.5px; color:var(--muted);">👤 ${item.actorName} • 📅 ${formatISODateLabel(item.dateISO)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                <strong style="color:var(--primary); font-size:14px;">${fmtVND(item.amount)}</strong>
+                <button type="button" onclick="startEditExtraEntry(${item.id})" style="border:none; background:#e0f2fe; color:#0369a1; border-radius:6px; padding:3px 7px; font-size:11.5px; font-weight:700; cursor:pointer;">✏️ Sửa</button>
+                <button type="button" onclick="deleteExtraEntry(${item.id})" title="Xóa" style="border:none; background:none; color:#94a3b8; font-size:16px; cursor:pointer;">×</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        exListEl.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Chưa lưu khoản kiếm thêm nào trong tháng này.</div>';
+      }
+
+      document.getElementById('bn-total-display').textContent = fmtVND(detailsBE.totalBonus);
+      document.getElementById('bn-shared').textContent = fmtVND(detailsBE.bnShared);
+      document.getElementById('bn-save').textContent = fmtVND(detailsBE.bnSave);
+      document.getElementById('bn-parents').textContent = fmtVND(detailsBE.bnParents);
+      document.getElementById('bn-travel').textContent = fmtVND(detailsBE.bnTravel);
+      document.getElementById('bn-personal').textContent = fmtVND(detailsBE.bnPersonal);
+
+      document.getElementById('ex-my-total-val').textContent = fmtVND(detailsBE.myExtra);
+      const myExtraStatusEl = document.getElementById('ex-my-status');
+      myExtraStatusEl.textContent = detailsBE.myExtraEligible
+        ? `✓ Tổng kiếm thêm của bạn > 2tr • Tự động trích ${fmtVND(detailsBE.myExtraShared)} vào quỹ chung`
+        : 'Tổng kiếm thêm của bạn ≤ 2 triệu (giữ riêng toàn bộ)';
+      myExtraStatusEl.style.color = detailsBE.myExtraEligible ? 'var(--green)' : 'var(--muted)';
+
+      document.getElementById('ex-shared').textContent = fmtVND(detailsBE.exShared);
+      document.getElementById('ex-personal').textContent = fmtVND(detailsBE.exPersonal);
+
+      // Lịch sử thêm vào quỹ
+      const histCard = document.getElementById('bonus-extra-fund-history-card');
+      const histList = document.getElementById('bonus-extra-fund-history-list');
+      const histCount = document.getElementById('be-hist-count');
+      if (detailsBE.addedItems.length > 0) {
+        histCard.style.display = 'block';
+        histCount.textContent = `${detailsBE.addedItems.length} mục`;
+        histList.innerHTML = detailsBE.addedItems.map(it => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid #f1f5f9;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:14px; font-weight:700; color:var(--text);">${it.type}</div>
+              <div style="font-size:12.5px; color:var(--muted);">👤 Người thêm: <strong>${it.person}</strong> • Khoản nhập: ${fmtVND(it.sourceAmt)}</div>
+            </div>
+            <strong style="color:var(--primary); font-size:14.5px; flex-shrink:0;">+${fmtVND(it.fundAmt)}</strong>
+          </div>
+        `).join('');
+      } else {
+        histCard.style.display = 'none';
+        histList.innerHTML = '';
+      }
+
+      renderLoveUI();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById(`tab-${tab}`);
+      if (panel) panel.classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-tab="${tab}"]`);
+      if (btn) btn.classList.add('active');
+    }
+
+    function bootApp() {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app-screen').style.display = 'flex';
+      document.getElementById('cycle-picker').value = '';
+      activeCycleKey();
+      document.getElementById('exp-date').value = getTodayISO();
+      updateUnreadNotifBadge();
+      renderAll();
+      checkDailyReminderLoop();
+      setInterval(checkDailyReminderLoop, 30000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const current = JSON.parse(localStorage.getItem(DB.CURRENT) || 'null');
+      if (current && current.email) {
+        bootApp();
+      } else {
+        renderQuickMembers();
+      }
+    });
+  </script>
+</body>
+</html>
