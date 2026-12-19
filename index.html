@@ -59,7 +59,6 @@
       flex-direction: column;
     }
 
-    /* ==================== MÀN HÌNH ĐĂNG NHẬP ==================== */
     #login-screen {
       flex: 1;
       display: flex;
@@ -146,6 +145,23 @@
       opacity: 0.9;
     }
 
+    .btn-google {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      background: #fff8fa;
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
     .quick-divider {
       display: flex;
       align-items: center;
@@ -205,7 +221,6 @@
       height: 100%;
       object-fit: cover;
     }
-
 
     .auth-tabs {
       display: grid;
@@ -278,7 +293,6 @@
       border: 1px solid #bbf7d0;
     }
 
-    /* ==================== MÀN HÌNH CHÍNH ==================== */
     #app-screen {
       display: none;
       flex: 1;
@@ -327,6 +341,19 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #FADDE6;
+      color: var(--primary);
+      margin-top: 2px;
     }
 
     .header-right {
@@ -391,7 +418,6 @@
       border: 1px solid #f0d3dc;
     }
 
-    /* Thẻ đen Thu nhập tháng */
     .dark-income-box {
       background: linear-gradient(135deg, #4a2332 0%, #B65A7A 100%);
       color: #ffffff;
@@ -443,7 +469,6 @@
       font-weight: 700;
     }
 
-    /* Nút chỉnh sửa mốc cơ bản */
     .base-edit-pill {
       display: inline-flex;
       align-items: center;
@@ -458,7 +483,6 @@
       cursor: pointer;
     }
 
-    /* Thẻ xanh Quỹ TK */
     .blue-fund-hero {
       background: linear-gradient(135deg, #B65A7A 0%, #E0869D 65%, #DCA6B2 100%);
       color: #ffffff;
@@ -514,7 +538,6 @@
       cursor: pointer;
     }
 
-    /* Thẻ Tiết kiệm bổ sung đồng bộ với các thẻ quỹ tiết kiệm */
     .extra-save-banner {
       background: #ffffff;
       border-radius: 16px;
@@ -561,7 +584,6 @@
       color: #9e4f6b;
     }
 
-    /* Card từng quỹ có viền màu bên trái */
     .fund-item-card {
       background: #ffffff;
       border-radius: 16px;
@@ -628,7 +650,6 @@
       color: var(--muted);
     }
 
-    /* Lịch sử tiết kiệm theo chu kỳ */
     .cycle-hist-row {
       display: flex;
       justify-content: space-between;
@@ -664,7 +685,6 @@
       color: var(--primary);
     }
 
-    /* Chi tiết 7 hạng mục chi tiêu */
     .spend-top-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -747,7 +767,6 @@
       color: #9e2a4f;
     }
 
-    /* Lịch sử giao dịch theo ngày trong tab Chi tiêu */
     .tx-day-group {
       margin-bottom: 14px;
     }
@@ -980,7 +999,6 @@
       margin: 8px 0;
     }
 
-    /* Thu & Thưởng input rows */
     .salary-row {
       display: flex;
       align-items: center;
@@ -1038,7 +1056,6 @@
       border-color: var(--primary);
     }
 
-    /* ==================== TRANG IN LOVE ==================== */
     #tab-inlove {
       padding: 0;
     }
@@ -1369,7 +1386,6 @@
       color: var(--muted);
     }
 
-    /* ==================== QUY TẮC TÀI CHÍNH TRONG CÀI ĐẶT ==================== */
     .rules-accordion-card {
       background: #fdf2f6;
       border: 1px solid #f0d3dc;
@@ -1425,7 +1441,6 @@
       margin-top: 1px;
     }
 
-    /* ==================== BOTTOM NAV ==================== */
     .mobile-bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1463,7 +1478,6 @@
       line-height: 1.1;
     }
 
-    /* ==================== BOTTOM SHEETS ==================== */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -1567,7 +1581,6 @@
 
         <div id="auth-msg" class="auth-msg"></div>
 
-        <!-- FORM ĐĂNG NHẬP -->
         <div id="form-login">
           <div class="field-group">
             <label for="login-email">Địa chỉ Gmail</label>
@@ -1585,7 +1598,6 @@
           <button type="button" class="btn-main" onclick="handleLoginSubmit()">Đăng nhập vào app →</button>
         </div>
 
-        <!-- FORM ĐĂNG KÝ -->
         <div id="form-register" style="display: none;">
           <div class="field-group">
             <label for="reg-name">Tên đăng nhập (Tên hiển thị)</label>
@@ -1616,6 +1628,10 @@
           <button type="button" class="btn-main" onclick="handleRegisterSubmit()">Tạo tài khoản & Vào app →</button>
         </div>
 
+        <button type="button" class="btn-google" onclick="handleGoogleCloudLogin()">
+          <span>🔐</span> Đăng nhập Google để đồng bộ Firestore
+        </button>
+
         <div id="quick-members-section" style="display: none;">
           <div class="quick-divider"><span>Hoặc chọn nhanh tài khoản đã lưu</span></div>
           <div id="quick-members-list"></div>
@@ -1631,6 +1647,7 @@
           <div class="header-user-text">
             <h2 id="header-name">Chào, Thành viên</h2>
             <span id="header-email">user@gmail.com</span>
+            <span id="cloud-sync-status" class="sync-pill">☁️ Đang kết nối...</span>
           </div>
         </div>
 
@@ -1773,7 +1790,6 @@
 
           <div id="funds-cards-container"></div>
 
-          <!-- Tiết kiệm bổ sung hiện DƯỚI danh sách quỹ tiết kiệm -->
           <div class="extra-save-banner">
             <div>
               <div class="es-title">Tiết kiệm bổ sung</div>
@@ -1785,7 +1801,6 @@
             </div>
           </div>
 
-          <!-- Lịch sử rút quỹ tiết kiệm -->
           <div class="m-card">
             <div class="sec-head">
               <div class="sec-title">💸 Lịch sử rút quỹ</div>
@@ -1794,7 +1809,6 @@
             <div id="funds-withdraw-history-list"></div>
           </div>
 
-          <!-- Lịch sử tiết kiệm theo chu kỳ (đã bỏ chữ "2 chu kỳ gần nhất") -->
           <div class="m-card">
             <div class="sec-head">
               <div class="sec-title">🗓️ Lịch sử tiết kiệm theo chu kỳ</div>
@@ -1803,7 +1817,7 @@
           </div>
         </section>
 
-        <!-- TAB 3: CHI TIÊU & LỊCH SỬ GIAO DỊCH THEO NGÀY -->
+        <!-- TAB 3: CHI TIÊU -->
         <section id="tab-spending" class="tab-panel">
           <div class="spend-top-grid">
             <div class="spend-stat-box">
@@ -1824,7 +1838,6 @@
               <div class="sec-title" id="sp-cat-heading">🛒 Chi tiết 7 hạng mục chi tiêu</div>
               <button type="button" class="mini-btn" onclick="openEditSpendCatsSheet()" title="Chỉnh sửa hạng mục chi tiêu" style="padding: 6px 10px;">✏️</button>
             </div>
-
             <div id="spend-categories-list"></div>
           </div>
 
@@ -1865,7 +1878,6 @@
 
         <!-- TAB 4: THU & THƯỞNG -->
         <section id="tab-income" class="tab-panel">
-          <!-- 1. THU NHẬP LƯƠNG THÁNG -->
           <div class="m-card">
             <div class="sec-head">
               <div class="sec-title">💼 Thu nhập lương tháng</div>
@@ -1875,7 +1887,6 @@
               Mỗi người tự đăng nhập bằng tài khoản của mình để nhập/lưu lương thực nhận trong chu kỳ này:
             </p>
 
-            <!-- Dòng lương của tài khoản đang đăng nhập -->
             <div class="salary-row" style="align-items: center;">
               <div class="salary-member">
                 <div id="inc-my-av" class="avatar-sm" style="background: #B65A7A;">U</div>
@@ -1894,7 +1905,6 @@
               </div>
             </div>
 
-            <!-- Dòng hiển thị lương của thành viên còn lại (chỉ xem, khóa nhập chéo) -->
             <div class="salary-row" style="align-items: center; opacity: 0.92;">
               <div class="salary-member">
                 <div id="inc-partner-av" class="avatar-sm" style="background: #DCA6B2;">2</div>
@@ -1915,7 +1925,6 @@
               <strong id="inc-total-display" style="color: var(--primary); font-size: 17px;">0 ₫</strong>
             </div>
 
-            <!-- Lịch sử lương của từng người -->
             <div style="margin-top: 12px; background: #fdf2f6; border-radius: 12px; padding: 10px 12px; border: 1px solid #f0d3dc;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
                 <strong style="font-size: 13.5px; color: var(--text);">📜 Lịch sử lương mỗi người</strong>
@@ -1925,7 +1934,6 @@
             </div>
           </div>
 
-          <!-- 2. TIỀN THƯỞNG LỄ / TẾT (NHẬP NHIỀU LẦN TRONG THÁNG, CỘNG DỒN & CHỈNH SỬA) -->
           <div class="m-card">
             <div class="sec-head">
               <div class="sec-title">🧧 Tiền thưởng Lễ / Tết</div>
@@ -1945,7 +1953,6 @@
               <button type="button" onclick="cancelEditBonusEntry()" style="border:none; background:none; color:#9c4765; font-weight:700; cursor:pointer;">Hủy</button>
             </div>
 
-            <!-- Danh sách các lần nhập thưởng trong tháng -->
             <div id="bn-entries-list" style="margin-bottom: 8px;"></div>
 
             <div class="thin-divider"></div>
@@ -1965,7 +1972,6 @@
             </div>
           </div>
 
-          <!-- 3. TIỀN KIẾM THÊM NGOÀI (NHẬP NHIỀU LẦN TRONG THÁNG, CỘNG DỒN & CHỈNH SỬA) -->
           <div class="m-card">
             <div class="sec-head">
               <div class="sec-title">✨ Tiền kiếm thêm ngoài</div>
@@ -1985,7 +1991,6 @@
               <button type="button" onclick="cancelEditExtraEntry()" style="border:none; background:none; color:#9c4765; font-weight:700; cursor:pointer;">Hủy</button>
             </div>
 
-            <!-- Danh sách các lần nhập kiếm thêm trong tháng -->
             <div id="ex-entries-list" style="margin-bottom: 8px;"></div>
 
             <div class="line-item" style="font-size: 14px; margin-top: 4px;">
@@ -2096,7 +2101,6 @@
 
       </main>
 
-      <!-- Bottom Navigation Bar -->
       <nav class="mobile-bottom-nav">
         <button type="button" class="nav-btn active" data-tab="overview" onclick="switchTab('overview')">
           <span class="ico">🏠</span><span>Tổng quan</span>
@@ -2117,7 +2121,7 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 1: CHỈNH SỬA MỐC CƠ BẢN ==================== -->
+  <!-- Sheets giữ nguyên -->
   <div class="sheet-backdrop" id="base-milestone-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2135,7 +2139,6 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 1B: SỬA NGÂN SÁCH QUỸ/THÁNG ==================== -->
   <div class="sheet-backdrop" id="edit-fund-budget-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2156,7 +2159,6 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 1C: SỬA TỔNG NGÂN SÁCH CHI TIÊU THÁNG ==================== -->
   <div class="sheet-backdrop" id="edit-total-spend-budget-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2177,7 +2179,6 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 2: CHỈNH SỬA HẠNG MỤC CHI TIÊU ==================== -->
   <div class="sheet-backdrop" id="edit-spend-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2190,7 +2191,6 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 3: CHỈNH SỬA & THÊM QUỸ TIẾT KIỆM ==================== -->
   <div class="sheet-backdrop" id="edit-funds-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2212,7 +2212,6 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 4: CÀI ĐẶT TÀI KHOẢN, CHU KỲ CHI TIÊU & QUY TẮC TÀI CHÍNH ==================== -->
   <div class="sheet-backdrop" id="settings-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2238,18 +2237,16 @@
         <input type="text" id="set-email-box" class="input-box" disabled style="background: #fdf2f6; color: #64748b;" />
       </div>
 
-      <!-- Cài đặt chu kỳ chi tiêu theo mong muốn -->
       <div class="field-group" style="background:#f8fafc; border:1px solid #f0d3dc; border-radius:14px; padding:12px;">
         <label for="set-cycle-start-day">🗓️ Ngày bắt đầu chu kỳ chi tiêu hàng tháng (1 – 28)</label>
         <div style="display:flex; align-items:center; gap:8px;">
           <input type="number" id="set-cycle-start-day" min="1" max="28" class="input-box" style="width:90px; text-align:center; font-weight:700;" value="1" />
-          <span style="font-size:13.5px; color:var(--muted);">Ví dụ: Nhập <strong>1</strong> (từ ngày 01 đến cuối tháng) hoặc <strong>10</strong> (từ ngày 10 tháng này đến ngày 09 tháng sau).</span>
+          <span style="font-size:13.5px; color:var(--muted);">Ví dụ: Nhập <strong>1</strong> hoặc <strong>10</strong>.</span>
         </div>
       </div>
 
       <button type="button" class="btn-main" onclick="saveProfileChanges()">Lưu cài đặt cá nhân & chu kỳ</button>
 
-      <!-- Quy tắc tài chính cập nhật đầy đủ trong phần cài đặt -->
       <div class="rules-accordion-card">
         <div class="sec-head" style="margin-bottom: 10px;">
           <div class="sec-title" style="font-size: 16.5px;">📜 Quy tắc tài chính</div>
@@ -2260,49 +2257,10 @@
           <div class="rules-box-sub">
             <div class="r-head">📌 Quy tắc vượt mốc cơ bản & Phòng hộ:</div>
             <div>• Thu nhập vượt mốc cơ bản: phần <strong>triệu chẵn</strong> vào <em>Tiết kiệm dài hạn</em>, phần <strong>lẻ</strong> cộng thêm vào <em>Phòng hộ – dự phòng</em>.</div>
-            <div>• Mục <strong>Phòng hộ – dự phòng</strong> (1tr/tháng) được cộng dồn nếu chưa dùng hết.</div>
           </div>
-
-          <div class="rules-box-sub">
-            <div class="r-head">📌 Quy tắc cuối năm – Quỹ Du lịch:</div>
-            <div>Chuyển 50% số dư còn lại sang <em>Tiết kiệm dài hạn</em>; 50% tiếp tục giữ ở quỹ <em>Du lịch</em>.</div>
-            <div style="margin-top: 4px; color: #9c4765;">💡 <strong>Lưu ý:</strong> Nhập giao dịch <em>Nạp quỹ</em> hoặc <em>Chi quỹ</em> để số dư tự cập nhật.</div>
-          </div>
-
-          <div style="font-weight: 700; font-size: 15px; margin: 10px 0 8px;">📋 8 Quy tắc vận hành bảng tài chính</div>
-
-          <div class="rule-num-row">
-            <span class="rule-num-badge">1</span>
-            <div><strong>Cập nhật thu nhập:</strong> Sửa tại tab <em>Thu & Thưởng</em> (mặc định Anh Tú 23tr + Nhi 13tr).</div>
-          </div>
-          <div class="rule-num-row">
-            <span class="rule-num-badge">2</span>
-            <div><strong>Ghi nhận chi tiêu:</strong> Chọn <em>Chi tiêu</em>, chọn đúng 1 trong 7 hạng mục để tự trừ ngân sách.</div>
-          </div>
-          <div class="rule-num-row">
-            <span class="rule-num-badge">3</span>
-            <div><strong>Nạp/rút quỹ tiết kiệm:</strong> Bấm <em>+ Nạp đủ tháng</em> hoặc <em>Chỉnh sửa</em> tại tab Quỹ TK để số dư các quỹ tự cập nhật.</div>
-          </div>
-          <div class="rule-num-row">
-            <span class="rule-num-badge">4</span>
-            <div><strong>Thu nhập vượt mốc cơ bản:</strong> Phần <em>triệu chẵn</em> vào Tiết kiệm dài hạn; phần <em>lẻ</em> vào Phòng hộ.</div>
-          </div>
-          <div class="rule-num-row">
-            <span class="rule-num-badge">5</span>
-            <div><strong>Thưởng Lễ/Tết:</strong> 80% vào quỹ chung (50% Tiết kiệm dài hạn, 30% Sức khỏe & biếu bố mẹ, 20% Du lịch); 20% cá nhân.</div>
-          </div>
-          <div class="rule-num-row">
-            <span class="rule-num-badge">6</span>
-            <div><strong>Tiền kiếm thêm:</strong> Chỉ khi &gt; 2 triệu mới trích 50% vào quỹ chung phân bổ tự động.</div>
-          </div>
-          <div class="rule-num-row">
-            <span class="rule-num-badge">7</span>
-            <div><strong>Cuối năm – Quỹ du lịch:</strong> Chốt số dư quỹ du lịch; chuyển 50% sang Tiết kiệm dài hạn, giữ lại 50%.</div>
-          </div>
-          <div class="rule-num-row" style="margin-bottom: 0;">
-            <span class="rule-num-badge">8</span>
-            <div><strong>Quỹ phòng hộ:</strong> Ngân sách 1 triệu/tháng; phần chưa dùng được cộng dồn tháng sau.</div>
-          </div>
+          <div class="rule-num-row"><span class="rule-num-badge">1</span><div><strong>Cập nhật thu nhập:</strong> Sửa tại tab <em>Thu & Thưởng</em>.</div></div>
+          <div class="rule-num-row"><span class="rule-num-badge">2</span><div><strong>Ghi nhận chi tiêu:</strong> Chọn đúng 1 hạng mục để tự trừ ngân sách.</div></div>
+          <div class="rule-num-row"><span class="rule-num-badge">3</span><div><strong>Nạp/rút quỹ tiết kiệm:</strong> Bấm <em>+ Nạp đủ tháng</em> hoặc <em>- Rút quỹ</em> tại tab Quỹ TK.</div></div>
         </div>
       </div>
 
@@ -2311,7 +2269,6 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 5: CHỈNH SỬA IN LOVE & SINH NHẬT ==================== -->
   <div class="sheet-backdrop" id="inlove-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2339,7 +2296,7 @@
           <input type="text" id="lv-p1-name" class="input-box" />
         </div>
         <div class="field-group" style="margin-bottom: 6px;">
-          <label for="lv-p1-bday">Ngày tháng năm sinh người 1 (tự tính tuổi & cung hoàng đạo)</label>
+          <label for="lv-p1-bday">Ngày tháng năm sinh người 1</label>
           <input type="date" id="lv-p1-bday" class="input-box" onchange="onLoveBdayChange(1)" />
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -2363,7 +2320,7 @@
           <input type="text" id="lv-p2-name" class="input-box" />
         </div>
         <div class="field-group" style="margin-bottom: 6px;">
-          <label for="lv-p2-bday">Ngày tháng năm sinh người 2 (tự tính tuổi & cung hoàng đạo)</label>
+          <label for="lv-p2-bday">Ngày tháng năm sinh người 2</label>
           <input type="date" id="lv-p2-bday" class="input-box" onchange="onLoveBdayChange(2)" />
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -2376,7 +2333,6 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 6: THÊM NGÀY ĐẶC BIỆT RIÊNG ==================== -->
   <div class="sheet-backdrop" id="add-special-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2385,11 +2341,11 @@
       </div>
       <div class="field-group">
         <label for="sp-ev-icon">Biểu tượng (Emoji)</label>
-        <input type="text" id="sp-ev-icon" class="input-box" value="💖" placeholder="💖, 🎂, ✈️..." />
+        <input type="text" id="sp-ev-icon" class="input-box" value="💖" />
       </div>
       <div class="field-group">
         <label for="sp-ev-title">Tên sự kiện / ngày kỷ niệm</label>
-        <input type="text" id="sp-ev-title" class="input-box" placeholder="VD: Kỷ niệm chuyến đi Đà Lạt..." />
+        <input type="text" id="sp-ev-title" class="input-box" />
       </div>
       <div class="field-group">
         <label for="sp-ev-date">Ngày diễn ra</label>
@@ -2403,8 +2359,6 @@
     </div>
   </div>
 
-
-  <!-- ==================== SHEET 7: RÚT QUỸ TIẾT KIỆM ==================== -->
   <div class="sheet-backdrop" id="withdraw-fund-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2421,7 +2375,7 @@
       </div>
       <div class="field-group">
         <label for="wd-reason-input">Lý do rút quỹ</label>
-        <input type="text" id="wd-reason-input" class="input-box" placeholder="VD: Mua vé máy bay du lịch, khám sức khỏe..." />
+        <input type="text" id="wd-reason-input" class="input-box" placeholder="VD: Mua vé máy bay du lịch..." />
       </div>
       <div style="display: flex; flex-direction: column; gap: 11px; margin-bottom: 14px; width: 100%;">
         <div>
@@ -2437,7 +2391,6 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET 8: THÔNG BÁO CHỈNH SỬA & NHẮC NHỞ HẰNG NGÀY ==================== -->
   <div class="sheet-backdrop" id="notifications-sheet">
     <div class="bottom-sheet-card">
       <div class="sheet-head">
@@ -2498,6 +2451,8 @@
     let stagedAvatarBase64 = null;
     let isSpecialDaysOpen = false;
     let isRulesOpen = true;
+    let isApplyingRemoteSync = false;
+    let cloudSyncTimer = null;
 
     const DEFAULT_SPEND_CATS = [
       { id: 'c1', name: 'Trọ, điện, nước', note: '2 triệu/người', budget: 4000000 },
@@ -2518,35 +2473,148 @@
     ];
 
     const LUNAR_NEW_YEAR_MAP = {
-      2025: '2025-01-29',
-      2026: '2026-02-17',
-      2027: '2027-02-06',
-      2028: '2028-01-26',
-      2029: '2029-02-13',
-      2030: '2030-02-03',
-      2031: '2031-01-23',
-      2032: '2032-02-11',
-      2033: '2033-01-31',
-      2034: '2034-02-19',
-      2035: '2035-02-08',
-      2036: '2036-01-28',
+      2025: '2025-01-29', 2026: '2026-02-17', 2027: '2027-02-06', 2028: '2028-01-26',
+      2029: '2029-02-13', 2030: '2030-02-03', 2031: '2031-01-23', 2032: '2032-02-11',
+      2033: '2033-01-31', 2034: '2034-02-19', 2035: '2035-02-08', 2036: '2036-01-28',
       2037: '2037-02-15'
     };
 
     const MID_AUTUMN_SOLAR_MAP = {
-      2026: '2026-09-25',
-      2027: '2027-09-15',
-      2028: '2028-10-03',
-      2029: '2029-09-22',
-      2030: '2030-09-12',
-      2031: '2031-10-01',
-      2032: '2032-09-19',
-      2033: '2033-09-08',
-      2034: '2034-09-27',
-      2035: '2035-09-16',
-      2036: '2036-10-04',
-      2037: '2037-09-24'
+      2026: '2026-09-25', 2027: '2027-09-15', 2028: '2028-10-03', 2029: '2029-09-22',
+      2030: '2030-09-12', 2031: '2031-10-01', 2032: '2032-09-19', 2033: '2033-09-08',
+      2034: '2034-09-27', 2035: '2035-09-16', 2036: '2036-10-04', 2037: '2037-09-24'
     };
+
+    function setCloudStatusText(txt) {
+      const el = document.getElementById('cloud-sync-status');
+      if (el) el.textContent = txt;
+    }
+
+    function buildCloudSnapshot() {
+      const stripImg = (obj) => {
+        if (!obj || typeof obj !== 'object') return obj;
+        const copy = { ...obj };
+        delete copy.avatar;
+        delete copy.coverBg;
+        delete copy.p1Avatar;
+        delete copy.p2Avatar;
+        return copy;
+      };
+      const membersRaw = JSON.parse(localStorage.getItem(DB.MEMBERS) || '[]').map(stripImg);
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      return {
+        updatedAt: Date.now(),
+        updatedBy: user.email || user.name || 'unknown',
+        members: membersRaw,
+        cycles: JSON.parse(localStorage.getItem(DB.CYCLES) || '{}'),
+        inlove: stripImg(JSON.parse(localStorage.getItem(DB.INLOVE) || 'null')),
+        baseLimit: Number(localStorage.getItem(DB.BASE_LIMIT)) || 0,
+        cycleStartDay: getCycleStartDay(),
+        spendCats: getSpendCategories(),
+        fundsCfg: getFundsConfig(),
+        customEvents: JSON.parse(localStorage.getItem(DB.CUSTOM_EVENTS) || '[]'),
+        fundWithdrawals: getFundWithdrawals(),
+        activityLogs: getActivityLogs().slice(0, 25)
+      };
+    }
+
+    function scheduleCloudSync() {
+      if (isApplyingRemoteSync) return;
+      clearTimeout(cloudSyncTimer);
+      setCloudStatusText('☁️ Đang lưu...');
+      cloudSyncTimer = setTimeout(async () => {
+        if (!window.tnFirebase || !window.tnFirebase.saveSharedData) {
+          setCloudStatusText('📱 Chỉ lưu máy');
+          return;
+        }
+        try {
+          await window.tnFirebase.saveSharedData(buildCloudSnapshot());
+          setCloudStatusText('☁️ Đã đồng bộ');
+        } catch (err) {
+          console.warn('Firestore sync warning:', err);
+          setCloudStatusText('⚠️ Chờ quyền/mạng');
+        }
+      }, 450);
+    }
+
+    window.applyCloudSnapshot = function(cloudData) {
+      if (!cloudData || typeof cloudData !== 'object') return;
+      const localUpdated = Number(localStorage.getItem('tnw_last_cloud_ts') || 0);
+      if (cloudData.updatedAt && cloudData.updatedAt <= localUpdated) return;
+
+      isApplyingRemoteSync = true;
+      try {
+        if (cloudData.updatedAt) localStorage.setItem('tnw_last_cloud_ts', String(cloudData.updatedAt));
+        if (cloudData.cycles) localStorage.setItem(DB.CYCLES, JSON.stringify(cloudData.cycles));
+        if (cloudData.spendCats) localStorage.setItem(DB.SPEND_CATS, JSON.stringify(cloudData.spendCats));
+        if (cloudData.fundsCfg) localStorage.setItem(DB.FUNDS_CFG, JSON.stringify(cloudData.fundsCfg));
+        if (cloudData.customEvents) localStorage.setItem(DB.CUSTOM_EVENTS, JSON.stringify(cloudData.customEvents));
+        if (cloudData.fundWithdrawals) localStorage.setItem(DB.FUND_WITHDRAWALS, JSON.stringify(cloudData.fundWithdrawals));
+        if (cloudData.activityLogs) localStorage.setItem(DB.ACTIVITY_LOGS, JSON.stringify(cloudData.activityLogs));
+        if (cloudData.baseLimit) localStorage.setItem(DB.BASE_LIMIT, String(cloudData.baseLimit));
+        if (cloudData.cycleStartDay) localStorage.setItem(DB.CYCLE_START_DAY, String(cloudData.cycleStartDay));
+
+        if (cloudData.inlove) {
+          const prevLove = JSON.parse(localStorage.getItem(DB.INLOVE) || '{}');
+          localStorage.setItem(DB.INLOVE, JSON.stringify({
+            ...prevLove,
+            ...cloudData.inlove,
+            coverBg: prevLove.coverBg || '',
+            p1Avatar: prevLove.p1Avatar || '',
+            p2Avatar: prevLove.p2Avatar || ''
+          }));
+        }
+
+        if (Array.isArray(cloudData.members) && cloudData.members.length) {
+          const localMembers = loadMembers();
+          const merged = cloudData.members.map(cm => {
+            const lm = localMembers.find(x => x.email === cm.email);
+            return { ...(lm || {}), ...cm, avatar: (lm && lm.avatar) || '' };
+          });
+          storeMembers(merged);
+        }
+
+        updateUnreadNotifBadge();
+        renderAll(false);
+        setCloudStatusText('☁️ Đã đồng bộ');
+        const cur = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+        if (cloudData.updatedBy && cloudData.updatedBy !== cur.email) {
+          showAppToast(`☁️ Dữ liệu mới từ ${cloudData.updatedBy}`);
+        }
+      } finally {
+        isApplyingRemoteSync = false;
+      }
+    };
+
+    async function handleGoogleCloudLogin() {
+      clearAuthMsg();
+      if (!window.tnFirebase || !window.tnFirebase.loginGoogle) {
+        showAuthMsg('SDK Firebase chưa sẵn sàng, hãy tải lại trang.');
+        return;
+      }
+      try {
+        const res = await window.tnFirebase.loginGoogle();
+        const gUser = res.user;
+        const email = (gUser.email || '').toLowerCase();
+        const name = gUser.displayName || email.split('@')[0] || 'Thành viên';
+        const members = loadMembers();
+        let existing = members.find(m => m.email === email);
+        if (!existing) {
+          existing = { name, email, passwordHash: '', avatar: gUser.photoURL || '' };
+          members.push(existing);
+          storeMembers(members);
+        }
+        localStorage.setItem(DB.CURRENT, JSON.stringify({
+          name: existing.name || name,
+          email,
+          avatar: existing.avatar || gUser.photoURL || ''
+        }));
+        bootApp();
+        showAppToast(`✓ Đã đăng nhập Google (${email})`);
+      } catch (err) {
+        showAuthMsg('Đăng nhập Google thất bại: ' + (err && err.message ? err.message : 'Lỗi không xác định'));
+      }
+    }
 
     function fmtVND(num) {
       return Math.round(Number(num) || 0).toLocaleString('vi-VN') + ' ₫';
@@ -2565,11 +2633,6 @@
         el.style.background = fallbackBg || '#DCA6B2';
         el.textContent = getLastWordInitial(member ? member.name : 'U');
       }
-    }
-
-    function getThisMonthKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
     function getTodayISO() {
@@ -2599,7 +2662,6 @@
       return `Tháng ${m}/${y}`;
     }
 
-    /* ===== CHU KỲ CHI TIÊU TÙY CHỈNH ===== */
     function getCycleStartDay() {
       const d = Number(localStorage.getItem(DB.CYCLE_START_DAY));
       return d >= 1 && d <= 28 ? d : 1;
@@ -2619,13 +2681,13 @@
       return `${String(startDay).padStart(2, '0')}/${String(m).padStart(2, '0')} – ${String(endDay).padStart(2, '0')}/${String(nextM).padStart(2, '0')}`;
     }
 
-    /* ===== ĐĂNG NHẬP / ĐĂNG KÝ (GMAIL DUY NHẤT + MẬT KHẨU + TÊN ĐĂNG NHẬP) ===== */
     function loadMembers() {
       return JSON.parse(localStorage.getItem(DB.MEMBERS) || '[]');
     }
 
     function storeMembers(arr) {
       localStorage.setItem(DB.MEMBERS, JSON.stringify(arr));
+      scheduleCloudSync();
     }
 
     function showAuthMsg(text, type = 'error') {
@@ -2682,15 +2744,9 @@
       const members = loadMembers();
       const sec = document.getElementById('quick-members-section');
       const list = document.getElementById('quick-members-list');
-
-      if (!members.length) {
-        sec.style.display = 'none';
-        return;
-      }
-
+      if (!members.length) { sec.style.display = 'none'; return; }
       sec.style.display = 'block';
       list.innerHTML = '';
-
       members.forEach((m, i) => {
         const bg = COLORS[i % COLORS.length];
         const row = document.createElement('div');
@@ -2698,7 +2754,6 @@
         const avHtml = m.avatar
           ? `<div class="avatar-sm"><img src="${m.avatar}" alt="" /></div>`
           : `<div class="avatar-sm" style="background:${bg};">${getLastWordInitial(m.name)}</div>`;
-
         row.innerHTML = `
           <div class="member-row-left" onclick="quickEnter('${m.email}')">
             ${avHtml}
@@ -2722,44 +2777,17 @@
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
       const pw = document.getElementById('reg-password').value;
       const pw2 = document.getElementById('reg-password-confirm').value;
-
-      if (!name) {
-        showAuthMsg('Vui lòng nhập tên đăng nhập!');
-        document.getElementById('reg-name').focus();
-        return;
-      }
-      if (!email || !email.endsWith('@gmail.com')) {
-        showAuthMsg('Vui lòng nhập địa chỉ Gmail hợp lệ (@gmail.com)!');
-        document.getElementById('reg-email').focus();
-        return;
-      }
-      if (!pw || pw.length < 4) {
-        showAuthMsg('Mật khẩu cần tối thiểu 4 ký tự!');
-        document.getElementById('reg-password').focus();
-        return;
-      }
-      if (pw !== pw2) {
-        showAuthMsg('Mật khẩu xác nhận không khớp!');
-        document.getElementById('reg-password-confirm').focus();
-        return;
-      }
-
+      if (!name) { showAuthMsg('Vui lòng nhập tên đăng nhập!'); return; }
+      if (!email || !email.endsWith('@gmail.com')) { showAuthMsg('Vui lòng nhập địa chỉ Gmail hợp lệ (@gmail.com)!'); return; }
+      if (!pw || pw.length < 4) { showAuthMsg('Mật khẩu cần tối thiểu 4 ký tự!'); return; }
+      if (pw !== pw2) { showAuthMsg('Mật khẩu xác nhận không khớp!'); return; }
       const members = loadMembers();
-      if (members.some(m => m.email === email)) {
-        showAuthMsg('Gmail này đã được đăng ký tài khoản rồi! Vui lòng chuyển sang tab Đăng nhập.');
-        return;
-      }
-
+      if (members.some(m => m.email === email)) { showAuthMsg('Gmail này đã được đăng ký tài khoản rồi!'); return; }
       const passwordHash = await hashPassword(pw);
       const user = { name, email, passwordHash, avatar: '' };
       members.push(user);
       storeMembers(members);
       localStorage.setItem(DB.CURRENT, JSON.stringify({ name: user.name, email: user.email, avatar: user.avatar }));
-
-      document.getElementById('reg-name').value = '';
-      document.getElementById('reg-email').value = '';
-      document.getElementById('reg-password').value = '';
-      document.getElementById('reg-password-confirm').value = '';
       bootApp();
     }
 
@@ -2767,41 +2795,22 @@
       clearAuthMsg();
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       const pw = document.getElementById('login-password').value;
-
-      if (!email || !email.endsWith('@gmail.com')) {
-        showAuthMsg('Vui lòng nhập địa chỉ Gmail hợp lệ (@gmail.com)!');
-        document.getElementById('login-email').focus();
-        return;
-      }
-      if (!pw) {
-        showAuthMsg('Vui lòng nhập mật khẩu!');
-        document.getElementById('login-password').focus();
-        return;
-      }
-
+      if (!email || !email.endsWith('@gmail.com')) { showAuthMsg('Vui lòng nhập địa chỉ Gmail hợp lệ (@gmail.com)!'); return; }
+      if (!pw) { showAuthMsg('Vui lòng nhập mật khẩu!'); return; }
       const members = loadMembers();
       const idx = members.findIndex(m => m.email === email);
-      if (idx === -1) {
-        showAuthMsg('Gmail này chưa có tài khoản. Vui lòng chuyển sang tab Đăng ký!');
-        return;
-      }
-
+      if (idx === -1) { showAuthMsg('Gmail này chưa có tài khoản. Vui lòng chuyển sang tab Đăng ký!'); return; }
       const user = members[idx];
       const inputHash = await hashPassword(pw);
-
-      // Hỗ trợ tương thích với tài khoản cũ chưa có mật khẩu: thiết lập luôn mật khẩu lần đầu
       if (!user.passwordHash) {
         user.passwordHash = inputHash;
         members[idx] = user;
         storeMembers(members);
       } else if (user.passwordHash !== inputHash) {
-        showAuthMsg('Mật khẩu không đúng! Vui lòng kiểm tra lại.');
+        showAuthMsg('Mật khẩu không đúng!');
         return;
       }
-
       localStorage.setItem(DB.CURRENT, JSON.stringify({ name: user.name, email: user.email, avatar: user.avatar || '' }));
-      document.getElementById('login-email').value = '';
-      document.getElementById('login-password').value = '';
       bootApp();
     }
 
@@ -2818,7 +2827,7 @@
     }
 
     function resetAllTestData() {
-      if (!confirm('Bạn có chắc muốn xóa toàn bộ dữ liệu thu nhập, tiền thưởng, kiếm thêm, chi tiêu và lịch sử rút/nạp quỹ để bắt đầu lại từ đầu không?')) return;
+      if (!confirm('Bạn có chắc muốn xóa toàn bộ dữ liệu test (Reset ví) không?')) return;
       localStorage.removeItem(DB.CYCLES);
       localStorage.removeItem(DB.FUND_WITHDRAWALS);
       localStorage.removeItem(DB.ACTIVITY_LOGS);
@@ -2829,6 +2838,7 @@
       isEditingMySalary = false;
       closeSettingsSheet();
       renderAll();
+      scheduleCloudSync();
       showAppToast('✓ Đã xóa sạch toàn bộ dữ liệu test!');
     }
 
@@ -2840,20 +2850,11 @@
       renderQuickMembers();
     }
 
-
-    /* ===== HỆ THỐNG THÔNG BÁO CHỈNH SỬA & NHẮC NHỞ HẰNG NGÀY ===== */
     function getNotifSettings() {
-      const saved = JSON.parse(localStorage.getItem(DB.NOTIF_SETTINGS) || 'null');
-      return saved || { editAlert: true, dailyEnable: true, dailyTime: '21:00', lastRemindedDate: '' };
+      return JSON.parse(localStorage.getItem(DB.NOTIF_SETTINGS) || 'null') || { editAlert: true, dailyEnable: true, dailyTime: '21:00', lastRemindedDate: '' };
     }
-
-    function saveNotifSettings(obj) {
-      localStorage.setItem(DB.NOTIF_SETTINGS, JSON.stringify(obj));
-    }
-
-    function getActivityLogs() {
-      return JSON.parse(localStorage.getItem(DB.ACTIVITY_LOGS) || '[]');
-    }
+    function saveNotifSettings(obj) { localStorage.setItem(DB.NOTIF_SETTINGS, JSON.stringify(obj)); }
+    function getActivityLogs() { return JSON.parse(localStorage.getItem(DB.ACTIVITY_LOGS) || '[]'); }
 
     function showAppToast(msg) {
       const toast = document.getElementById('app-toast');
@@ -2861,16 +2862,12 @@
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3600);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
     }
 
     function triggerSystemNotification(title, body) {
       if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(title, { body });
-        } catch (e) {}
+        try { new Notification(title, { body }); } catch (e) {}
       }
     }
 
@@ -2879,36 +2876,24 @@
       const actor = user.name || 'Thành viên';
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} • ${formatDateVN(now)}`;
-      const entry = {
-        id: Date.now(),
-        actor,
-        text: actionText,
-        timeStr,
-        unread: true
-      };
+      const entry = { id: Date.now(), actor, text: actionText, timeStr, unread: true };
       const logs = [entry, ...getActivityLogs()].slice(0, 40);
       localStorage.setItem(DB.ACTIVITY_LOGS, JSON.stringify(logs));
       updateUnreadNotifBadge();
-
       const prefs = getNotifSettings();
       if (prefs.editAlert) {
-        const fullMsg = `🔔 ${actor} ${actionText}`;
-        showAppToast(fullMsg);
+        showAppToast(`🔔 ${actor} ${actionText}`);
         triggerSystemNotification('T&N Wallet • Cập nhật mới', `${actor} ${actionText}`);
       }
+      scheduleCloudSync();
     }
 
     function updateUnreadNotifBadge() {
-      const logs = getActivityLogs();
-      const unreadCount = logs.filter(x => x.unread).length;
+      const unreadCount = getActivityLogs().filter(x => x.unread).length;
       const dot = document.getElementById('notif-unread-dot');
       if (!dot) return;
-      if (unreadCount > 0) {
-        dot.style.display = 'flex';
-        dot.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
-      } else {
-        dot.style.display = 'none';
-      }
+      dot.style.display = unreadCount > 0 ? 'flex' : 'none';
+      dot.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
     }
 
     function openNotificationsSheet() {
@@ -2917,86 +2902,53 @@
       document.getElementById('nt-daily-enable').checked = prefs.dailyEnable !== false;
       document.getElementById('nt-daily-time').value = prefs.dailyTime || '21:00';
       updateNotifPermissionHint();
-
-      // Đánh dấu đã đọc
-      const logs = getActivityLogs().map(x => ({ ...x, unread: false }));
-      localStorage.setItem(DB.ACTIVITY_LOGS, JSON.stringify(logs));
+      localStorage.setItem(DB.ACTIVITY_LOGS, JSON.stringify(getActivityLogs().map(x => ({ ...x, unread: false }))));
       updateUnreadNotifBadge();
       renderActivityLogs();
-
       document.getElementById('notifications-sheet').classList.add('open');
     }
 
-    function closeNotificationsSheet() {
-      document.getElementById('notifications-sheet').classList.remove('open');
-    }
-
+    function closeNotificationsSheet() { document.getElementById('notifications-sheet').classList.remove('open'); }
     function saveNotifPreferences() {
-      const prev = getNotifSettings();
-      const next = {
-        ...prev,
+      saveNotifSettings({
+        ...getNotifSettings(),
         editAlert: document.getElementById('nt-edit-alert').checked,
         dailyEnable: document.getElementById('nt-daily-enable').checked,
         dailyTime: document.getElementById('nt-daily-time').value || '21:00'
-      };
-      saveNotifSettings(next);
+      });
       showAppToast('✓ Đã lưu cài đặt thông báo & nhắc nhở');
     }
 
     function updateNotifPermissionHint() {
       const hint = document.getElementById('nt-perm-status');
       if (!hint) return;
-      if (!('Notification' in window)) {
-        hint.textContent = 'Trình duyệt hiện tại chỉ hỗ trợ thông báo trực tiếp bên trong ứng dụng.';
-      } else if (Notification.permission === 'granted') {
-        hint.textContent = '✓ Đã cấp quyền thông báo đẩy trên thiết bị.';
-        hint.style.color = '#16a34a';
-      } else if (Notification.permission === 'denied') {
-        hint.textContent = '⚠️ Quyền thông báo trình duyệt đang bị chặn (vẫn nhận thông báo trong app).';
-        hint.style.color = '#9c4765';
-      } else {
-        hint.textContent = 'Bấm "Cấp quyền TB thiết bị" để nhận thông báo ngay cả khi thu nhỏ trình duyệt.';
-      }
+      if (!('Notification' in window)) hint.textContent = 'Trình duyệt chỉ hỗ trợ thông báo trong app.';
+      else if (Notification.permission === 'granted') { hint.textContent = '✓ Đã cấp quyền thông báo đẩy.'; hint.style.color = '#16a34a'; }
+      else hint.textContent = 'Bấm "Cấp quyền TB thiết bị" để nhận thông báo.';
     }
 
     function requestBrowserNotificationPermission() {
-      if (!('Notification' in window)) {
-        alert('Trình duyệt của bạn không hỗ trợ thông báo hệ thống, nhưng thông báo trong app vẫn hoạt động!');
-        return;
-      }
-      Notification.requestPermission().then(() => {
-        updateNotifPermissionHint();
-        if (Notification.permission === 'granted') {
-          triggerSystemNotification('T&N Wallet', 'Đã bật thông báo thành công!');
-        }
-      });
+      if (!('Notification' in window)) return;
+      Notification.requestPermission().then(() => updateNotifPermissionHint());
     }
 
     function sendTestDailyReminder() {
-      const msg = '⏰ Nhắc nhở hằng ngày: Đừng quên ghi lại các khoản chi tiêu hôm nay vào T&N Wallet nhé!';
-      showAppToast(msg);
-      triggerSystemNotification('T&N Wallet • Nhắc nhở hằng ngày', 'Đừng quên ghi lại các khoản chi tiêu hôm nay nhé!');
+      showAppToast('⏰ Nhắc nhở hằng ngày: Đừng quên ghi lại các khoản chi tiêu hôm nay nhé!');
     }
 
     function clearActivityLogs() {
       localStorage.setItem(DB.ACTIVITY_LOGS, '[]');
       renderActivityLogs();
       updateUnreadNotifBadge();
+      scheduleCloudSync();
     }
 
     function renderActivityLogs() {
       const logs = getActivityLogs();
       const box = document.getElementById('activity-logs-list');
-      if (!logs.length) {
-        box.innerHTML = '<p style="font-size:13.5px; color:var(--muted);">Chưa có nhật ký chỉnh sửa nào.</p>';
-        return;
-      }
-      box.innerHTML = logs.map(item => `
-        <div style="padding:9px 0; border-bottom:1px solid #f1f5f9;">
-          <div style="font-size:14px; color:var(--text);"><strong>${item.actor}</strong> ${item.text}</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:2px;">🕒 ${item.timeStr}</div>
-        </div>
-      `).join('');
+      box.innerHTML = logs.length
+        ? logs.map(item => `<div style="padding:9px 0; border-bottom:1px solid #f1f5f9;"><div style="font-size:14px;"><strong>${item.actor}</strong> ${item.text}</div><div style="font-size:12px; color:var(--muted);">🕒 ${item.timeStr}</div></div>`).join('')
+        : '<p style="font-size:13.5px; color:var(--muted);">Chưa có nhật ký chỉnh sửa nào.</p>';
     }
 
     function checkDailyReminderLoop() {
@@ -3005,7 +2957,6 @@
       const now = new Date();
       const todayStr = getTodayISO();
       if (prefs.lastRemindedDate === todayStr) return;
-
       const [hh, mm] = (prefs.dailyTime || '21:00').split(':').map(Number);
       if (now.getHours() > hh || (now.getHours() === hh && now.getMinutes() >= mm)) {
         prefs.lastRemindedDate = todayStr;
@@ -3014,50 +2965,26 @@
       }
     }
 
-    /* ===== RÚT QUỸ TIẾT KIỆM ===== */
-    function getFundWithdrawals() {
-      return JSON.parse(localStorage.getItem(DB.FUND_WITHDRAWALS) || '[]');
-    }
-
-    function saveFundWithdrawals(list) {
-      localStorage.setItem(DB.FUND_WITHDRAWALS, JSON.stringify(list));
-    }
+    function getFundWithdrawals() { return JSON.parse(localStorage.getItem(DB.FUND_WITHDRAWALS) || '[]'); }
+    function saveFundWithdrawals(list) { localStorage.setItem(DB.FUND_WITHDRAWALS, JSON.stringify(list)); scheduleCloudSync(); }
 
     function openWithdrawFundSheet() {
       const funds = getFundsConfig();
       const sel = document.getElementById('wd-fund-select');
-      sel.innerHTML = '';
-      funds.forEach(f => {
-        const opt = document.createElement('option');
-        opt.value = f.id;
-        opt.textContent = f.name;
-        sel.appendChild(opt);
-      });
-
+      sel.innerHTML = funds.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
       const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
       const members = loadMembers();
-      const m1 = members[0] || user || { name: 'Nhi' };
-      const m2 = members[1] || { name: 'Anh Tú' };
-      const payerNames = Array.from(new Set([user.name, m1.name, m2.name].filter(Boolean)));
+      const payerNames = Array.from(new Set([user.name, (members[0]||{}).name, (members[1]||{}).name].filter(Boolean)));
       const bySel = document.getElementById('wd-by-select');
-      bySel.innerHTML = '';
-      payerNames.forEach(n => {
-        const o = document.createElement('option');
-        o.value = n;
-        o.textContent = n;
-        bySel.appendChild(o);
-      });
+      bySel.innerHTML = payerNames.map(n => `<option value="${n}">${n}</option>`).join('');
       if (user.name) bySel.value = user.name;
-
       document.getElementById('wd-amount-input').value = '';
       document.getElementById('wd-reason-input').value = '';
       document.getElementById('wd-date-input').value = getTodayISO();
       document.getElementById('withdraw-fund-sheet').classList.add('open');
     }
 
-    function closeWithdrawFundSheet() {
-      document.getElementById('withdraw-fund-sheet').classList.remove('open');
-    }
+    function closeWithdrawFundSheet() { document.getElementById('withdraw-fund-sheet').classList.remove('open'); }
 
     function submitFundWithdrawal() {
       const fundId = document.getElementById('wd-fund-select').value;
@@ -3065,35 +2992,14 @@
       const reason = document.getElementById('wd-reason-input').value.trim();
       const dateISO = document.getElementById('wd-date-input').value || getTodayISO();
       const by = document.getElementById('wd-by-select').value || 'Thành viên';
-
-      if (amount <= 0) {
-        alert('Vui lòng nhập số tiền muốn rút hợp lệ!');
-        return;
-      }
-      if (!reason) {
-        alert('Vui lòng nhập lý do rút quỹ!');
-        return;
-      }
-
+      if (amount <= 0 || !reason) { alert('Vui lòng nhập đủ số tiền và lý do rút quỹ!'); return; }
       const funds = getFundsConfig();
       const targetFund = funds.find(f => f.id === fundId);
       if (!targetFund) return;
-
       targetFund.withdrawn = (Number(targetFund.withdrawn) || 0) + amount;
       saveFundsConfig(funds);
-
-      const list = getFundWithdrawals();
-      list.unshift({
-        id: Date.now(),
-        fundId: targetFund.id,
-        fundName: targetFund.name,
-        amount,
-        reason,
-        dateISO,
-        by
-      });
+      const list = [{ id: Date.now(), fundId: targetFund.id, fundName: targetFund.name, amount, reason, dateISO, by }, ...getFundWithdrawals()];
       saveFundWithdrawals(list);
-
       closeWithdrawFundSheet();
       renderAll();
       recordActivity(`đã rút ${fmtVND(amount)} từ quỹ "${targetFund.name}" (${reason})`);
@@ -3103,14 +3009,12 @@
       const list = getFundWithdrawals();
       const item = list.find(x => x.id === id);
       if (!item) return;
-
       const funds = getFundsConfig();
       const targetFund = funds.find(f => f.id === item.fundId || f.name === item.fundName);
       if (targetFund) {
         targetFund.withdrawn = Math.max(0, (Number(targetFund.withdrawn) || 0) - (Number(item.amount) || 0));
         saveFundsConfig(funds);
       }
-
       saveFundWithdrawals(list.filter(x => x.id !== id));
       renderAll();
       recordActivity(`đã hoàn tác lệnh rút ${fmtVND(item.amount)} ở quỹ "${item.fundName}"`);
@@ -3118,207 +3022,81 @@
 
     function renderFundWithdrawalsList() {
       const list = getFundWithdrawals();
-      const badge = document.getElementById('withdraw-count-badge');
+      document.getElementById('withdraw-count-badge').textContent = `${list.length} lần rút`;
       const box = document.getElementById('funds-withdraw-history-list');
-      if (!badge || !box) return;
-
-      badge.textContent = `${list.length} lần rút`;
-      if (!list.length) {
-        box.innerHTML = '<p style="font-size:13.5px; color:var(--muted);">Chưa có giao dịch rút quỹ nào.</p>';
-        return;
-      }
-
-      box.innerHTML = list.map(w => `
-        <div class="withdraw-row">
-          <div style="min-width:0; flex:1;">
-            <div style="font-size:14.5px; font-weight:700; color:var(--text);">${w.fundName}</div>
-            <div style="font-size:13px; color:#5b2e3f; margin-top:2px;">Lý do: ${w.reason}</div>
-            <div style="font-size:12px; color:var(--muted); margin-top:2px;">📅 ${formatISODateLabel(w.dateISO)} • 👤 ${w.by}</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-            <strong style="color:#9e2a4f; font-size:14.5px;">-${fmtVND(w.amount)}</strong>
-            <button type="button" onclick="deleteFundWithdrawal(${w.id})" title="Xóa & hoàn số dư" style="border:none; background:none; color:#94a3b8; font-size:17px; cursor:pointer; padding:2px 4px;">×</button>
-          </div>
-        </div>
-      `).join('');
+      box.innerHTML = list.length
+        ? list.map(w => `<div class="withdraw-row"><div style="min-width:0; flex:1;"><div style="font-size:14.5px; font-weight:700;">${w.fundName}</div><div style="font-size:13px; color:#5b2e3f;">Lý do: ${w.reason}</div><div style="font-size:12px; color:var(--muted);">📅 ${formatISODateLabel(w.dateISO)} • 👤 ${w.by}</div></div><div style="display:flex; align-items:center; gap:6px;"><strong style="color:#9e2a4f; font-size:14.5px;">-${fmtVND(w.amount)}</strong><button type="button" onclick="deleteFundWithdrawal(${w.id})" style="border:none; background:none; color:#94a3b8; font-size:17px; cursor:pointer;">×</button></div></div>`).join('')
+        : '<p style="font-size:13.5px; color:var(--muted);">Chưa có giao dịch rút quỹ nào.</p>';
     }
 
-    /* ===== MỐC CƠ BẢN ===== */
-    function getBaseMilestone() {
-      const val = Number(localStorage.getItem(DB.BASE_LIMIT));
-      return val > 0 ? val : 0;
-    }
-
-    function openBaseMilestoneSheet() {
-      const bm = getBaseMilestone(); document.getElementById('base-milestone-input').value = bm > 0 ? bm : '';
-      document.getElementById('base-milestone-sheet').classList.add('open');
-    }
-
-    function closeBaseMilestoneSheet() {
-      document.getElementById('base-milestone-sheet').classList.remove('open');
-    }
-
+    function getBaseMilestone() { const val = Number(localStorage.getItem(DB.BASE_LIMIT)); return val > 0 ? val : 0; }
+    function openBaseMilestoneSheet() { const bm = getBaseMilestone(); document.getElementById('base-milestone-input').value = bm > 0 ? bm : ''; document.getElementById('base-milestone-sheet').classList.add('open'); }
+    function closeBaseMilestoneSheet() { document.getElementById('base-milestone-sheet').classList.remove('open'); }
     function saveBaseMilestone() {
       const v = Number(document.getElementById('base-milestone-input').value);
-      if (!v || v <= 0) {
-        alert('Vui lòng nhập số tiền mốc cơ bản hợp lệ!');
-        return;
-      }
+      if (!v || v <= 0) { alert('Vui lòng nhập số tiền mốc cơ bản hợp lệ!'); return; }
       localStorage.setItem(DB.BASE_LIMIT, String(v));
       closeBaseMilestoneSheet();
       renderAll();
       recordActivity(`đã chỉnh sửa mốc cơ bản thành ${fmtVND(v)}`);
     }
 
-    /* ===== SỬA NGÂN SÁCH QUỸ / THÁNG ===== */
-    function openEditFundMonthlyBudgetSheet() {
-      const key = activeCycleKey();
-      const c = getCycle(key);
-      document.getElementById('fund-monthly-budget-input').value = c.customFundBudget > 0 ? c.customFundBudget : '';
-      document.getElementById('edit-fund-budget-sheet').classList.add('open');
-    }
+    function openEditFundMonthlyBudgetSheet() { const c = getCycle(activeCycleKey()); document.getElementById('fund-monthly-budget-input').value = c.customFundBudget > 0 ? c.customFundBudget : ''; document.getElementById('edit-fund-budget-sheet').classList.add('open'); }
+    function closeEditFundMonthlyBudgetSheet() { document.getElementById('edit-fund-budget-sheet').classList.remove('open'); }
+    function saveFundMonthlyBudget() { patchCycle(activeCycleKey(), { customFundBudget: Number(document.getElementById('fund-monthly-budget-input').value) || 0 }); closeEditFundMonthlyBudgetSheet(); renderAll(); recordActivity('đã sửa ngân sách quỹ/tháng'); }
+    function resetFundMonthlyBudget() { patchCycle(activeCycleKey(), { customFundBudget: 0 }); closeEditFundMonthlyBudgetSheet(); renderAll(); recordActivity('đã đặt lại ngân sách quỹ theo lương'); }
 
-    function closeEditFundMonthlyBudgetSheet() {
-      document.getElementById('edit-fund-budget-sheet').classList.remove('open');
-    }
-
-    function saveFundMonthlyBudget() {
-      const val = Number(document.getElementById('fund-monthly-budget-input').value) || 0;
-      const key = activeCycleKey();
-      patchCycle(key, { customFundBudget: val });
-      closeEditFundMonthlyBudgetSheet();
-      renderAll();
-    }
-
-    function resetFundMonthlyBudget() {
-      const key = activeCycleKey();
-      patchCycle(key, { customFundBudget: 0 });
-      closeEditFundMonthlyBudgetSheet();
-      renderAll();
-    }
-
-    /* ===== SỬA TỔNG NGÂN SÁCH CHI TIÊU THÁNG ===== */
     function openEditTotalSpendBudgetSheet() {
-      const key = activeCycleKey();
-      const c = getCycle(key);
-      const cats = getSpendCategories();
-      const sumCats = cats.reduce((s, x) => s + (Number(x.budget) || 0), 0);
-      const currentVal = (Number(c.customTotalSpendBudget) || 0) > 0 ? Number(c.customTotalSpendBudget) : sumCats;
-      document.getElementById('total-spend-budget-input').value = currentVal;
+      const c = getCycle(activeCycleKey());
+      const sumCats = getSpendCategories().reduce((s, x) => s + (Number(x.budget) || 0), 0);
+      document.getElementById('total-spend-budget-input').value = (Number(c.customTotalSpendBudget) || 0) > 0 ? Number(c.customTotalSpendBudget) : sumCats;
       document.getElementById('edit-total-spend-budget-sheet').classList.add('open');
     }
+    function closeEditTotalSpendBudgetSheet() { document.getElementById('edit-total-spend-budget-sheet').classList.remove('open'); }
+    function saveTotalSpendBudget() { const val = Number(document.getElementById('total-spend-budget-input').value) || 0; patchCycle(activeCycleKey(), { customTotalSpendBudget: val }); closeEditTotalSpendBudgetSheet(); renderAll(); recordActivity(`đã chỉnh sửa tổng ngân sách chi tiêu tháng thành ${fmtVND(val)}`); }
+    function resetTotalSpendBudget() { patchCycle(activeCycleKey(), { customTotalSpendBudget: 0 }); closeEditTotalSpendBudgetSheet(); renderAll(); recordActivity('đã đặt lại tổng ngân sách tháng theo tổng các hạng mục'); }
 
-    function closeEditTotalSpendBudgetSheet() {
-      document.getElementById('edit-total-spend-budget-sheet').classList.remove('open');
-    }
-
-    function saveTotalSpendBudget() {
-      const val = Number(document.getElementById('total-spend-budget-input').value) || 0;
-      const key = activeCycleKey();
-      patchCycle(key, { customTotalSpendBudget: val });
-      closeEditTotalSpendBudgetSheet();
-      renderAll();
-      recordActivity(`đã chỉnh sửa tổng ngân sách chi tiêu tháng thành ${fmtVND(val)}`);
-    }
-
-    function resetTotalSpendBudget() {
-      const key = activeCycleKey();
-      patchCycle(key, { customTotalSpendBudget: 0 });
-      closeEditTotalSpendBudgetSheet();
-      renderAll();
-      recordActivity('đã đặt lại tổng ngân sách tháng theo tổng các hạng mục');
-    }
-
-    /* ===== HẠNG MỤC CHI TIÊU ===== */
-    function getSpendCategories() {
-      const saved = JSON.parse(localStorage.getItem(DB.SPEND_CATS) || 'null');
-      return Array.isArray(saved) && saved.length ? saved : JSON.parse(JSON.stringify(DEFAULT_SPEND_CATS));
-    }
-
-    function saveSpendCategories(list) {
-      localStorage.setItem(DB.SPEND_CATS, JSON.stringify(list));
-    }
+    function getSpendCategories() { const saved = JSON.parse(localStorage.getItem(DB.SPEND_CATS) || 'null'); return Array.isArray(saved) && saved.length ? saved : JSON.parse(JSON.stringify(DEFAULT_SPEND_CATS)); }
+    function saveSpendCategories(list) { localStorage.setItem(DB.SPEND_CATS, JSON.stringify(list)); scheduleCloudSync(); }
 
     function openEditSpendCatsSheet() {
-      const cats = getSpendCategories();
       const box = document.getElementById('edit-spend-form-list');
       box.innerHTML = '';
-      cats.forEach((c, idx) => {
-        box.insertAdjacentHTML('beforeend', `
-          <div class="edit-row-grid" data-idx="${idx}">
-            <div>
-              <input type="text" class="input-box sp-edit-name" value="${c.name}" placeholder="Tên hạng mục" style="margin-bottom:4px;" />
-              <input type="text" class="input-box sp-edit-note" value="${c.note || ''}" placeholder="Ghi chú" style="font-size:13px; padding:7px 10px;" />
-            </div>
-            <input type="number" class="num-input sp-edit-budget" style="width:100%;" value="${c.budget}" placeholder="Ngân sách" />
-          </div>
-        `);
+      getSpendCategories().forEach((c, idx) => {
+        box.insertAdjacentHTML('beforeend', `<div class="edit-row-grid" data-idx="${idx}"><div><input type="text" class="input-box sp-edit-name" value="${c.name}" style="margin-bottom:4px;" /><input type="text" class="input-box sp-edit-note" value="${c.note || ''}" style="font-size:13px; padding:7px 10px;" /></div><input type="number" class="num-input sp-edit-budget" style="width:100%;" value="${c.budget}" /></div>`);
       });
       document.getElementById('edit-spend-sheet').classList.add('open');
     }
-
-    function addNewSpendCategoryRow() {
-      const box = document.getElementById('edit-spend-form-list');
-      box.insertAdjacentHTML('beforeend', `
-        <div class="edit-row-grid">
-          <div>
-            <input type="text" class="input-box sp-edit-name" value="" placeholder="Tên hạng mục mới" style="margin-bottom:4px;" />
-            <input type="text" class="input-box sp-edit-note" value="" placeholder="Ghi chú (tùy chọn)" style="font-size:13px; padding:7px 10px;" />
-          </div>
-          <input type="number" class="num-input sp-edit-budget" style="width:100%;" value="0" placeholder="Ngân sách" />
-        </div>
-      `);
-    }
-
-    function closeEditSpendCatsSheet() {
-      document.getElementById('edit-spend-sheet').classList.remove('open');
-    }
-
+    function addNewSpendCategoryRow() { document.getElementById('edit-spend-form-list').insertAdjacentHTML('beforeend', `<div class="edit-row-grid"><div><input type="text" class="input-box sp-edit-name" placeholder="Tên hạng mục mới" style="margin-bottom:4px;" /><input type="text" class="input-box sp-edit-note" placeholder="Ghi chú" style="font-size:13px; padding:7px 10px;" /></div><input type="number" class="num-input sp-edit-budget" style="width:100%;" value="0" /></div>`); }
+    function closeEditSpendCatsSheet() { document.getElementById('edit-spend-sheet').classList.remove('open'); }
     function saveEditSpendCats() {
-      const rows = document.querySelectorAll('#edit-spend-form-list .edit-row-grid');
       const next = [];
-      rows.forEach((row, i) => {
+      document.querySelectorAll('#edit-spend-form-list .edit-row-grid').forEach((row, i) => {
         const name = row.querySelector('.sp-edit-name').value.trim();
-        const note = row.querySelector('.sp-edit-note').value.trim();
-        const budget = Number(row.querySelector('.sp-edit-budget').value) || 0;
-        if (name) {
-          next.push({ id: 'c' + (i + 1), name, note, budget });
-        }
+        if (name) next.push({ id: 'c' + (i + 1), name, note: row.querySelector('.sp-edit-note').value.trim(), budget: Number(row.querySelector('.sp-edit-budget').value) || 0 });
       });
-      if (!next.length) {
-        alert('Cần ít nhất 1 hạng mục chi tiêu!');
-        return;
-      }
+      if (!next.length) { alert('Cần ít nhất 1 hạng mục!'); return; }
       saveSpendCategories(next);
       closeEditSpendCatsSheet();
       renderAll();
       recordActivity('đã cập nhật danh sách hạng mục chi tiêu');
     }
 
-    /* ===== QUỸ TIẾT KIỆM (THÊM / SỬA / XÓA QUỸ & TỰ CỘNG THƯỞNG / THU NHẬP NGOÀI) ===== */
     function getFundsConfig() {
       const saved = JSON.parse(localStorage.getItem(DB.FUNDS_CFG) || 'null');
-      if (!Array.isArray(saved) || !saved.length) {
-        return JSON.parse(JSON.stringify(DEFAULT_FUNDS));
-      }
-      const hasPhongHo = saved.some(f => f.id === 'f5' || (f.name && f.name.trim().toLowerCase() === 'phòng hộ'));
-      if (!hasPhongHo) {
+      if (!Array.isArray(saved) || !saved.length) return JSON.parse(JSON.stringify(DEFAULT_FUNDS));
+      if (!saved.some(f => f.id === 'f5' || (f.name && f.name.trim().toLowerCase() === 'phòng hộ'))) {
         saved.push({ id: 'f5', name: 'Phòng hộ', manager: '', pct: 0, color: 'pink', deposited: 0, withdrawn: 0 });
       }
       return saved;
     }
-
-    function saveFundsConfig(list) {
-      localStorage.setItem(DB.FUNDS_CFG, JSON.stringify(list));
-    }
-
+    function saveFundsConfig(list) { localStorage.setItem(DB.FUNDS_CFG, JSON.stringify(list)); scheduleCloudSync(); }
     function getActorAccountKey(userObj) {
       if (userObj && userObj.email) return userObj.email.trim().toLowerCase();
       if (userObj && userObj.name) return userObj.name.trim().toLowerCase();
       return 'default_member';
     }
 
-    /* ===== TÍNH TOÁN THƯỞNG & THU NHẬP NGOÀI (HỖ TRỢ NHIỀU LẦN NHẬP/THÁNG + CHỈNH SỬA) ===== */
     let editingBonusId = null;
     let editingExtraId = null;
     let isEditingMySalary = false;
@@ -3329,63 +3107,8 @@
       const members = loadMembers();
       const k1 = getActorAccountKey(members[0]) !== 'default_member' ? getActorAccountKey(members[0]) : 'm1';
       const k2 = getActorAccountKey(members[1]) !== 'default_member' ? getActorAccountKey(members[1]) : 'm2';
-
-      let bonusEntries = Array.isArray(cycleObj.bonusEntries) ? cycleObj.bonusEntries.map(x => ({ ...x })) : null;
-      if (!bonusEntries) {
-        bonusEntries = [];
-        const bMap = cycleObj.bonusByAcct || {};
-        if (Object.keys(bMap).length) {
-          Object.keys(bMap).forEach((accKey, i) => {
-            const amt = Number(bMap[accKey] && bMap[accKey].amount) || 0;
-            if (amt > 0) {
-              bonusEntries.push({
-                id: Date.now() - 50000 - i,
-                acctKey: accKey,
-                actorName: (bMap[accKey] && bMap[accKey].name) || accKey,
-                note: 'Tiền thưởng đã lưu',
-                amount: amt,
-                dateISO: getTodayISO()
-              });
-            }
-          });
-        } else {
-          if (Number(cycleObj.bonusM1)) {
-            bonusEntries.push({ id: 1001, acctKey: k1, actorName: (members[0] && members[0].name) || 'Thành viên 1', note: 'Tiền thưởng', amount: Number(cycleObj.bonusM1), dateISO: getTodayISO() });
-          }
-          if (Number(cycleObj.bonusM2)) {
-            bonusEntries.push({ id: 1002, acctKey: k2, actorName: (members[1] && members[1].name) || 'Thành viên 2', note: 'Tiền thưởng', amount: Number(cycleObj.bonusM2), dateISO: getTodayISO() });
-          }
-        }
-      }
-
-      let extraEntries = Array.isArray(cycleObj.extraEntries) ? [...cycleObj.extraEntries] : null;
-      if (!extraEntries) {
-        extraEntries = [];
-        const eMap = cycleObj.extraByAcct || {};
-        if (Object.keys(eMap).length) {
-          Object.keys(eMap).forEach((accKey, i) => {
-            const amt = Number(eMap[accKey] && eMap[accKey].amount) || 0;
-            if (amt > 0) {
-              extraEntries.push({
-                id: Date.now() - 40000 - i,
-                acctKey: accKey,
-                actorName: (eMap[accKey] && eMap[accKey].name) || accKey,
-                note: 'Kiếm thêm đã lưu',
-                amount: amt,
-                dateISO: getTodayISO()
-              });
-            }
-          });
-        } else {
-          if (Number(cycleObj.extraM1)) {
-            extraEntries.push({ id: 2001, acctKey: k1, actorName: (members[0] && members[0].name) || 'Thành viên 1', note: 'Kiếm thêm', amount: Number(cycleObj.extraM1), dateISO: getTodayISO() });
-          }
-          if (Number(cycleObj.extraM2)) {
-            extraEntries.push({ id: 2002, acctKey: k2, actorName: (members[1] && members[1].name) || 'Thành viên 2', note: 'Kiếm thêm', amount: Number(cycleObj.extraM2), dateISO: getTodayISO() });
-          }
-        }
-      }
-
+      let bonusEntries = Array.isArray(cycleObj.bonusEntries) ? cycleObj.bonusEntries.map(x => ({ ...x })) : [];
+      let extraEntries = Array.isArray(cycleObj.extraEntries) ? [...cycleObj.extraEntries] : [];
       return { bonusEntries, extraEntries };
     }
 
@@ -3393,339 +3116,140 @@
       const { bonusEntries, extraEntries } = normalizeCycleEntries(cycleObj);
       const curUser = currentUserObj || JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
       const myKey = getActorAccountKey(curUser);
-
-      const myBonusEntries = bonusEntries.filter(x => x.acctKey === myKey);
-      const myExtraEntries = extraEntries.filter(x => x.acctKey === myKey);
-
-      const myBonus = myBonusEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      const myExtra = myExtraEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-
+      const myExtra = extraEntries.filter(x => x.acctKey === myKey).reduce((s, x) => s + (Number(x.amount) || 0), 0);
       const totalBonus = bonusEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
       const bnShared = totalBonus * 0.8;
-      const bnSave = bnShared * 0.5;     // 50% quỹ chung -> Tiết kiệm dài hạn
-      const bnParents = bnShared * 0.3;  // 30% quỹ chung -> Sức khỏe & biếu bố mẹ
-      const bnTravel = bnShared * 0.2;   // 20% quỹ chung -> Du lịch
-      const bnPersonal = totalBonus * 0.2;
+      const bnSave = bnShared * 0.5, bnParents = bnShared * 0.3, bnTravel = bnShared * 0.2, bnPersonal = totalBonus * 0.2;
 
-      // Gom tổng tiền kiếm thêm theo từng tài khoản trong tháng để xét mốc > 2 triệu
-      const extraSumByAcct = {};
-      const extraActorNameByAcct = {};
+      const extraSumByAcct = {}, extraActorNameByAcct = {};
       extraEntries.forEach(item => {
         const k = item.acctKey || 'default';
         extraSumByAcct[k] = (extraSumByAcct[k] || 0) + (Number(item.amount) || 0);
         extraActorNameByAcct[k] = item.actorName || k;
       });
 
-      let exShared = 0;
-      let exPersonal = 0;
+      let exShared = 0, exPersonal = 0;
       const addedItems = [];
-
       bonusEntries.forEach(entry => {
         const amt = Number(entry.amount) || 0;
-        if (amt > 0) {
-          addedItems.push({
-            type: `Thưởng Lễ / Tết${entry.note ? ' (' + entry.note + ')' : ''}`,
-            person: entry.actorName || 'Thành viên',
-            sourceAmt: amt,
-            fundAmt: amt * 0.8
-          });
-        }
+        if (amt > 0) addedItems.push({ type: `Thưởng Lễ / Tết${entry.note ? ' (' + entry.note + ')' : ''}`, person: entry.actorName || 'Thành viên', sourceAmt: amt, fundAmt: amt * 0.8 });
       });
-
       Object.keys(extraSumByAcct).forEach(accKey => {
         const amt = Number(extraSumByAcct[accKey]) || 0;
         if (amt > 0) {
           if (amt > 2000000) {
             const toFund = amt * 0.5;
-            exShared += toFund;
-            exPersonal += amt - toFund;
-            addedItems.push({
-              type: 'Tổng kiếm thêm ngoài (> 2tr)',
-              person: extraActorNameByAcct[accKey] || accKey,
-              sourceAmt: amt,
-              fundAmt: toFund
-            });
-          } else {
-            exPersonal += amt;
-          }
+            exShared += toFund; exPersonal += amt - toFund;
+            addedItems.push({ type: 'Tổng kiếm thêm ngoài (> 2tr)', person: extraActorNameByAcct[accKey] || accKey, sourceAmt: amt, fundAmt: toFund });
+          } else exPersonal += amt;
         }
       });
 
       const myExtraEligible = myExtra > 2000000;
-      const myExtraShared = myExtraEligible ? myExtra * 0.5 : 0;
-
-      return {
-        bonusEntries,
-        extraEntries,
-        myBonusEntries,
-        myExtraEntries,
-        myBonus,
-        myExtra,
-        myExtraEligible,
-        myExtraShared,
-        totalBonus,
-        bnShared,
-        bnSave,
-        bnParents,
-        bnTravel,
-        bnPersonal,
-        exShared,
-        exPersonal,
-        totalAutoAdded: bnShared + exShared,
-        addedItems
-      };
+      return { bonusEntries, extraEntries, myExtra, myExtraEligible, myExtraShared: myExtraEligible ? myExtra * 0.5 : 0, totalBonus, bnShared, bnSave, bnParents, bnTravel, bnPersonal, exShared, exPersonal, totalAutoAdded: bnShared + exShared, addedItems };
     }
 
-    function getAutoBonusAndExtraDistribution(cycleObj) {
-      return getCycleBonusAndExtraDetails(cycleObj);
-    }
+    function getAutoBonusAndExtraDistribution(cycleObj) { return getCycleBonusAndExtraDetails(cycleObj); }
 
     function buildFundEditCardHtml(f, defaultMgr) {
-      return `
-        <div style="background:#f8fafc; border:1px solid #f0d3dc; border-radius:14px; padding:10px; margin-bottom:10px;" class="fund-edit-card">
-          <div style="display:grid; grid-template-columns:1fr 74px 32px; gap:6px; margin-bottom:6px; align-items:center;">
-            <input type="text" class="input-box f-ed-name" value="${f.name || ''}" placeholder="Tên quỹ mới" />
-            <input type="number" class="num-input f-ed-pct" style="width:100%;" value="${f.pct || 0}" placeholder="%" />
-            <button type="button" onclick="this.closest('.fund-edit-card').remove()" title="Xóa quỹ" style="border:none; background:#fee2e2; color:#9e2a4f; width:32px; height:36px; border-radius:10px; font-weight:700; cursor:pointer;">×</button>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
-            <input type="text" class="input-box f-ed-mgr" value="${f.manager || defaultMgr}" placeholder="Quản lý" style="font-size:13px; padding:7px 8px;" />
-            <input type="number" class="num-input f-ed-dep" value="${f.deposited || 0}" placeholder="Đã nạp" style="width:100%; font-size:13px; padding:7px 8px;" />
-            <input type="number" class="num-input f-ed-with" value="${f.withdrawn || 0}" placeholder="Đã rút" style="width:100%; font-size:13px; padding:7px 8px;" />
-          </div>
-        </div>
-      `;
+      return `<div style="background:#f8fafc; border:1px solid #f0d3dc; border-radius:14px; padding:10px; margin-bottom:10px;" class="fund-edit-card"><div style="display:grid; grid-template-columns:1fr 74px 32px; gap:6px; margin-bottom:6px; align-items:center;"><input type="text" class="input-box f-ed-name" value="${f.name || ''}" /><input type="number" class="num-input f-ed-pct" style="width:100%;" value="${f.pct || 0}" /><button type="button" onclick="this.closest('.fund-edit-card').remove()" style="border:none; background:#fee2e2; color:#9e2a4f; width:32px; height:36px; border-radius:10px; font-weight:700; cursor:pointer;">×</button></div><div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;"><input type="text" class="input-box f-ed-mgr" value="${f.manager || defaultMgr}" style="font-size:13px; padding:7px 8px;" /><input type="number" class="num-input f-ed-dep" value="${f.deposited || 0}" style="width:100%; font-size:13px; padding:7px 8px;" /><input type="number" class="num-input f-ed-with" value="${f.withdrawn || 0}" style="width:100%; font-size:13px; padding:7px 8px;" /></div></div>`;
     }
 
     function openEditFundsSheet() {
-      const key = activeCycleKey();
-      const c = getCycle(key);
+      const c = getCycle(activeCycleKey());
       document.getElementById('sheet-fund-monthly-target').value = c.customFundBudget > 0 ? c.customFundBudget : '';
-
-      const funds = getFundsConfig();
       const members = loadMembers();
-      const m1Name = (members[0] && members[0].name) || 'Nhi';
-      const m2Name = (members[1] && members[1].name) || 'Thành viên 2';
       const box = document.getElementById('edit-funds-form-list');
       box.innerHTML = '';
-
-      funds.forEach((f, i) => {
-        const defaultMgr = i % 2 === 0 ? m1Name : m2Name;
-        box.insertAdjacentHTML('beforeend', buildFundEditCardHtml(f, defaultMgr));
-      });
+      getFundsConfig().forEach((f, i) => box.insertAdjacentHTML('beforeend', buildFundEditCardHtml(f, i % 2 === 0 ? ((members[0]||{}).name || 'Nhi') : ((members[1]||{}).name || 'Thành viên 2'))));
       document.getElementById('edit-funds-sheet').classList.add('open');
     }
 
-    function addNewFundRow() {
-      const members = loadMembers();
-      const m1Name = (members[0] && members[0].name) || 'Nhi';
-      const box = document.getElementById('edit-funds-form-list');
-      box.insertAdjacentHTML('beforeend', buildFundEditCardHtml({
-        name: '',
-        pct: 0,
-        manager: m1Name,
-        deposited: 0,
-        withdrawn: 0
-      }, m1Name));
-    }
-
-    function closeEditFundsSheet() {
-      document.getElementById('edit-funds-sheet').classList.remove('open');
-    }
+    function addNewFundRow() { document.getElementById('edit-funds-form-list').insertAdjacentHTML('beforeend', buildFundEditCardHtml({ name: '', pct: 0, manager: 'Nhi', deposited: 0, withdrawn: 0 }, 'Nhi')); }
+    function closeEditFundsSheet() { document.getElementById('edit-funds-sheet').classList.remove('open'); }
 
     function saveEditFunds() {
-      const key = activeCycleKey();
-      const customBudgetVal = Number(document.getElementById('sheet-fund-monthly-target').value) || 0;
-      patchCycle(key, { customFundBudget: customBudgetVal });
-
-      const cards = document.querySelectorAll('#edit-funds-form-list .fund-edit-card');
+      patchCycle(activeCycleKey(), { customFundBudget: Number(document.getElementById('sheet-fund-monthly-target').value) || 0 });
       const colorClasses = ['', 'green', 'amber', 'purple', 'pink', 'teal'];
       const next = [];
-      cards.forEach((c, idx) => {
+      document.querySelectorAll('#edit-funds-form-list .fund-edit-card').forEach((c, idx) => {
         const name = c.querySelector('.f-ed-name').value.trim();
-        const pct = Number(c.querySelector('.f-ed-pct').value) || 0;
-        const manager = c.querySelector('.f-ed-mgr').value.trim();
-        const deposited = Number(c.querySelector('.f-ed-dep').value) || 0;
-        const withdrawn = Number(c.querySelector('.f-ed-with').value) || 0;
-        if (name) {
-          next.push({
-            id: 'f' + (idx + 1),
-            name,
-            pct,
-            manager,
-            color: colorClasses[idx % colorClasses.length],
-            deposited,
-            withdrawn
-          });
-        }
+        if (name) next.push({ id: 'f' + (idx + 1), name, pct: Number(c.querySelector('.f-ed-pct').value) || 0, manager: c.querySelector('.f-ed-mgr').value.trim(), color: colorClasses[idx % colorClasses.length], deposited: Number(c.querySelector('.f-ed-dep').value) || 0, withdrawn: Number(c.querySelector('.f-ed-with').value) || 0 });
       });
-      if (!next.length) {
-        alert('Cần giữ lại ít nhất 1 quỹ tiết kiệm!');
-        return;
-      }
+      if (!next.length) { alert('Cần giữ lại ít nhất 1 quỹ!'); return; }
       saveFundsConfig(next);
       closeEditFundsSheet();
       renderAll();
       recordActivity('đã chỉnh sửa danh sách quỹ tiết kiệm');
     }
 
-    /* ===== CHU KỲ THÁNG & KHOẢN CHI ===== */
     function activeCycleKey() {
       const picker = document.getElementById('cycle-picker');
       if (!picker.value) {
-        // Tự động xác định chu kỳ tháng dựa trên ngày bắt đầu chu kỳ
-        const now = new Date();
-        const startDay = getCycleStartDay();
-        let y = now.getFullYear();
-        let m = now.getMonth() + 1;
-        if (startDay > 1 && now.getDate() < startDay) {
-          m -= 1;
-          if (m === 0) {
-            m = 12;
-            y -= 1;
-          }
-        }
+        const now = new Date(), startDay = getCycleStartDay();
+        let y = now.getFullYear(), m = now.getMonth() + 1;
+        if (startDay > 1 && now.getDate() < startDay) { m -= 1; if (m === 0) { m = 12; y -= 1; } }
         picker.value = `${y}-${String(m).padStart(2, '0')}`;
       }
       return picker.value;
     }
 
-    function getAllCycles() {
-      return JSON.parse(localStorage.getItem(DB.CYCLES) || '{}');
-    }
-
-    function getCycle(key) {
-      const all = getAllCycles();
-      return all[key] || {
-        m1Income: 0,
-        m2Income: 0,
-        salaryByAcct: {},
-        bonusEntries: [],
-        extraEntries: [],
-        bonus: 0,
-        extra: 0,
-        customFundBudget: 0,
-        depositedThisCycle: 0,
-        expenses: []
-      };
-    }
-
+    function getAllCycles() { return JSON.parse(localStorage.getItem(DB.CYCLES) || '{}'); }
+    function getCycle(key) { return getAllCycles()[key] || { m1Income: 0, m2Income: 0, salaryByAcct: {}, bonusEntries: [], extraEntries: [], bonus: 0, extra: 0, customFundBudget: 0, depositedThisCycle: 0, expenses: [] }; }
     function patchCycle(key, patch) {
       const all = getAllCycles();
       all[key] = { ...getCycle(key), ...patch };
       localStorage.setItem(DB.CYCLES, JSON.stringify(all));
+      scheduleCloudSync();
     }
 
-    function onCycleChanged() {
-      isEditingMySalary = false;
-      editingBonusId = null;
-      editingExtraId = null;
-      renderAll();
-    }
+    function onCycleChanged() { isEditingMySalary = false; editingBonusId = null; editingExtraId = null; renderAll(); }
 
     function getCycleSalaries(cycleObj) {
       const members = loadMembers();
       const current = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
       const m1 = members[0] || current || { name: 'Nhi', email: '' };
       const m2 = members[1] || { name: 'Anh Tú', email: '' };
-
-      const k1 = getActorAccountKey(m1);
-      const k2 = getActorAccountKey(m2);
+      const k1 = getActorAccountKey(m1), k2 = getActorAccountKey(m2);
       const salMap = cycleObj.salaryByAcct || {};
-
       const m1Inc = salMap[k1] !== undefined ? Number(salMap[k1].amount) || 0 : (Number(cycleObj.m1Income) || 0);
       const m2Inc = salMap[k2] !== undefined ? Number(salMap[k2].amount) || 0 : (Number(cycleObj.m2Income) || 0);
-
       return { m1, m2, k1, k2, m1Inc, m2Inc, totalSalary: m1Inc + m2Inc };
     }
 
     function saveMySalary() {
-      const key = activeCycleKey();
-      const c = getCycle(key);
+      const key = activeCycleKey(), c = getCycle(key);
       const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
-      if (!user.email && !user.name) {
-        alert('Vui lòng đăng nhập tài khoản trước khi nhập lương!');
-        return;
-      }
       const amt = Number(document.getElementById('inc-my-input').value) || 0;
-      if (amt <= 0) {
-        alert('Vui lòng nhập số tiền lương hợp lệ!');
-        return;
-      }
-
+      if (amt <= 0) { alert('Vui lòng nhập số tiền lương hợp lệ!'); return; }
       const myKey = getActorAccountKey(user);
-      const members = loadMembers();
-      const m1 = members[0] || user;
-      const m2 = members[1] || { name: 'Anh Tú', email: '' };
-      const k1 = getActorAccountKey(m1);
-      const k2 = getActorAccountKey(m2);
-
-      const salaryByAcct = { ...(c.salaryByAcct || {}) };
-      salaryByAcct[myKey] = {
-        amount: amt,
-        name: user.name || 'Thành viên',
-        email: user.email || '',
-        updatedAt: formatDateVN(new Date())
-      };
-
+      const { k1, k2 } = getCycleSalaries(c);
+      const salaryByAcct = { ...(c.salaryByAcct || {}), [myKey]: { amount: amt, name: user.name || 'Thành viên', email: user.email || '', updatedAt: formatDateVN(new Date()) } };
       const patch = { salaryByAcct };
-      if (myKey === k1) patch.m1Income = amt;
-      else if (myKey === k2) patch.m2Income = amt;
-      else patch.m1Income = amt;
-
+      if (myKey === k1) patch.m1Income = amt; else if (myKey === k2) patch.m2Income = amt; else patch.m1Income = amt;
       patchCycle(key, patch);
       isEditingMySalary = false;
       renderAll();
       recordActivity(`đã lưu lương tháng (${fmtVND(amt)})`);
     }
 
-    function editMySalary() {
-      isEditingMySalary = true;
-      renderAll(true);
-      const inp = document.getElementById('inc-my-input');
-      if (inp) inp.focus();
-    }
+    function editMySalary() { isEditingMySalary = true; renderAll(true); const inp = document.getElementById('inc-my-input'); if (inp) inp.focus(); }
 
-    /* ===== THƯỞNG LỄ / TẾT: NHẬP NHIỀU LẦN, CỘNG DỒN & CHỈNH SỬA ===== */
     function saveBonusEntry() {
-      const key = activeCycleKey();
-      const c = getCycle(key);
+      const key = activeCycleKey(), c = getCycle(key);
       const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
-      const acctKey = getActorAccountKey(user);
       const note = document.getElementById('bn-entry-note').value.trim() || 'Tiền thưởng';
       const amount = Number(document.getElementById('bn-entry-amount').value) || 0;
-
-      if (amount <= 0) {
-        alert('Vui lòng nhập số tiền thưởng hợp lệ!');
-        return;
-      }
-
+      if (amount <= 0) { alert('Vui lòng nhập số tiền thưởng hợp lệ!'); return; }
       const { bonusEntries } = normalizeCycleEntries(c);
       if (editingBonusId !== null) {
         const idx = bonusEntries.findIndex(x => x.id === editingBonusId);
-        if (idx > -1) {
-          bonusEntries[idx] = {
-            ...bonusEntries[idx],
-            note,
-            amount
-          };
-        }
+        if (idx > -1) bonusEntries[idx] = { ...bonusEntries[idx], note, amount };
         editingBonusId = null;
       } else {
-        bonusEntries.push({
-          id: Date.now(),
-          acctKey,
-          actorName: user.name || 'Thành viên',
-          email: user.email || '',
-          note,
-          amount,
-          dateISO: getTodayISO()
-        });
+        bonusEntries.push({ id: Date.now(), acctKey: getActorAccountKey(user), actorName: user.name || 'Thành viên', email: user.email || '', note, amount, dateISO: getTodayISO() });
       }
-
-      const totalBonus = bonusEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      patchCycle(key, { bonusEntries, bonus: totalBonus, bonusM1: 0, bonusM2: 0, bonusByAcct: {} });
-
+      patchCycle(key, { bonusEntries, bonus: bonusEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0) });
       document.getElementById('bn-entry-note').value = '';
       document.getElementById('bn-entry-amount').value = '';
       renderAll();
@@ -3733,79 +3257,38 @@
     }
 
     function startEditBonusEntry(id) {
-      const key = activeCycleKey();
-      const c = getCycle(key);
-      const { bonusEntries } = normalizeCycleEntries(c);
-      const target = bonusEntries.find(x => x.id === id);
-      if (!target) return;
-
+      const t = normalizeCycleEntries(getCycle(activeCycleKey())).bonusEntries.find(x => x.id === id);
+      if (!t) return;
       editingBonusId = id;
-      document.getElementById('bn-entry-note').value = target.note || '';
-      document.getElementById('bn-entry-amount').value = target.amount || '';
+      document.getElementById('bn-entry-note').value = t.note || '';
+      document.getElementById('bn-entry-amount').value = t.amount || '';
       document.getElementById('bn-save-btn').textContent = 'Cập nhật';
       document.getElementById('bn-editing-banner').style.display = 'flex';
-      document.getElementById('bn-entry-amount').focus();
     }
-
-    function cancelEditBonusEntry() {
-      editingBonusId = null;
-      document.getElementById('bn-entry-note').value = '';
-      document.getElementById('bn-entry-amount').value = '';
-      document.getElementById('bn-save-btn').textContent = 'Lưu';
-      document.getElementById('bn-editing-banner').style.display = 'none';
-    }
-
+    function cancelEditBonusEntry() { editingBonusId = null; document.getElementById('bn-entry-note').value = ''; document.getElementById('bn-entry-amount').value = ''; document.getElementById('bn-save-btn').textContent = 'Lưu'; document.getElementById('bn-editing-banner').style.display = 'none'; }
     function deleteBonusEntry(id) {
-      const key = activeCycleKey();
-      const c = getCycle(key);
-      const { bonusEntries } = normalizeCycleEntries(c);
-      const next = bonusEntries.filter(x => x.id !== id);
-      const totalBonus = next.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const key = activeCycleKey(), next = normalizeCycleEntries(getCycle(key)).bonusEntries.filter(x => x.id !== id);
       if (editingBonusId === id) cancelEditBonusEntry();
-      patchCycle(key, { bonusEntries: next, bonus: totalBonus, bonusM1: 0, bonusM2: 0, bonusByAcct: {} });
+      patchCycle(key, { bonusEntries: next, bonus: next.reduce((s, x) => s + (Number(x.amount) || 0), 0) });
       renderAll();
+      recordActivity('đã xóa 1 khoản thưởng');
     }
 
-    /* ===== TIỀN KIẾM THÊM NGOÀI: NHẬP NHIỀU LẦN, CỘNG DỒN & CHỈNH SỬA ===== */
     function saveExtraEntry() {
-      const key = activeCycleKey();
-      const c = getCycle(key);
+      const key = activeCycleKey(), c = getCycle(key);
       const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
-      const acctKey = getActorAccountKey(user);
       const note = document.getElementById('ex-entry-note').value.trim() || 'Kiếm thêm ngoài';
       const amount = Number(document.getElementById('ex-entry-amount').value) || 0;
-
-      if (amount <= 0) {
-        alert('Vui lòng nhập số tiền kiếm thêm hợp lệ!');
-        return;
-      }
-
+      if (amount <= 0) { alert('Vui lòng nhập số tiền kiếm thêm hợp lệ!'); return; }
       const { extraEntries } = normalizeCycleEntries(c);
       if (editingExtraId !== null) {
         const idx = extraEntries.findIndex(x => x.id === editingExtraId);
-        if (idx > -1) {
-          extraEntries[idx] = {
-            ...extraEntries[idx],
-            note,
-            amount
-          };
-        }
+        if (idx > -1) extraEntries[idx] = { ...extraEntries[idx], note, amount };
         editingExtraId = null;
       } else {
-        extraEntries.push({
-          id: Date.now(),
-          acctKey,
-          actorName: user.name || 'Thành viên',
-          email: user.email || '',
-          note,
-          amount,
-          dateISO: getTodayISO()
-        });
+        extraEntries.push({ id: Date.now(), acctKey: getActorAccountKey(user), actorName: user.name || 'Thành viên', email: user.email || '', note, amount, dateISO: getTodayISO() });
       }
-
-      const totalExtra = extraEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-      patchCycle(key, { extraEntries, extra: totalExtra, extraM1: 0, extraM2: 0, extraByAcct: {} });
-
+      patchCycle(key, { extraEntries, extra: extraEntries.reduce((s, x) => s + (Number(x.amount) || 0), 0) });
       document.getElementById('ex-entry-note').value = '';
       document.getElementById('ex-entry-amount').value = '';
       renderAll();
@@ -3813,120 +3296,64 @@
     }
 
     function startEditExtraEntry(id) {
-      const key = activeCycleKey();
-      const c = getCycle(key);
-      const { extraEntries } = normalizeCycleEntries(c);
-      const target = extraEntries.find(x => x.id === id);
-      if (!target) return;
-
+      const t = normalizeCycleEntries(getCycle(activeCycleKey())).extraEntries.find(x => x.id === id);
+      if (!t) return;
       editingExtraId = id;
-      document.getElementById('ex-entry-note').value = target.note || '';
-      document.getElementById('ex-entry-amount').value = target.amount || '';
+      document.getElementById('ex-entry-note').value = t.note || '';
+      document.getElementById('ex-entry-amount').value = t.amount || '';
       document.getElementById('ex-save-btn').textContent = 'Cập nhật';
       document.getElementById('ex-editing-banner').style.display = 'flex';
-      document.getElementById('ex-entry-amount').focus();
     }
-
-    function cancelEditExtraEntry() {
-      editingExtraId = null;
-      document.getElementById('ex-entry-note').value = '';
-      document.getElementById('ex-entry-amount').value = '';
-      document.getElementById('ex-save-btn').textContent = 'Lưu';
-      document.getElementById('ex-editing-banner').style.display = 'none';
-    }
-
+    function cancelEditExtraEntry() { editingExtraId = null; document.getElementById('ex-entry-note').value = ''; document.getElementById('ex-entry-amount').value = ''; document.getElementById('ex-save-btn').textContent = 'Lưu'; document.getElementById('ex-editing-banner').style.display = 'none'; }
     function deleteExtraEntry(id) {
-      const key = activeCycleKey();
-      const c = getCycle(key);
-      const { extraEntries } = normalizeCycleEntries(c);
-      const next = extraEntries.filter(x => x.id !== id);
-      const totalExtra = next.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const key = activeCycleKey(), next = normalizeCycleEntries(getCycle(key)).extraEntries.filter(x => x.id !== id);
       if (editingExtraId === id) cancelEditExtraEntry();
-      patchCycle(key, { extraEntries: next, extra: totalExtra, extraM1: 0, extraM2: 0, extraByAcct: {} });
+      patchCycle(key, { extraEntries: next, extra: next.reduce((s, x) => s + (Number(x.amount) || 0), 0) });
       renderAll();
+      recordActivity('đã xóa 1 khoản kiếm thêm');
     }
 
-    function getEffectiveMonthlyFundBudget(cycleObj, autoFundsBudget) {
-      return (Number(cycleObj.customFundBudget) || 0) > 0
-        ? Number(cycleObj.customFundBudget)
-        : autoFundsBudget;
-    }
+    function getEffectiveMonthlyFundBudget(cycleObj, autoFundsBudget) { return (Number(cycleObj.customFundBudget) || 0) > 0 ? Number(cycleObj.customFundBudget) : autoFundsBudget; }
 
     function depositFullMonth() {
-      const key = activeCycleKey();
-      const c = getCycle(key);
+      const key = activeCycleKey(), c = getCycle(key);
       const { totalSalary } = getCycleSalaries(c);
       const baseLimit = getBaseMilestone();
       const baseTotal = baseLimit > 0 ? Math.min(totalSalary, baseLimit) : totalSalary;
-      const autoFundsBudget = Math.round(baseTotal * (20 / 36));
-      const targetFundBudget = getEffectiveMonthlyFundBudget(c, autoFundsBudget);
-
-      if (targetFundBudget <= 0) {
-        alert('Chưa có thu nhập tháng hoặc ngân sách quỹ để nạp!');
-        return;
-      }
+      const targetFundBudget = getEffectiveMonthlyFundBudget(c, Math.round(baseTotal * (20 / 36)));
+      if (targetFundBudget <= 0) { alert('Chưa có thu nhập tháng hoặc ngân sách quỹ để nạp!'); return; }
       const funds = getFundsConfig();
       let addedSum = 0;
-      funds.forEach(f => {
-        const addAmt = Math.round(targetFundBudget * ((Number(f.pct) || 0) / 100));
-        f.deposited = (Number(f.deposited) || 0) + addAmt;
-        addedSum += addAmt;
-      });
+      funds.forEach(f => { const addAmt = Math.round(targetFundBudget * ((Number(f.pct) || 0) / 100)); f.deposited = (Number(f.deposited) || 0) + addAmt; addedSum += addAmt; });
       saveFundsConfig(funds);
-
-      patchCycle(key, {
-        depositedThisCycle: (Number(c.depositedThisCycle) || 0) + addedSum
-      });
-
+      patchCycle(key, { depositedThisCycle: (Number(c.depositedThisCycle) || 0) + addedSum });
       renderAll();
       recordActivity(`đã nạp đủ quỹ tháng (${fmtVND(addedSum)})`);
     }
 
     function addExpenseItem() {
       const catId = document.getElementById('exp-cat-select').value;
-      const noteEl = document.getElementById('exp-note');
-      const dateEl = document.getElementById('exp-date');
-      const payerEl = document.getElementById('exp-payer-select');
-      const amtEl = document.getElementById('exp-amount');
-
-      const note = noteEl.value.trim();
-      const amount = Number(amtEl.value) || 0;
-      const dateISO = dateEl.value || getTodayISO();
-      const payer = payerEl.value || 'Thành viên';
-
-      if (!note || amount <= 0) {
-        alert('Vui lòng nhập nội dung và số tiền chi tiêu!');
-        return;
-      }
-      const cats = getSpendCategories();
-      const catObj = cats.find(x => x.id === catId) || cats[0];
-      const key = activeCycleKey();
-      const c = getCycle(key);
-
-      const item = {
-        id: Date.now(),
-        catId: catObj.id,
-        catName: catObj.name,
-        note,
-        amount,
-        by: payer,
-        dateISO: dateISO
-      };
-      patchCycle(key, { expenses: [item, ...(c.expenses || [])] });
-      noteEl.value = '';
-      amtEl.value = '';
+      const note = document.getElementById('exp-note').value.trim();
+      const dateISO = document.getElementById('exp-date').value || getTodayISO();
+      const payer = document.getElementById('exp-payer-select').value || 'Thành viên';
+      const amount = Number(document.getElementById('exp-amount').value) || 0;
+      if (!note || amount <= 0) { alert('Vui lòng nhập nội dung và số tiền chi tiêu!'); return; }
+      const catObj = getSpendCategories().find(x => x.id === catId) || getSpendCategories()[0];
+      const key = activeCycleKey(), c = getCycle(key);
+      patchCycle(key, { expenses: [{ id: Date.now(), catId: catObj.id, catName: catObj.name, note, amount, by: payer, dateISO }, ...(c.expenses || [])] });
+      document.getElementById('exp-note').value = '';
+      document.getElementById('exp-amount').value = '';
       renderAll();
       recordActivity(`đã thêm khoản chi "${note}" (${fmtVND(amount)})`);
     }
 
     function deleteExpenseItem(id) {
-      const key = activeCycleKey();
-      const c = getCycle(key);
+      const key = activeCycleKey(), c = getCycle(key);
       patchCycle(key, { expenses: (c.expenses || []).filter(x => x.id !== id) });
       renderAll();
+      recordActivity('đã xóa 1 khoản chi');
     }
 
-    /* ===== CÀI ĐẶT AVATAR, CHU KỲ CHI TIÊU & QUY TẮC TÀI CHÍNH ===== */
     function openSettingsSheet() {
       const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
       stagedAvatarBase64 = null;
@@ -3936,65 +3363,35 @@
       paintAvatar(document.getElementById('set-av-preview'), user, '#DCA6B2');
       document.getElementById('settings-sheet').classList.add('open');
     }
-
-    function closeSettingsSheet() {
-      document.getElementById('settings-sheet').classList.remove('open');
-    }
-
-    function toggleRulesInSettings() {
-      isRulesOpen = !isRulesOpen;
-      const body = document.getElementById('settings-rules-body');
-      const btn = document.getElementById('btn-toggle-rules');
-      body.style.display = isRulesOpen ? 'block' : 'none';
-      btn.textContent = isRulesOpen ? 'Thu gọn ▲' : 'Mở rộng ▼';
-    }
+    function closeSettingsSheet() { document.getElementById('settings-sheet').classList.remove('open'); }
+    function toggleRulesInSettings() { isRulesOpen = !isRulesOpen; document.getElementById('settings-rules-body').style.display = isRulesOpen ? 'block' : 'none'; document.getElementById('btn-toggle-rules').textContent = isRulesOpen ? 'Thu gọn ▲' : 'Mở rộng ▼'; }
 
     function onSelectNewAvatar(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        stagedAvatarBase64 = reader.result;
-        document.getElementById('set-av-preview').innerHTML = `<img src="${stagedAvatarBase64}" alt="" />`;
-      };
+      reader.onload = () => { stagedAvatarBase64 = reader.result; document.getElementById('set-av-preview').innerHTML = `<img src="${stagedAvatarBase64}" alt="" />`; };
       reader.readAsDataURL(file);
     }
 
     function saveProfileChanges() {
       const newName = document.getElementById('set-name-input').value.trim();
       const startDayInput = Number(document.getElementById('set-cycle-start-day').value);
-      if (startDayInput >= 1 && startDayInput <= 28) {
-        localStorage.setItem(DB.CYCLE_START_DAY, String(startDayInput));
-      } else {
-        alert('Ngày bắt đầu chu kỳ cần nằm trong khoảng từ 1 đến 28!');
-        return;
-      }
-
+      if (!(startDayInput >= 1 && startDayInput <= 28)) { alert('Ngày bắt đầu chu kỳ cần từ 1 đến 28!'); return; }
+      localStorage.setItem(DB.CYCLE_START_DAY, String(startDayInput));
       const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
-      if (!user.email) return;
-
-      const updated = {
-        ...user,
-        name: newName || user.name,
-        avatar: stagedAvatarBase64 !== null ? stagedAvatarBase64 : (user.avatar || '')
-      };
-
+      const updated = { ...user, name: newName || user.name, avatar: stagedAvatarBase64 !== null ? stagedAvatarBase64 : (user.avatar || '') };
       localStorage.setItem(DB.CURRENT, JSON.stringify(updated));
-
       const members = loadMembers();
       const idx = members.findIndex(m => m.email === user.email);
-      if (idx > -1) {
-        members[idx] = updated;
-        storeMembers(members);
-      }
-
+      if (idx > -1) { members[idx] = updated; storeMembers(members); }
       stagedAvatarBase64 = null;
       closeSettingsSheet();
       renderAll();
-      showAppToast(`✓ Đã lưu chu kỳ từ ngày ${startDayInput} hằng tháng`);
+      scheduleCloudSync();
+      showAppToast(`✓ Đã lưu cài đặt & đồng bộ`);
     }
 
-    /* ===== IN LOVE, TỰ TÍNH TUỔI & ĐẾM NGƯỢC 10 NĂM TỚI ===== */
     function calculateAgeFromBirthday(bdayStr) {
       if (!bdayStr) return null;
       const b = new Date(bdayStr + 'T00:00:00');
@@ -4002,18 +3399,13 @@
       const now = new Date();
       let age = now.getFullYear() - b.getFullYear();
       const mDiff = now.getMonth() - b.getMonth();
-      if (mDiff < 0 || (mDiff === 0 && now.getDate() < b.getDate())) {
-        age--;
-      }
+      if (mDiff < 0 || (mDiff === 0 && now.getDate() < b.getDate())) age--;
       return age >= 0 ? age : null;
     }
 
     function getZodiacSignFromDate(bdayStr) {
       if (!bdayStr) return '';
-      const parts = bdayStr.split('-');
-      if (parts.length < 3) return '';
-      const m = Number(parts[1]);
-      const d = Number(parts[2]);
+      const [, m, d] = bdayStr.split('-').map(Number);
       if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) return '♈ Bạch Dương';
       if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) return '♉ Kim Ngưu';
       if ((m === 5 && d >= 21) || (m === 6 && d <= 21)) return '♊ Song Tử';
@@ -4028,983 +3420,322 @@
       return '♓ Song Ngư';
     }
 
-    function onLoveBdayChange(personIndex) {
-      const bdayVal = document.getElementById(`lv-p${personIndex}-bday`).value;
-      const age = calculateAgeFromBirthday(bdayVal);
-      const genderSymbol = personIndex === 1 ? '♀' : '♂';
-      if (age !== null) {
-        document.getElementById(`lv-p${personIndex}-age`).value = `${genderSymbol} ${age}`;
-      }
-      const zodiac = getZodiacSignFromDate(bdayVal);
-      if (zodiac) {
-        document.getElementById(`lv-p${personIndex}-zodiac`).value = zodiac;
-      }
+    function onLoveBdayChange(i) {
+      const val = document.getElementById(`lv-p${i}-bday`).value;
+      const age = calculateAgeFromBirthday(val);
+      if (age !== null) document.getElementById(`lv-p${i}-age`).value = `${i === 1 ? '♀' : '♂'} ${age}`;
+      const z = getZodiacSignFromDate(val);
+      if (z) document.getElementById(`lv-p${i}-zodiac`).value = z;
     }
 
     function getLoveConfig() {
-      const members = loadMembers();
-      const current = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
-      const m1 = members[0] || current || { name: 'Nhi', avatar: '' };
-      const m2 = members[1] || { name: 'Anh Tú', avatar: '' };
-      const saved = JSON.parse(localStorage.getItem(DB.INLOVE) || 'null');
-      return saved || {
-        startDate: '2021-08-21',
-        p1Name: m1.name,
-        p1Age: '♀ 25',
-        p1Zodiac: '♋ Cự Giải',
-        p1Bday: '2001-07-15',
-        p1Avatar: m1.avatar || '',
-        p2Name: m2.name,
-        p2Age: '♂ 26',
-        p2Zodiac: '♈ Bạch Dương',
-        p2Bday: '2000-04-10',
-        p2Avatar: m2.avatar || '',
-        coverBg: ''
+      const members = loadMembers(), current = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
+      return JSON.parse(localStorage.getItem(DB.INLOVE) || 'null') || {
+        startDate: '2021-08-21', p1Name: (members[0]||current).name || 'Nhi', p1Age: '♀ 25', p1Zodiac: '♋ Cự Giải', p1Bday: '2001-07-15', p1Avatar: '',
+        p2Name: (members[1]||{}).name || 'Anh Tú', p2Age: '♂ 26', p2Zodiac: '♈ Bạch Dương', p2Bday: '2000-04-10', p2Avatar: '', coverBg: ''
       };
     }
 
-    function changeLovePersonAvatar(personIndex, e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+    function changeLovePersonAvatar(i, e) {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        const d = getLoveConfig();
-        if (personIndex === 1) d.p1Avatar = reader.result;
-        else d.p2Avatar = reader.result;
-        localStorage.setItem(DB.INLOVE, JSON.stringify(d));
-        renderLoveUI();
-        recordActivity(`đã cập nhật ảnh đại diện trong trang In love`);
-      };
+      reader.onload = () => { const d = getLoveConfig(); if (i === 1) d.p1Avatar = reader.result; else d.p2Avatar = reader.result; localStorage.setItem(DB.INLOVE, JSON.stringify(d)); renderLoveUI(); };
       reader.readAsDataURL(file);
     }
 
-    function onStageLoveAvatar(personIndex, e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+    function onStageLoveAvatar(i, e) {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        if (personIndex === 1) {
-          stagedLoveP1Avatar = reader.result;
-          document.getElementById('lv-p1-av-preview').innerHTML = `<img src="${reader.result}" alt="" />`;
-        } else {
-          stagedLoveP2Avatar = reader.result;
-          document.getElementById('lv-p2-av-preview').innerHTML = `<img src="${reader.result}" alt="" />`;
-        }
-      };
+      reader.onload = () => { if (i === 1) { stagedLoveP1Avatar = reader.result; document.getElementById('lv-p1-av-preview').innerHTML = `<img src="${reader.result}" alt="" />`; } else { stagedLoveP2Avatar = reader.result; document.getElementById('lv-p2-av-preview').innerHTML = `<img src="${reader.result}" alt="" />`; } };
       reader.readAsDataURL(file);
     }
 
     function openLoveSheet() {
-      const d = getLoveConfig();
-      const members = loadMembers();
-      const current = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
-      const u1 = members.find(m => m.name === d.p1Name) || members[0] || current;
-      const u2 = members.find(m => m.name === d.p2Name) || members[1] || { name: d.p2Name, avatar: '' };
-
-      stagedLoveP1Avatar = null;
-      stagedLoveP2Avatar = null;
-
+      const d = getLoveConfig(); stagedLoveP1Avatar = null; stagedLoveP2Avatar = null;
       document.getElementById('lv-date-input').value = d.startDate || '2021-08-21';
-      document.getElementById('lv-p1-name').value = d.p1Name || '';
-      document.getElementById('lv-p1-bday').value = d.p1Bday || '';
-      const autoAge1 = calculateAgeFromBirthday(d.p1Bday);
-      document.getElementById('lv-p1-age').value = autoAge1 !== null ? `♀ ${autoAge1}` : (d.p1Age || '');
-      document.getElementById('lv-p1-zodiac').value = d.p1Zodiac || '';
-
-      document.getElementById('lv-p2-name').value = d.p2Name || '';
-      document.getElementById('lv-p2-bday').value = d.p2Bday || '';
-      const autoAge2 = calculateAgeFromBirthday(d.p2Bday);
-      document.getElementById('lv-p2-age').value = autoAge2 !== null ? `♂ ${autoAge2}` : (d.p2Age || '');
-      document.getElementById('lv-p2-zodiac').value = d.p2Zodiac || '';
-
-      paintAvatar(document.getElementById('lv-p1-av-preview'), { name: d.p1Name, avatar: d.p1Avatar || u1.avatar }, '#fbcfe8');
-      paintAvatar(document.getElementById('lv-p2-av-preview'), { name: d.p2Name, avatar: d.p2Avatar || u2.avatar }, '#F5B4C6');
-
+      document.getElementById('lv-p1-name').value = d.p1Name || ''; document.getElementById('lv-p1-bday').value = d.p1Bday || ''; document.getElementById('lv-p1-age').value = d.p1Age || ''; document.getElementById('lv-p1-zodiac').value = d.p1Zodiac || '';
+      document.getElementById('lv-p2-name').value = d.p2Name || ''; document.getElementById('lv-p2-bday').value = d.p2Bday || ''; document.getElementById('lv-p2-age').value = d.p2Age || ''; document.getElementById('lv-p2-zodiac').value = d.p2Zodiac || '';
+      paintAvatar(document.getElementById('lv-p1-av-preview'), { name: d.p1Name, avatar: d.p1Avatar }, '#fbcfe8');
+      paintAvatar(document.getElementById('lv-p2-av-preview'), { name: d.p2Name, avatar: d.p2Avatar }, '#F5B4C6');
       document.getElementById('inlove-sheet').classList.add('open');
     }
-
-    function closeLoveSheet() {
-      document.getElementById('inlove-sheet').classList.remove('open');
-    }
+    function closeLoveSheet() { document.getElementById('inlove-sheet').classList.remove('open'); }
 
     function saveLoveChanges() {
       const prev = getLoveConfig();
       const p1Bday = document.getElementById('lv-p1-bday').value || prev.p1Bday;
       const p2Bday = document.getElementById('lv-p2-bday').value || prev.p2Bday;
-
-      const calcAge1 = calculateAgeFromBirthday(p1Bday);
-      const calcAge2 = calculateAgeFromBirthday(p2Bday);
-
-      const rawAge1 = document.getElementById('lv-p1-age').value.trim();
-      const rawAge2 = document.getElementById('lv-p2-age').value.trim();
-
       const next = {
         ...prev,
         startDate: document.getElementById('lv-date-input').value || prev.startDate,
-        p1Name: document.getElementById('lv-p1-name').value.trim() || prev.p1Name,
-        p1Bday,
-        p1Age: calcAge1 !== null ? `♀ ${calcAge1}` : rawAge1,
+        p1Name: document.getElementById('lv-p1-name').value.trim() || prev.p1Name, p1Bday,
+        p1Age: calculateAgeFromBirthday(p1Bday) !== null ? `♀ ${calculateAgeFromBirthday(p1Bday)}` : document.getElementById('lv-p1-age').value.trim(),
         p1Zodiac: document.getElementById('lv-p1-zodiac').value.trim() || getZodiacSignFromDate(p1Bday),
         p1Avatar: stagedLoveP1Avatar !== null ? stagedLoveP1Avatar : (prev.p1Avatar || ''),
-        p2Name: document.getElementById('lv-p2-name').value.trim() || prev.p2Name,
-        p2Bday,
-        p2Age: calcAge2 !== null ? `♂ ${calcAge2}` : rawAge2,
+        p2Name: document.getElementById('lv-p2-name').value.trim() || prev.p2Name, p2Bday,
+        p2Age: calculateAgeFromBirthday(p2Bday) !== null ? `♂ ${calculateAgeFromBirthday(p2Bday)}` : document.getElementById('lv-p2-age').value.trim(),
         p2Zodiac: document.getElementById('lv-p2-zodiac').value.trim() || getZodiacSignFromDate(p2Bday),
         p2Avatar: stagedLoveP2Avatar !== null ? stagedLoveP2Avatar : (prev.p2Avatar || '')
       };
       localStorage.setItem(DB.INLOVE, JSON.stringify(next));
-      stagedLoveP1Avatar = null;
-      stagedLoveP2Avatar = null;
-      closeLoveSheet();
-      renderLoveUI();
+      closeLoveSheet(); renderLoveUI();
       recordActivity('đã chỉnh sửa thông tin trang In love');
     }
 
     function changeLoveCover(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+      const file = e.target.files && e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        const d = getLoveConfig();
-        d.coverBg = reader.result;
-        localStorage.setItem(DB.INLOVE, JSON.stringify(d));
-        renderLoveUI();
-      };
+      reader.onload = () => { const d = getLoveConfig(); d.coverBg = reader.result; localStorage.setItem(DB.INLOVE, JSON.stringify(d)); renderLoveUI(); };
       reader.readAsDataURL(file);
     }
 
-    function toggleSpecialDays() {
-      isSpecialDaysOpen = !isSpecialDaysOpen;
-      const sec = document.getElementById('special-days-section');
-      const btn = document.getElementById('btn-toggle-special');
-      sec.classList.toggle('open', isSpecialDaysOpen);
-      btn.classList.toggle('expanded', isSpecialDaysOpen);
-      if (isSpecialDaysOpen) {
-        renderSpecialEventsList();
-      }
-    }
-
-    function openAddSpecialEventSheet() {
-      document.getElementById('sp-ev-icon').value = '💖';
-      document.getElementById('sp-ev-title').value = '';
-      document.getElementById('sp-ev-date').value = '';
-      document.getElementById('sp-ev-yearly').checked = true;
-      document.getElementById('add-special-sheet').classList.add('open');
-    }
-
-    function closeAddSpecialEventSheet() {
-      document.getElementById('add-special-sheet').classList.remove('open');
-    }
+    function toggleSpecialDays() { isSpecialDaysOpen = !isSpecialDaysOpen; document.getElementById('special-days-section').classList.toggle('open', isSpecialDaysOpen); document.getElementById('btn-toggle-special').classList.toggle('expanded', isSpecialDaysOpen); if (isSpecialDaysOpen) renderSpecialEventsList(); }
+    function openAddSpecialEventSheet() { document.getElementById('sp-ev-icon').value = '💖'; document.getElementById('sp-ev-title').value = ''; document.getElementById('sp-ev-date').value = ''; document.getElementById('add-special-sheet').classList.add('open'); }
+    function closeAddSpecialEventSheet() { document.getElementById('add-special-sheet').classList.remove('open'); }
 
     function saveNewSpecialEvent() {
-      const icon = document.getElementById('sp-ev-icon').value.trim() || '💖';
-      const title = document.getElementById('sp-ev-title').value.trim();
-      const dateStr = document.getElementById('sp-ev-date').value;
-      const yearly = document.getElementById('sp-ev-yearly').checked;
-
-      if (!title || !dateStr) {
-        alert('Vui lòng nhập tên ngày đặc biệt và chọn ngày!');
-        return;
-      }
-
+      const icon = document.getElementById('sp-ev-icon').value.trim() || '💖', title = document.getElementById('sp-ev-title').value.trim(), dateStr = document.getElementById('sp-ev-date').value, yearly = document.getElementById('sp-ev-yearly').checked;
+      if (!title || !dateStr) { alert('Vui lòng nhập đủ tên và ngày!'); return; }
       const custom = JSON.parse(localStorage.getItem(DB.CUSTOM_EVENTS) || '[]');
       custom.push({ id: Date.now(), icon, title, dateStr, yearly });
       localStorage.setItem(DB.CUSTOM_EVENTS, JSON.stringify(custom));
-      closeAddSpecialEventSheet();
-      renderSpecialEventsList();
+      closeAddSpecialEventSheet(); renderSpecialEventsList(); scheduleCloudSync();
     }
 
     function deleteCustomEvent(id) {
-      const custom = JSON.parse(localStorage.getItem(DB.CUSTOM_EVENTS) || '[]').filter(x => x.id !== id);
-      localStorage.setItem(DB.CUSTOM_EVENTS, JSON.stringify(custom));
-      renderSpecialEventsList();
-    }
-
-    function getNextAnnualOccurrence(month, day, todayZero) {
-      let candidate = new Date(todayZero.getFullYear(), month - 1, day);
-      if (candidate < todayZero) {
-        candidate = new Date(todayZero.getFullYear() + 1, month - 1, day);
-      }
-      return candidate;
+      localStorage.setItem(DB.CUSTOM_EVENTS, JSON.stringify(JSON.parse(localStorage.getItem(DB.CUSTOM_EVENTS) || '[]').filter(x => x.id !== id)));
+      renderSpecialEventsList(); scheduleCloudSync();
     }
 
     function renderSpecialEventsList() {
-      const d = getLoveConfig();
-      const now = new Date();
-      const todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const horizonDate = new Date(todayZero.getFullYear() + 10, todayZero.getMonth(), todayZero.getDate());
-      const start = new Date(d.startDate + 'T00:00:00');
-      const totalDays = Math.max(0, Math.floor((todayZero - start) / 86400000));
-
+      const d = getLoveConfig(), now = new Date(), todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate()), horizonDate = new Date(todayZero.getFullYear() + 10, todayZero.getMonth(), todayZero.getDate()), start = new Date(d.startDate + 'T00:00:00');
       const events = [];
-
-      // 1. Các ngày lễ cố định & ngày tình yêu trong 10 năm tới
-      const annualHolidays = [
-        { icon: '🎆', title: 'Tết Dương Lịch (01/01)', m: 1, day: 1 },
-        { icon: '💝', title: 'Lễ Tình Nhân Valentine (14/02)', m: 2, day: 14 },
-        { icon: '🌷', title: 'Quốc tế Phụ nữ (08/03)', m: 3, day: 8 },
-        { icon: '🤍', title: 'Valentine Trắng (14/03)', m: 3, day: 14 },
-        { icon: '🇻🇳', title: 'Lễ Giải phóng 30/04', m: 4, day: 30 },
-        { icon: '👷', title: 'Quốc tế Lao động (01/05)', m: 5, day: 1 },
-        { icon: '🧸', title: 'Quốc tế Thiếu nhi (01/06)', m: 6, day: 1 },
-        { icon: '💋', title: 'Ngày Quốc tế Nụ Hôn (06/07)', m: 7, day: 6 },
-        { icon: '🎊', title: 'Quốc Khánh (02/09)', m: 9, day: 2 },
-        { icon: '💐', title: 'Phụ nữ Việt Nam (20/10)', m: 10, day: 20 },
-        { icon: '🎃', title: 'Lễ Hội Halloween (31/10)', m: 10, day: 31 },
-        { icon: '👨', title: 'Quốc tế Nam giới (19/11)', m: 11, day: 19 },
-        { icon: '🎄', title: 'Lễ Giáng Sinh Noel (25/12)', m: 12, day: 25 }
-      ];
-
-      for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
-        annualHolidays.forEach(h => {
-          const dt = new Date(yr, h.m - 1, h.day);
-          if (dt >= todayZero && dt <= horizonDate) {
-            events.push({ icon: h.icon, title: `${h.title} • ${yr}`, date: dt });
-          }
-        });
-      }
-
-      // 2. Tết Nguyên Đán & Tết Trung Thu trong 10 năm tới
-      Object.keys(LUNAR_NEW_YEAR_MAP).forEach(yrStr => {
-        const candidate = new Date(LUNAR_NEW_YEAR_MAP[yrStr] + 'T00:00:00');
-        if (candidate >= todayZero && candidate <= horizonDate) {
-          events.push({ icon: '🧧', title: `Tết Nguyên Đán ${yrStr} (Mùng 1 Tết)`, date: candidate });
-        }
-      });
-
-      Object.keys(MID_AUTUMN_SOLAR_MAP).forEach(yrStr => {
-        const candidate = new Date(MID_AUTUMN_SOLAR_MAP[yrStr] + 'T00:00:00');
-        if (candidate >= todayZero && candidate <= horizonDate) {
-          events.push({ icon: '🏮', title: `Tết Trung Thu ${yrStr} (Rằm tháng 8)`, date: candidate });
-        }
-      });
-
-      // 3. Kỷ niệm năm yêu nhau & các cột mốc tròn 100 / 500 / 1000 ngày trong 10 năm tới
-      if (!isNaN(start.getTime())) {
-        for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
-          const annivDate = new Date(yr, start.getMonth(), start.getDate());
-          const yearsCount = yr - start.getFullYear();
-          if (yearsCount > 0 && annivDate >= todayZero && annivDate <= horizonDate) {
-            const label = yearsCount === 5 ? '💍 Kỷ niệm 5 năm yêu nhau (Đám cưới Gỗ)'
-              : yearsCount === 10 ? '💎 Kỷ niệm 10 năm yêu nhau (Đám cưới Thiếc)'
-              : `💍 Kỷ niệm ${yearsCount} năm yêu nhau`;
-            events.push({
-              icon: yearsCount % 5 === 0 ? '👑' : '💍',
-              title: label,
-              date: annivDate
-            });
-          }
-        }
-
-        const firstMilestone = (Math.floor(totalDays / 100) + 1) * 100;
-        for (let ms = firstMilestone; ms <= totalDays + 3660; ms += 100) {
-          const milestoneDate = new Date(start.getTime() + ms * 86400000);
-          if (milestoneDate >= todayZero && milestoneDate <= horizonDate) {
-            const isMajor = ms % 500 === 0;
-            events.push({
-              icon: isMajor ? '🏆' : '💯',
-              title: `Kỷ niệm ${ms} ngày bên nhau`,
-              date: milestoneDate
-            });
-          }
-        }
-      }
-
-      // 4. Sinh nhật 2 người trong 10 năm tới (kèm số tuổi đón mừng)
-      if (d.p1Bday) {
-        const b1 = new Date(d.p1Bday + 'T00:00:00');
-        if (!isNaN(b1.getTime())) {
-          for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
-            const dt = new Date(yr, b1.getMonth(), b1.getDate());
-            const turningAge = yr - b1.getFullYear();
-            if (dt >= todayZero && dt <= horizonDate && turningAge > 0) {
-              events.push({
-                icon: '🎂',
-                title: `Sinh nhật ${d.p1Name} (tròn ${turningAge} tuổi)`,
-                date: dt
-              });
-            }
-          }
-        }
-      }
-      if (d.p2Bday) {
-        const b2 = new Date(d.p2Bday + 'T00:00:00');
-        if (!isNaN(b2.getTime())) {
-          for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
-            const dt = new Date(yr, b2.getMonth(), b2.getDate());
-            const turningAge = yr - b2.getFullYear();
-            if (dt >= todayZero && dt <= horizonDate && turningAge > 0) {
-              events.push({
-                icon: '🎁',
-                title: `Sinh nhật ${d.p2Name} (tròn ${turningAge} tuổi)`,
-                date: dt
-              });
-            }
-          }
-        }
-      }
-
-      // 5. Các ngày tự thêm
-      const customEvents = JSON.parse(localStorage.getItem(DB.CUSTOM_EVENTS) || '[]');
-      customEvents.forEach(ev => {
-        const raw = new Date(ev.dateStr + 'T00:00:00');
-        if (isNaN(raw.getTime())) return;
-        if (ev.yearly) {
-          for (let yr = todayZero.getFullYear(); yr <= todayZero.getFullYear() + 10; yr++) {
-            const dt = new Date(yr, raw.getMonth(), raw.getDate());
-            if (dt >= todayZero && dt <= horizonDate) {
-              events.push({ id: ev.id, icon: ev.icon || '💖', title: `${ev.title} (${yr})`, date: dt, isCustom: true });
-            }
-          }
-        } else if (raw >= todayZero && raw <= horizonDate) {
-          events.push({ id: ev.id, icon: ev.icon || '💖', title: ev.title, date: raw, isCustom: true });
-        }
-      });
-
+      Object.keys(LUNAR_NEW_YEAR_MAP).forEach(yrStr => { const dt = new Date(LUNAR_NEW_YEAR_MAP[yrStr] + 'T00:00:00'); if (dt >= todayZero && dt <= horizonDate) events.push({ icon: '🧧', title: `Tết Nguyên Đán ${yrStr}`, date: dt }); });
+      Object.keys(MID_AUTUMN_SOLAR_MAP).forEach(yrStr => { const dt = new Date(MID_AUTUMN_SOLAR_MAP[yrStr] + 'T00:00:00'); if (dt >= todayZero && dt <= horizonDate) events.push({ icon: '🏮', title: `Tết Trung Thu ${yrStr}`, date: dt }); });
+      JSON.parse(localStorage.getItem(DB.CUSTOM_EVENTS) || '[]').forEach(ev => { const raw = new Date(ev.dateStr + 'T00:00:00'); if (!isNaN(raw.getTime()) && raw >= todayZero) events.push({ id: ev.id, icon: ev.icon || '💖', title: ev.title, date: raw, isCustom: true }); });
       events.sort((a, b) => a.date - b.date);
-
-      const container = document.getElementById('special-events-list');
-      container.innerHTML = '';
-
-      events.forEach(ev => {
-        const diffDays = Math.round((ev.date - todayZero) / 86400000);
-        const rightHtml = diffDays === 0
-          ? `<div class="ev-countdown-main today">Hôm nay</div><div class="ev-countdown-sub">🎉 Đang diễn ra</div>`
-          : `<div class="ev-countdown-main">Còn ${diffDays}</div><div class="ev-countdown-sub">ngày nữa</div>`;
-
-        const delBtn = ev.isCustom
-          ? `<button type="button" onclick="deleteCustomEvent(${ev.id})" style="border:none; background:none; color:#94a3b8; font-size:15px; margin-left:4px; cursor:pointer;">×</button>`
-          : '';
-
-        container.insertAdjacentHTML('beforeend', `
-          <div class="special-event-card">
-            <div class="ev-left">
-              <div class="ev-icon-box">${ev.icon}</div>
-              <div class="ev-info">
-                <div class="ev-title">${ev.title}</div>
-                <div class="ev-date">📅 ${formatDateVN(ev.date)}</div>
-              </div>
-            </div>
-            <div style="display:flex; align-items:center;">
-              <div class="ev-right">${rightHtml}</div>
-              ${delBtn}
-            </div>
-          </div>
-        `);
-      });
+      document.getElementById('special-events-list').innerHTML = events.map(ev => {
+        const diff = Math.round((ev.date - todayZero) / 86400000);
+        return `<div class="special-event-card"><div class="ev-left"><div class="ev-icon-box">${ev.icon}</div><div class="ev-info"><div class="ev-title">${ev.title}</div><div class="ev-date">📅 ${formatDateVN(ev.date)}</div></div></div><div class="ev-right"><div class="ev-countdown-main ${diff===0?'today':''}">${diff===0?'Hôm nay':'Còn '+diff}</div><div class="ev-countdown-sub">${diff===0?'🎉':'ngày nữa'}</div></div></div>`;
+      }).join('');
     }
 
     function renderLoveUI() {
       const d = getLoveConfig();
-      const members = loadMembers();
-      const current = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
-
       const cover = document.getElementById('inlove-cover-box');
-      if (d.coverBg) {
-        cover.style.backgroundImage = `linear-gradient(rgba(15,23,42,0.22), rgba(15,23,42,0.34)), url(${d.coverBg})`;
-      }
-
-      const start = new Date(d.startDate + 'T00:00:00');
-      const days = Math.max(0, Math.floor((new Date() - start) / 86400000));
-      const years = Math.floor(days / 365);
-      const months = Math.floor((days % 365) / 30);
-
+      if (d.coverBg) cover.style.backgroundImage = `linear-gradient(rgba(15,23,42,0.22), rgba(15,23,42,0.34)), url(${d.coverBg})`;
+      const start = new Date(d.startDate + 'T00:00:00'), days = Math.max(0, Math.floor((new Date() - start) / 86400000));
       document.getElementById('love-days-num').textContent = days;
       document.getElementById('love-since-pill').textContent = `Từ ${start.toLocaleDateString('vi-VN')}`;
-      document.getElementById('love-ym-sub').textContent = `${years} năm ${months} tháng`;
-
-      const u1 = members.find(m => m.name === d.p1Name) || members[0] || current;
-      const u2 = members.find(m => m.name === d.p2Name) || members[1] || { name: d.p2Name, avatar: '' };
-
-      // Tự động cập nhật tuổi theo ngày tháng năm sinh nếu đã nhập
-      const autoAge1 = calculateAgeFromBirthday(d.p1Bday);
-      const displayAge1 = autoAge1 !== null ? `♀ ${autoAge1}` : d.p1Age;
-      const autoAge2 = calculateAgeFromBirthday(d.p2Bday);
-      const displayAge2 = autoAge2 !== null ? `♂ ${autoAge2}` : d.p2Age;
-
-      document.getElementById('love-name-1').textContent = d.p1Name;
-      document.getElementById('love-age-1').textContent = displayAge1;
-      document.getElementById('love-zodiac-1').textContent = d.p1Zodiac;
-      paintAvatar(document.getElementById('love-av-1'), { name: d.p1Name, avatar: d.p1Avatar || u1.avatar }, '#fbcfe8');
-
-      document.getElementById('love-name-2').textContent = d.p2Name;
-      document.getElementById('love-age-2').textContent = displayAge2;
-      document.getElementById('love-zodiac-2').textContent = d.p2Zodiac;
-      paintAvatar(document.getElementById('love-av-2'), { name: d.p2Name, avatar: d.p2Avatar || u2.avatar }, '#F5B4C6');
-
-      if (isSpecialDaysOpen) {
-        renderSpecialEventsList();
-      }
+      document.getElementById('love-ym-sub').textContent = `${Math.floor(days/365)} năm ${Math.floor((days%365)/30)} tháng`;
+      const a1 = calculateAgeFromBirthday(d.p1Bday), a2 = calculateAgeFromBirthday(d.p2Bday);
+      document.getElementById('love-name-1').textContent = d.p1Name; document.getElementById('love-age-1').textContent = a1 !== null ? `♀ ${a1}` : d.p1Age; document.getElementById('love-zodiac-1').textContent = d.p1Zodiac;
+      paintAvatar(document.getElementById('love-av-1'), { name: d.p1Name, avatar: d.p1Avatar }, '#fbcfe8');
+      document.getElementById('love-name-2').textContent = d.p2Name; document.getElementById('love-age-2').textContent = a2 !== null ? `♂ ${a2}` : d.p2Age; document.getElementById('love-zodiac-2').textContent = d.p2Zodiac;
+      paintAvatar(document.getElementById('love-av-2'), { name: d.p2Name, avatar: d.p2Avatar }, '#F5B4C6');
+      if (isSpecialDaysOpen) renderSpecialEventsList();
     }
 
-    /* ===== RENDER LỊCH SỬ TIẾT KIỆM THEO CHU KỲ (2 CHU KỲ GẦN NHẤT) ===== */
     function renderFundsCycleHistory(activeKey, baseLimit) {
-      const allCycles = getAllCycles();
-      const keysSet = new Set(Object.keys(allCycles));
-      keysSet.add(activeKey);
-
-      const recentTwoKeys = Array.from(keysSet)
-        .sort((a, b) => b.localeCompare(a))
-        .slice(0, 2);
-
-      const box = document.getElementById('funds-cycle-history-list');
-      box.innerHTML = '';
-
-      recentTwoKeys.forEach(k => {
-        const cyc = getCycle(k);
-        const { totalSalary: sal } = getCycleSalaries(cyc);
-        const bTot = baseLimit > 0 ? Math.min(sal, baseLimit) : sal;
-        const autoFBudget = Math.round(bTot * (20 / 36));
-        const fBudget = getEffectiveMonthlyFundBudget(cyc, autoFBudget);
-        const ovTot = baseLimit > 0 ? Math.max(0, sal - baseLimit) : 0;
-        const ovSave = Math.floor(ovTot / 1000000) * 1000000;
+      const allCycles = getAllCycles(), keys = Array.from(new Set([...Object.keys(allCycles), activeKey])).sort((a, b) => b.localeCompare(a)).slice(0, 2);
+      document.getElementById('funds-cycle-history-list').innerHTML = keys.map(k => {
+        const cyc = getCycle(k), { totalSalary: sal } = getCycleSalaries(cyc), bTot = baseLimit > 0 ? Math.min(sal, baseLimit) : sal;
+        const fBudget = getEffectiveMonthlyFundBudget(cyc, Math.round(bTot * (20 / 36))), ovSave = Math.floor((baseLimit > 0 ? Math.max(0, sal - baseLimit) : 0) / 1000000) * 1000000;
         const autoBE = getAutoBonusAndExtraDistribution(cyc);
-        const depositedAmt = (Number(cyc.depositedThisCycle) || 0) + autoBE.totalAutoAdded;
-
-        box.insertAdjacentHTML('beforeend', `
-          <div class="cycle-hist-row">
-            <div>
-              <div class="cycle-hist-month">${formatCycleMonthLabel(k)} <span style="font-size:12px; color:var(--muted); font-weight:normal;">(${getCycleRangeLabel(k)})</span> ${k === activeKey ? '<span class="badge" style="margin-left:4px;">Hiện tại</span>' : ''}</div>
-              <div class="cycle-hist-sub">Quỹ tháng: ${fmtVND(fBudget)} • TK bổ sung: ${fmtVND(ovSave)}</div>
-            </div>
-            <div class="cycle-hist-right">
-              <div class="cycle-hist-total">${fmtVND(fBudget + ovSave + autoBE.totalAutoAdded)}</div>
-              <div style="font-size:12px; color:var(--green); font-weight:700;">Đã nạp quỹ: ${fmtVND(depositedAmt)}</div>
-            </div>
-          </div>
-        `);
-      });
+        return `<div class="cycle-hist-row"><div><div class="cycle-hist-month">${formatCycleMonthLabel(k)}</div><div class="cycle-hist-sub">Quỹ tháng: ${fmtVND(fBudget)} • TK bổ sung: ${fmtVND(ovSave)}</div></div><div class="cycle-hist-right"><div class="cycle-hist-total">${fmtVND(fBudget + ovSave + autoBE.totalAutoAdded)}</div></div></div>`;
+      }).join('');
     }
 
-    /* ===== RENDER LỊCH SỬ LƯƠNG MỖI NGƯỜI ===== */
     function renderSalaryHistory(m1, m2) {
-      const allCycles = getAllCycles();
-      const sortedKeys = Object.keys(allCycles).sort((a, b) => b.localeCompare(a));
-      const box = document.getElementById('salary-history-list');
-      const countBadge = document.getElementById('sal-hist-count');
-      if (!box) return;
-
-      const rows = [];
-      sortedKeys.forEach(k => {
-        const cyc = getCycle(k);
-        const { m1Inc, m2Inc } = getCycleSalaries(cyc);
-        if (m1Inc > 0 || m2Inc > 0) {
-          rows.push({
-            cycleLabel: `${formatCycleMonthLabel(k)} (${getCycleRangeLabel(k)})`,
-            m1Name: m1.name,
-            m1Inc,
-            m2Name: m2.name,
-            m2Inc
-          });
-        }
-      });
-
-      countBadge.textContent = `${rows.length} chu kỳ`;
-      if (!rows.length) {
-        box.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Chưa có dữ liệu lương nào được lưu.</div>';
-        return;
-      }
-
-      box.innerHTML = rows.map(r => `
-        <div style="padding: 7px 0; border-bottom: 1px dashed #f0d3dc; font-size: 13px;">
-          <div style="font-weight: 700; color: var(--text); margin-bottom: 2px;">📅 ${r.cycleLabel}</div>
-          <div style="display: flex; justify-content: space-between; color: #5b2e3f;">
-            <span>• ${r.m1Name}: <strong>${fmtVND(r.m1Inc)}</strong></span>
-            <span>• ${r.m2Name}: <strong>${fmtVND(r.m2Inc)}</strong></span>
-          </div>
-        </div>
-      `).join('');
+      const allCycles = getAllCycles(), keys = Object.keys(allCycles).sort((a, b) => b.localeCompare(a));
+      const rows = keys.map(k => { const cyc = getCycle(k), { m1Inc, m2Inc } = getCycleSalaries(cyc); return (m1Inc > 0 || m2Inc > 0) ? `<div style="padding:7px 0; border-bottom:1px dashed #f0d3dc; font-size:13px;"><div style="font-weight:700;">📅 ${formatCycleMonthLabel(k)}</div><div style="display:flex; justify-content:space-between;"><span>• ${m1.name}: <strong>${fmtVND(m1Inc)}</strong></span><span>• ${m2.name}: <strong>${fmtVND(m2Inc)}</strong></span></div></div>` : ''; }).filter(Boolean);
+      document.getElementById('sal-hist-count').textContent = `${rows.length} chu kỳ`;
+      document.getElementById('salary-history-list').innerHTML = rows.length ? rows.join('') : '<div style="font-size:12.5px; color:var(--muted);">Chưa có dữ liệu lương.</div>';
     }
 
-    /* ===== RENDER LỊCH SỬ GIAO DỊCH THEO NGÀY ===== */
     function renderGroupedTransactions(expenses, m2Name) {
+      document.getElementById('tx-count-badge').textContent = `${expenses.length} giao dịch`;
       const container = document.getElementById('spend-history-by-date');
-      const badge = document.getElementById('tx-count-badge');
-      badge.textContent = `${expenses.length} giao dịch`;
-
-      if (!expenses.length) {
-        container.innerHTML = '<p style="font-size:14px; color:var(--muted);">Chưa có giao dịch chi tiêu nào trong chu kỳ này.</p>';
-        return;
-      }
-
+      if (!expenses.length) { container.innerHTML = '<p style="font-size:14px; color:var(--muted);">Chưa có giao dịch chi tiêu nào.</p>'; return; }
       const groups = {};
-      expenses.forEach(item => {
-        const dKey = item.dateISO || item.date || getTodayISO();
-        if (!groups[dKey]) groups[dKey] = [];
-        groups[dKey].push(item);
-      });
-
-      const sortedDates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
-
-      container.innerHTML = '';
-      sortedDates.forEach(dKey => {
-        const dayItems = groups[dKey];
-        const daySum = dayItems.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-
-        const rowsHtml = dayItems.map(e => {
-          const isSecondPerson = e.by && e.by === m2Name;
-          return `
-            <div class="tx-item-card">
-              <div style="min-width:0; flex:1;">
-                <div style="font-size:14.5px; font-weight:700; color:var(--text);">${e.note}</div>
-                <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">
-                  ${e.catName || 'Chi tiêu'}
-                </div>
-                <span class="payer-pill ${isSecondPerson ? 'p2' : ''}">👤 Người chi: ${e.by || 'Thành viên'}</span>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-                <strong style="color:#9e2a4f; font-size:15px;">-${fmtVND(e.amount)}</strong>
-                <button type="button" onclick="deleteExpenseItem(${e.id})" title="Xóa" style="border:none; background:none; color:#94a3b8; font-size:17px; cursor:pointer; padding:2px 4px;">×</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        container.insertAdjacentHTML('beforeend', `
-          <div class="tx-day-group">
-            <div class="tx-day-header">
-              <span>📅 ${formatISODateLabel(dKey)}</span>
-              <span class="day-sum">-${fmtVND(daySum)}</span>
-            </div>
-            <div>${rowsHtml}</div>
-          </div>
-        `);
-      });
+      expenses.forEach(item => { const dKey = item.dateISO || getTodayISO(); (groups[dKey] = groups[dKey] || []).push(item); });
+      container.innerHTML = Object.keys(groups).sort((a, b) => b.localeCompare(a)).map(dKey => {
+        const items = groups[dKey], daySum = items.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        return `<div class="tx-day-group"><div class="tx-day-header"><span>📅 ${formatISODateLabel(dKey)}</span><span class="day-sum">-${fmtVND(daySum)}</span></div><div>${items.map(e => `<div class="tx-item-card"><div style="min-width:0; flex:1;"><div style="font-size:14.5px; font-weight:700;">${e.note}</div><div style="font-size:12.5px; color:var(--muted);">${e.catName || 'Chi tiêu'}</div><span class="payer-pill ${e.by === m2Name ? 'p2' : ''}">👤 ${e.by}</span></div><div style="display:flex; align-items:center; gap:8px;"><strong style="color:#9e2a4f; font-size:15px;">-${fmtVND(e.amount)}</strong><button type="button" onclick="deleteExpenseItem(${e.id})" style="border:none; background:none; color:#94a3b8; font-size:17px; cursor:pointer;">×</button></div></div>`).join('')}</div></div>`;
+      }).join('');
     }
 
-    /* ===== RENDER TỔNG THỂ ===== */
     function renderAll(syncInputs = true) {
-      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}');
-      const members = loadMembers();
-
+      const user = JSON.parse(localStorage.getItem(DB.CURRENT) || '{}'), members = loadMembers();
       document.getElementById('header-name').textContent = `Chào, ${user.name || 'Bạn'}`;
       document.getElementById('header-email').textContent = user.email || '';
       paintAvatar(document.getElementById('header-avatar'), user, '#DCA6B2');
-
-      const key = activeCycleKey();
-      const [y, m] = key.split('-');
-      const rangeStr = getCycleRangeLabel(key);
+      const key = activeCycleKey(), [y, m] = key.split('-'), rangeStr = getCycleRangeLabel(key);
       document.getElementById('ov-cycle-title').textContent = `THU NHẬP THÁNG • THÁNG ${m}/${y} (${rangeStr})`;
-
-      const c = getCycle(key);
-      const { m1, m2, k1, k2, m1Inc, m2Inc, totalSalary } = getCycleSalaries(c);
-
-      // Xác định tài khoản hiện tại đang đăng nhập là ai để khóa nhập lương của người kia
-      const myKey = getActorAccountKey(user);
-      const isSecond = myKey === k2;
-      const mySavedSalary = isSecond ? m2Inc : m1Inc;
-      const partnerMember = isSecond ? m1 : m2;
-      const partnerSalary = isSecond ? m1Inc : m2Inc;
-
+      const c = getCycle(key), { m1, m2, k2, m1Inc, m2Inc, totalSalary } = getCycleSalaries(c);
+      const isSecond = getActorAccountKey(user) === k2, mySavedSalary = isSecond ? m2Inc : m1Inc, partnerMember = isSecond ? m1 : m2, partnerSalary = isSecond ? m1Inc : m2Inc;
       document.getElementById('sal-actor-badge').textContent = `TK: ${user.name || 'Bạn'}`;
-      document.getElementById('inc-my-name').textContent = `${user.name || 'Bạn'} (Tôi)`;
-      document.getElementById('inc-my-sub').textContent = user.email || 'Tài khoản đang đăng nhập';
+      document.getElementById('inc-my-name').textContent = `${user.name || 'Bạn'} (Tôi)`; document.getElementById('inc-my-sub').textContent = user.email || '';
       paintAvatar(document.getElementById('inc-my-av'), user, '#B65A7A');
-
-      const inputWrap = document.getElementById('inc-my-input-wrap');
-      const savedWrap = document.getElementById('inc-my-saved-wrap');
-      if (mySavedSalary > 0 && !isEditingMySalary) {
-        inputWrap.style.display = 'none';
-        savedWrap.style.display = 'flex';
-        document.getElementById('inc-my-saved-val').textContent = fmtVND(mySavedSalary);
-      } else {
-        inputWrap.style.display = 'flex';
-        savedWrap.style.display = 'none';
-        if (syncInputs) {
-          document.getElementById('inc-my-input').value = mySavedSalary || '';
-        }
-      }
-
-      document.getElementById('inc-partner-name').textContent = partnerMember.name || 'Thành viên 2';
-      document.getElementById('inc-partner-sub').textContent = partnerMember.email || 'Tự nhập bằng TK riêng';
+      if (mySavedSalary > 0 && !isEditingMySalary) { document.getElementById('inc-my-input-wrap').style.display = 'none'; document.getElementById('inc-my-saved-wrap').style.display = 'flex'; document.getElementById('inc-my-saved-val').textContent = fmtVND(mySavedSalary); }
+      else { document.getElementById('inc-my-input-wrap').style.display = 'flex'; document.getElementById('inc-my-saved-wrap').style.display = 'none'; if (syncInputs) document.getElementById('inc-my-input').value = mySavedSalary || ''; }
+      document.getElementById('inc-partner-name').textContent = partnerMember.name || 'Thành viên 2'; document.getElementById('inc-partner-sub').textContent = partnerMember.email || '';
       paintAvatar(document.getElementById('inc-partner-av'), partnerMember, '#DCA6B2');
       document.getElementById('inc-partner-val').textContent = fmtVND(partnerSalary);
-
       document.getElementById('inc-total-display').textContent = fmtVND(totalSalary);
       renderSalaryHistory(m1, m2);
 
-      // Tổng quan Thu nhập tháng
       document.getElementById('ov-total-income').textContent = fmtVND(totalSalary);
-      const p1 = totalSalary > 0 ? ((m1Inc / totalSalary) * 100).toFixed(1) : '0.0';
-      const p2 = totalSalary > 0 ? ((m2Inc / totalSalary) * 100).toFixed(1) : '0.0';
-      document.getElementById('ov-m1-label').textContent = `${m1.name} (${p1}%)`;
+      document.getElementById('ov-m1-label').textContent = `${m1.name} (${totalSalary ? ((m1Inc/totalSalary)*100).toFixed(1) : '0.0'}%)`;
       document.getElementById('ov-m1-val').textContent = fmtVND(m1Inc);
-      document.getElementById('ov-m2-label').textContent = `${m2.name} (${p2}%)`;
+      document.getElementById('ov-m2-label').textContent = `${m2.name} (${totalSalary ? ((m2Inc/totalSalary)*100).toFixed(1) : '0.0'}%)`;
       document.getElementById('ov-m2-val').textContent = fmtVND(m2Inc);
 
-      // Mốc cơ bản & Phân bổ
-      const baseLimit = getBaseMilestone();
-      const baseTotal = baseLimit > 0 ? Math.min(totalSalary, baseLimit) : totalSalary;
-      const autoFundsBudget = Math.round(baseTotal * (20 / 36));
-      const fundsBudget = getEffectiveMonthlyFundBudget(c, autoFundsBudget);
-      const autoSpendBudget = Math.max(0, baseTotal - autoFundsBudget);
-      const spendBudget = (Number(c.customTotalSpendBudget) || 0) > 0
-        ? Number(c.customTotalSpendBudget)
-        : autoSpendBudget;
-      const overTotal = baseLimit > 0 ? Math.max(0, totalSalary - baseLimit) : 0;
-      const overSave = Math.floor(overTotal / 1000000) * 1000000;
-      const overEmerg = overTotal - overSave;
-
-      const totalAllocBar = fundsBudget + spendBudget;
-      document.getElementById('ov-funds-amt').textContent = fmtVND(fundsBudget);
-      document.getElementById('ov-spend-amt').textContent = fmtVND(spendBudget);
-      document.getElementById('ov-funds-bar').style.width = totalAllocBar > 0 ? ((fundsBudget / totalAllocBar) * 100).toFixed(1) + '%' : '0%';
-      document.getElementById('ov-spend-bar').style.width = totalAllocBar > 0 ? ((spendBudget / totalAllocBar) * 100).toFixed(1) + '%' : '0%';
-
+      const baseLimit = getBaseMilestone(), baseTotal = baseLimit > 0 ? Math.min(totalSalary, baseLimit) : totalSalary;
+      const autoFundsBudget = Math.round(baseTotal * (20 / 36)), fundsBudget = getEffectiveMonthlyFundBudget(c, autoFundsBudget);
+      const spendBudget = (Number(c.customTotalSpendBudget) || 0) > 0 ? Number(c.customTotalSpendBudget) : Math.max(0, baseTotal - autoFundsBudget);
+      const overTotal = baseLimit > 0 ? Math.max(0, totalSalary - baseLimit) : 0, overSave = Math.floor(overTotal / 1000000) * 1000000, overEmerg = overTotal - overSave;
+      const totalBar = fundsBudget + spendBudget;
+      document.getElementById('ov-funds-amt').textContent = fmtVND(fundsBudget); document.getElementById('ov-spend-amt').textContent = fmtVND(spendBudget);
+      document.getElementById('ov-funds-bar').style.width = totalBar ? ((fundsBudget/totalBar)*100).toFixed(1)+'%' : '0%';
+      document.getElementById('ov-spend-bar').style.width = totalBar ? ((spendBudget/totalBar)*100).toFixed(1)+'%' : '0%';
       document.getElementById('ov-base-total').textContent = fmtVND(totalSalary > 0 ? baseTotal : baseLimit);
-      document.getElementById('ov-over-total').textContent = fmtVND(overTotal);
-      document.getElementById('ov-over-save').textContent = fmtVND(overSave);
-      document.getElementById('ov-over-emerg').textContent = fmtVND(overEmerg);
+      document.getElementById('ov-over-total').textContent = fmtVND(overTotal); document.getElementById('ov-over-save').textContent = fmtVND(overSave); document.getElementById('ov-over-emerg').textContent = fmtVND(overEmerg);
+      const pct = v => totalSalary ? ((v/totalSalary)*100).toFixed(1)+'%' : '0.0%';
+      document.getElementById('rt-save-amt').textContent = fmtVND(fundsBudget); document.getElementById('rt-save-pct').textContent = pct(fundsBudget);
+      document.getElementById('rt-spend-amt').textContent = fmtVND(spendBudget); document.getElementById('rt-spend-pct').textContent = pct(spendBudget);
+      document.getElementById('rt-exsave-amt').textContent = fmtVND(overSave); document.getElementById('rt-exsave-pct').textContent = pct(overSave);
+      document.getElementById('rt-exemerg-amt').textContent = fmtVND(overEmerg); document.getElementById('rt-exemerg-pct').textContent = pct(overEmerg);
 
-      const pct = (v) => (totalSalary > 0 ? ((v / totalSalary) * 100).toFixed(1) + '%' : '0.0%');
-      document.getElementById('rt-save-amt').textContent = fmtVND(fundsBudget);
-      document.getElementById('rt-save-pct').textContent = pct(fundsBudget);
-      document.getElementById('rt-spend-amt').textContent = fmtVND(spendBudget);
-      document.getElementById('rt-spend-pct').textContent = pct(spendBudget);
-      document.getElementById('rt-exsave-amt').textContent = fmtVND(overSave);
-      document.getElementById('rt-exsave-pct').textContent = pct(overSave);
-      document.getElementById('rt-exemerg-amt').textContent = fmtVND(overEmerg);
-      document.getElementById('rt-exemerg-pct').textContent = pct(overEmerg);
-
-      // Tính tự động phần cộng thêm từ Tiền thưởng Lễ/Tết, Tiền kiếm thêm ngoài & Phòng hộ bổ sung
-      const allCycles = getAllCycles();
-      const autoBonusExtraByFund = { f1: 0, f2: 0, f3: 0, f4: 0, f5: 0 };
-
+      const allCycles = getAllCycles(), autoBonusExtraByFund = { f1: 0, f2: 0, f3: 0, f4: 0, f5: 0 };
       Object.keys(allCycles).forEach(k => {
-        const cyc = allCycles[k];
-        const dist = getAutoBonusAndExtraDistribution(cyc);
-        const { totalSalary: cycSal } = getCycleSalaries(cyc);
-        const cycOver = baseLimit > 0 ? Math.max(0, cycSal - baseLimit) : 0;
-        const cycOverSave = Math.floor(cycOver / 1000000) * 1000000;
-        const cycOverEmerg = cycOver - cycOverSave;
-
+        const cyc = allCycles[k], dist = getAutoBonusAndExtraDistribution(cyc), { totalSalary: cycSal } = getCycleSalaries(cyc);
+        const cycOver = baseLimit > 0 ? Math.max(0, cycSal - baseLimit) : 0, cycOverSave = Math.floor(cycOver / 1000000) * 1000000;
         autoBonusExtraByFund.f1 += dist.bnSave + Math.round(dist.exShared * 0.75);
         autoBonusExtraByFund.f2 += dist.bnTravel + Math.round(dist.exShared * 0.10);
         autoBonusExtraByFund.f3 += dist.bnParents + Math.round(dist.exShared * 0.10);
         autoBonusExtraByFund.f4 += Math.round(dist.exShared * 0.05);
-        autoBonusExtraByFund.f5 += cycOverEmerg;
+        autoBonusExtraByFund.f5 += cycOver - cycOverSave;
       });
 
-      // Tab Quỹ TK
-      const fundsList = getFundsConfig();
-      let totalDep = 0;
-      let totalBal = 0;
-      const fundsContainer = document.getElementById('funds-cards-container');
-      fundsContainer.innerHTML = '';
+      let totalDep = 0, totalBal = 0;
+      document.getElementById('funds-cards-container').innerHTML = getFundsConfig().map((f, idx) => {
+        const dep = (Number(f.deposited) || 0) + (autoBonusExtraByFund[f.id] || 0), wdr = Number(f.withdrawn) || 0, bal = Math.max(0, dep - wdr);
+        totalDep += dep; totalBal += bal;
+        return `<div class="fund-item-card ${f.color || ''}"><div class="fund-top-row"><div><div class="fund-title">${f.name}</div><div class="fund-meta">Quản lý: ${f.manager || (idx%2===0?m1.name:m2.name)} • ${f.pct}% quỹ</div></div><div class="fund-bal"><small>Số dư hiện tại</small><strong>${fmtVND(bal)}</strong></div></div><div class="fund-bottom-row"><span>Đã nạp: ${fmtVND(dep)}</span><span>Đã rút: ${fmtVND(wdr)}</span></div></div>`;
+      }).join('');
+      document.getElementById('funds-total-balance').textContent = fmtVND(totalBal); document.getElementById('funds-monthly-target').textContent = fmtVND(fundsBudget); document.getElementById('funds-actual-deposited').textContent = fmtVND(totalDep); document.getElementById('funds-extra-saving-val').textContent = fmtVND(overSave);
+      renderFundWithdrawalsList(); renderFundsCycleHistory(key, baseLimit);
 
-      fundsList.forEach((f, idx) => {
-        const manualDep = Number(f.deposited) || 0;
-        const autoAdd = autoBonusExtraByFund[f.id] || 0;
-        const dep = manualDep + autoAdd;
-        const wdr = Number(f.withdrawn) || 0;
-        const bal = Math.max(0, dep - wdr);
-        totalDep += dep;
-        totalBal += bal;
-        const mgr = f.manager || (idx % 2 === 0 ? m1.name : m2.name);
-
-        const isPhongHoFund = f.id === 'f5' || (f.name && f.name.trim().toLowerCase() === 'phòng hộ');
-        const autoSourceLabel = isPhongHoFund ? 'từ Phòng hộ bổ sung' : 'từ Thưởng & Kiếm thêm';
-        const autoBadge = autoAdd > 0
-          ? `<div style="font-size:11.5px; color:var(--green); font-weight:700; margin-top:2px;">+ ${fmtVND(autoAdd)} ${autoSourceLabel}</div>`
-          : '';
-
-        fundsContainer.insertAdjacentHTML('beforeend', `
-          <div class="fund-item-card ${f.color || ''}">
-            <div class="fund-top-row">
-              <div>
-                <div class="fund-title">${f.name}</div>
-                <div class="fund-meta">Quản lý: ${mgr} • ${f.pct}% quỹ</div>
-                ${autoBadge}
-              </div>
-              <div class="fund-bal">
-                <small>Số dư hiện tại</small>
-                <strong>${fmtVND(bal)}</strong>
-              </div>
-            </div>
-            <div class="fund-bottom-row">
-              <span>Đã nạp: ${fmtVND(dep)}</span>
-              <span>Đã rút: ${fmtVND(wdr)}</span>
-            </div>
-          </div>
-        `);
-      });
-
-      document.getElementById('funds-total-balance').textContent = fmtVND(totalBal);
-      document.getElementById('funds-monthly-target').textContent = fmtVND(fundsBudget);
-      document.getElementById('funds-actual-deposited').textContent = fmtVND(totalDep);
-      document.getElementById('funds-extra-saving-val').textContent = fmtVND(overSave);
-
-      renderFundWithdrawalsList();
-      renderFundsCycleHistory(key, baseLimit);
-
-      // Tab Chi tiêu
-      const spendCats = getSpendCategories();
-      const expenses = c.expenses || [];
-      let totalCatBudget = 0;
-      let totalSpent = 0;
-
-      const catListEl = document.getElementById('spend-categories-list');
-      const catSelectEl = document.getElementById('exp-cat-select');
-      const prevSelectedCat = catSelectEl.value;
-      catListEl.innerHTML = '';
+      const spendCats = getSpendCategories(), expenses = c.expenses || [], catSelectEl = document.getElementById('exp-cat-select'), prevCat = catSelectEl.value;
+      let totalCatBudget = 0, totalSpent = 0;
       catSelectEl.innerHTML = '';
-
-      spendCats.forEach(cat => {
-        const b = Number(cat.budget) || 0;
-        totalCatBudget += b;
-        const spent = expenses
-          .filter(e => e.catId === cat.id)
-          .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-        totalSpent += spent;
-
-        const rem = b - spent;
-        const pctUsed = b > 0 ? Math.min(100, Math.round((spent / b) * 100)) : 0;
-        const subText = cat.note ? `${cat.note} • Ngân sách: ${fmtVND(b)}` : `Ngân sách: ${fmtVND(b)}`;
-
-        catListEl.insertAdjacentHTML('beforeend', `
-          <div class="spend-cat-row">
-            <div class="spend-cat-top">
-              <div>
-                <div class="spend-cat-name">${cat.name}</div>
-                <div class="spend-cat-sub">${subText}</div>
-              </div>
-              <div class="spend-cat-right">
-                <div class="spend-cat-spent">Đã chi: ${fmtVND(spent)}</div>
-                <div class="spend-cat-rem ${rem < 0 ? 'over' : ''}">
-                  ${rem >= 0 ? 'Còn lại: ' + fmtVND(rem) : 'Vượt: ' + fmtVND(Math.abs(rem))}
-                </div>
-              </div>
-            </div>
-            <div class="prog-track">
-              <div class="prog-fill" style="width: ${pctUsed}%; background: ${rem < 0 ? '#9e2a4f' : '#16a34a'};"></div>
-            </div>
-          </div>
-        `);
-
-        const opt = document.createElement('option');
-        opt.value = cat.id;
-        opt.textContent = cat.name;
-        catSelectEl.appendChild(opt);
-      });
-
-      if (prevSelectedCat) catSelectEl.value = prevSelectedCat;
-
-      const payerSelect = document.getElementById('exp-payer-select');
-      const prevPayer = payerSelect.value;
+      document.getElementById('spend-categories-list').innerHTML = spendCats.map(cat => {
+        const b = Number(cat.budget) || 0; totalCatBudget += b;
+        const spent = expenses.filter(e => e.catId === cat.id).reduce((s, e) => s + (Number(e.amount) || 0), 0); totalSpent += spent;
+        const rem = b - spent, pctUsed = b > 0 ? Math.min(100, Math.round((spent/b)*100)) : 0;
+        const opt = document.createElement('option'); opt.value = cat.id; opt.textContent = cat.name; catSelectEl.appendChild(opt);
+        return `<div class="spend-cat-row"><div class="spend-cat-top"><div><div class="spend-cat-name">${cat.name}</div><div class="spend-cat-sub">Ngân sách: ${fmtVND(b)}</div></div><div class="spend-cat-right"><div class="spend-cat-spent">Đã chi: ${fmtVND(spent)}</div><div class="spend-cat-rem ${rem<0?'over':''}">${rem>=0?'Còn: '+fmtVND(rem):'Vượt: '+fmtVND(Math.abs(rem))}</div></div></div><div class="prog-track"><div class="prog-fill" style="width:${pctUsed}%; background:${rem<0?'#9e2a4f':'#16a34a'};"></div></div></div>`;
+      }).join('');
+      if (prevCat) catSelectEl.value = prevCat;
+      const payerSelect = document.getElementById('exp-payer-select'), prevPayer = payerSelect.value;
       const payerNames = Array.from(new Set([user.name, m1.name, m2.name].filter(Boolean)));
-      payerSelect.innerHTML = '';
-      payerNames.forEach(name => {
-        const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
-        payerSelect.appendChild(opt);
-      });
-      if (prevPayer && payerNames.includes(prevPayer)) {
-        payerSelect.value = prevPayer;
-      } else if (user.name) {
-        payerSelect.value = user.name;
-      }
-
-      const expDateInput = document.getElementById('exp-date');
-      if (!expDateInput.value) {
-        expDateInput.value = getTodayISO();
-      }
-
-      const effectiveTotalBudget = (Number(c.customTotalSpendBudget) || 0) > 0
-        ? Number(c.customTotalSpendBudget)
-        : totalCatBudget;
-
+      payerSelect.innerHTML = payerNames.map(n => `<option value="${n}">${n}</option>`).join('');
+      payerSelect.value = prevPayer && payerNames.includes(prevPayer) ? prevPayer : (user.name || payerNames[0] || '');
+      if (!document.getElementById('exp-date').value) document.getElementById('exp-date').value = getTodayISO();
+      const effBudget = (Number(c.customTotalSpendBudget) || 0) > 0 ? Number(c.customTotalSpendBudget) : totalCatBudget;
       document.getElementById('sp-cat-heading').textContent = `🛒 Chi tiết ${spendCats.length} hạng mục chi tiêu (${rangeStr})`;
-      document.getElementById('sp-total-budget').textContent = fmtVND(effectiveTotalBudget);
-      const totalRem = effectiveTotalBudget - totalSpent;
-      const remTopEl = document.getElementById('sp-remaining-total');
-      remTopEl.textContent = totalRem >= 0 ? `Còn ${fmtVND(totalRem)}` : `Vượt ${fmtVND(Math.abs(totalRem))}`;
-      remTopEl.style.color = totalRem >= 0 ? 'var(--green)' : '#9e2a4f';
-
+      document.getElementById('sp-total-budget').textContent = fmtVND(effBudget);
+      const remTop = effBudget - totalSpent, remEl = document.getElementById('sp-remaining-total');
+      remEl.textContent = remTop >= 0 ? `Còn ${fmtVND(remTop)}` : `Vượt ${fmtVND(Math.abs(remTop))}`;
+      remEl.style.color = remTop >= 0 ? 'var(--green)' : '#9e2a4f';
       renderGroupedTransactions(expenses, m2.name);
 
-      // Thưởng & Kiếm thêm (danh sách từng lần nhập + nút chỉnh sửa + chia tỷ lệ)
       const detailsBE = getCycleBonusAndExtraDetails(c, user);
-      const actorLabel = user.name || 'bạn';
-
-      document.getElementById('bn-current-actor').textContent = actorLabel;
-      document.getElementById('ex-current-actor').textContent = actorLabel;
-
-      if (editingBonusId === null) {
-        document.getElementById('bn-save-btn').textContent = 'Lưu';
-        document.getElementById('bn-editing-banner').style.display = 'none';
-      }
-      if (editingExtraId === null) {
-        document.getElementById('ex-save-btn').textContent = 'Lưu';
-        document.getElementById('ex-editing-banner').style.display = 'none';
-      }
-
-      const bnListEl = document.getElementById('bn-entries-list');
-      if (detailsBE.bonusEntries.length > 0) {
-        bnListEl.innerHTML = detailsBE.bonusEntries.map(item => {
-          return `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:7px 8px; background:#f8fafc; border-radius:10px; margin-bottom:5px; border:1px solid #f0d3dc;">
-              <div style="min-width:0; flex:1;">
-                <div style="font-size:13.5px; font-weight:700; color:var(--text);">${item.note}</div>
-                <div style="font-size:11.5px; color:var(--muted);">👤 ${item.actorName} • 📅 ${formatISODateLabel(item.dateISO)}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                <strong style="color:var(--primary); font-size:14px;">${fmtVND(item.amount)}</strong>
-                <button type="button" onclick="startEditBonusEntry(${item.id})" style="border:none; background:#e0f2fe; color:#0369a1; border-radius:6px; padding:3px 7px; font-size:11.5px; font-weight:700; cursor:pointer;">✏️ Sửa</button>
-                <button type="button" onclick="deleteBonusEntry(${item.id})" title="Xóa" style="border:none; background:none; color:#94a3b8; font-size:16px; cursor:pointer;">×</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } else {
-        bnListEl.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Chưa lưu khoản thưởng nào trong tháng này.</div>';
-      }
-
-      const exListEl = document.getElementById('ex-entries-list');
-      if (detailsBE.extraEntries.length > 0) {
-        exListEl.innerHTML = detailsBE.extraEntries.map(item => {
-          return `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:7px 8px; background:#f8fafc; border-radius:10px; margin-bottom:5px; border:1px solid #f0d3dc;">
-              <div style="min-width:0; flex:1;">
-                <div style="font-size:13.5px; font-weight:700; color:var(--text);">${item.note}</div>
-                <div style="font-size:11.5px; color:var(--muted);">👤 ${item.actorName} • 📅 ${formatISODateLabel(item.dateISO)}</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                <strong style="color:var(--primary); font-size:14px;">${fmtVND(item.amount)}</strong>
-                <button type="button" onclick="startEditExtraEntry(${item.id})" style="border:none; background:#e0f2fe; color:#0369a1; border-radius:6px; padding:3px 7px; font-size:11.5px; font-weight:700; cursor:pointer;">✏️ Sửa</button>
-                <button type="button" onclick="deleteExtraEntry(${item.id})" title="Xóa" style="border:none; background:none; color:#94a3b8; font-size:16px; cursor:pointer;">×</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } else {
-        exListEl.innerHTML = '<div style="font-size:12.5px; color:var(--muted);">Chưa lưu khoản kiếm thêm nào trong tháng này.</div>';
-      }
-
-      document.getElementById('bn-total-display').textContent = fmtVND(detailsBE.totalBonus);
-      document.getElementById('bn-shared').textContent = fmtVND(detailsBE.bnShared);
-      document.getElementById('bn-save').textContent = fmtVND(detailsBE.bnSave);
-      document.getElementById('bn-parents').textContent = fmtVND(detailsBE.bnParents);
-      document.getElementById('bn-travel').textContent = fmtVND(detailsBE.bnTravel);
-      document.getElementById('bn-personal').textContent = fmtVND(detailsBE.bnPersonal);
-
+      document.getElementById('bn-current-actor').textContent = user.name || 'bạn'; document.getElementById('ex-current-actor').textContent = user.name || 'bạn';
+      document.getElementById('bn-entries-list').innerHTML = detailsBE.bonusEntries.length ? detailsBE.bonusEntries.map(item => `<div style="display:flex; justify-content:space-between; align-items:center; padding:7px 8px; background:#f8fafc; border-radius:10px; margin-bottom:5px; border:1px solid #f0d3dc;"><div><div style="font-size:13.5px; font-weight:700;">${item.note}</div><div style="font-size:11.5px; color:var(--muted);">👤 ${item.actorName}</div></div><div style="display:flex; gap:6px;"><strong style="color:var(--primary);">${fmtVND(item.amount)}</strong><button type="button" onclick="startEditBonusEntry(${item.id})" style="border:none; background:#e0f2fe; color:#0369a1; border-radius:6px; padding:3px 7px; font-size:11.5px; cursor:pointer;">✏️ Sửa</button><button type="button" onclick="deleteBonusEntry(${item.id})" style="border:none; background:none; color:#94a3b8; font-size:16px; cursor:pointer;">×</button></div></div>`).join('') : '<div style="font-size:12.5px; color:var(--muted);">Chưa lưu khoản thưởng nào.</div>';
+      document.getElementById('ex-entries-list').innerHTML = detailsBE.extraEntries.length ? detailsBE.extraEntries.map(item => `<div style="display:flex; justify-content:space-between; align-items:center; padding:7px 8px; background:#f8fafc; border-radius:10px; margin-bottom:5px; border:1px solid #f0d3dc;"><div><div style="font-size:13.5px; font-weight:700;">${item.note}</div><div style="font-size:11.5px; color:var(--muted);">👤 ${item.actorName}</div></div><div style="display:flex; gap:6px;"><strong style="color:var(--primary);">${fmtVND(item.amount)}</strong><button type="button" onclick="startEditExtraEntry(${item.id})" style="border:none; background:#e0f2fe; color:#0369a1; border-radius:6px; padding:3px 7px; font-size:11.5px; cursor:pointer;">✏️ Sửa</button><button type="button" onclick="deleteExtraEntry(${item.id})" style="border:none; background:none; color:#94a3b8; font-size:16px; cursor:pointer;">×</button></div></div>`).join('') : '<div style="font-size:12.5px; color:var(--muted);">Chưa lưu khoản kiếm thêm nào.</div>';
+      document.getElementById('bn-total-display').textContent = fmtVND(detailsBE.totalBonus); document.getElementById('bn-shared').textContent = fmtVND(detailsBE.bnShared); document.getElementById('bn-save').textContent = fmtVND(detailsBE.bnSave); document.getElementById('bn-parents').textContent = fmtVND(detailsBE.bnParents); document.getElementById('bn-travel').textContent = fmtVND(detailsBE.bnTravel); document.getElementById('bn-personal').textContent = fmtVND(detailsBE.bnPersonal);
       document.getElementById('ex-my-total-val').textContent = fmtVND(detailsBE.myExtra);
-      const myExtraStatusEl = document.getElementById('ex-my-status');
-      myExtraStatusEl.textContent = detailsBE.myExtraEligible
-        ? `✓ Tổng kiếm thêm của bạn > 2tr • Tự động trích ${fmtVND(detailsBE.myExtraShared)} vào quỹ chung`
-        : 'Tổng kiếm thêm của bạn ≤ 2 triệu (giữ riêng toàn bộ)';
-      myExtraStatusEl.style.color = detailsBE.myExtraEligible ? 'var(--green)' : 'var(--muted)';
-
-      document.getElementById('ex-shared').textContent = fmtVND(detailsBE.exShared);
-      document.getElementById('ex-personal').textContent = fmtVND(detailsBE.exPersonal);
-
-      // Lịch sử thêm vào quỹ
+      document.getElementById('ex-my-status').textContent = detailsBE.myExtraEligible ? `✓ Tự động trích ${fmtVND(detailsBE.myExtraShared)} vào quỹ chung` : 'Tổng kiếm thêm ≤ 2 triệu (giữ riêng)';
+      document.getElementById('ex-shared').textContent = fmtVND(detailsBE.exShared); document.getElementById('ex-personal').textContent = fmtVND(detailsBE.exPersonal);
       const histCard = document.getElementById('bonus-extra-fund-history-card');
-      const histList = document.getElementById('bonus-extra-fund-history-list');
-      const histCount = document.getElementById('be-hist-count');
-      if (detailsBE.addedItems.length > 0) {
-        histCard.style.display = 'block';
-        histCount.textContent = `${detailsBE.addedItems.length} mục`;
-        histList.innerHTML = detailsBE.addedItems.map(it => `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid #f1f5f9;">
-            <div style="min-width:0; flex:1;">
-              <div style="font-size:14px; font-weight:700; color:var(--text);">${it.type}</div>
-              <div style="font-size:12.5px; color:var(--muted);">👤 Người thêm: <strong>${it.person}</strong> • Khoản nhập: ${fmtVND(it.sourceAmt)}</div>
-            </div>
-            <strong style="color:var(--primary); font-size:14.5px; flex-shrink:0;">+${fmtVND(it.fundAmt)}</strong>
-          </div>
-        `).join('');
-      } else {
-        histCard.style.display = 'none';
-        histList.innerHTML = '';
-      }
-
+      if (detailsBE.addedItems.length) { histCard.style.display = 'block'; document.getElementById('be-hist-count').textContent = `${detailsBE.addedItems.length} mục`; document.getElementById('bonus-extra-fund-history-list').innerHTML = detailsBE.addedItems.map(it => `<div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #f1f5f9;"><div><div style="font-size:14px; font-weight:700;">${it.type}</div><div style="font-size:12.5px; color:var(--muted);">👤 ${it.person}</div></div><strong style="color:var(--primary);">+${fmtVND(it.fundAmt)}</strong></div>`).join(''); } else histCard.style.display = 'none';
       renderLoveUI();
     }
 
     function switchTab(tab) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      const panel = document.getElementById(`tab-${tab}`);
-      if (panel) panel.classList.add('active');
-      const btn = document.querySelector(`.nav-btn[data-tab="${tab}"]`);
-      if (btn) btn.classList.add('active');
+      const panel = document.getElementById(`tab-${tab}`); if (panel) panel.classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-tab="${tab}"]`); if (btn) btn.classList.add('active');
     }
 
     function bootApp() {
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('app-screen').style.display = 'flex';
-      document.getElementById('cycle-picker').value = '';
-      activeCycleKey();
+      document.getElementById('cycle-picker').value = ''; activeCycleKey();
       document.getElementById('exp-date').value = getTodayISO();
-      updateUnreadNotifBadge();
-      renderAll();
-      checkDailyReminderLoop();
+      updateUnreadNotifBadge(); renderAll(); checkDailyReminderLoop();
       setInterval(checkDailyReminderLoop, 30000);
+      if (window.tnFirebase && window.tnFirebase.startRealtimeSync) window.tnFirebase.startRealtimeSync();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       const current = JSON.parse(localStorage.getItem(DB.CURRENT) || 'null');
-      if (current && current.email) {
-        bootApp();
-      } else {
-        renderQuickMembers();
+      if (current && current.email) bootApp(); else renderQuickMembers();
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB5d2ij3qTyjgjFrXAl2zLCb2431VBY-MM",
+      authDomain: "tn-wallet-9549f.firebaseapp.com",
+      projectId: "tn-wallet-9549f",
+      storageBucket: "tn-wallet-9549f.firebasestorage.app",
+      messagingSenderId: "303032762408",
+      appId: "1:303032762408:web:023b1abdb45ef92370751d",
+      measurementId: "G-CDS01E5TL3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    const sharedWalletRef = doc(db, "wallets", "tn-shared");
+    let unsubscribeSnapshot = null;
+
+    function startRealtimeSync() {
+      if (unsubscribeSnapshot) return;
+      unsubscribeSnapshot = onSnapshot(sharedWalletRef, (snap) => {
+        if (snap.exists() && typeof window.applyCloudSnapshot === "function") {
+          window.applyCloudSnapshot(snap.data());
+        } else if (typeof setCloudStatusText === "function") {
+          setCloudStatusText("☁️ Sẵn sàng");
+        }
+      }, (err) => {
+        console.warn("Firestore snapshot error:", err);
+        if (typeof setCloudStatusText === "function") setCloudStatusText("⚠️ Lỗi quyền Rules");
+      });
+    }
+
+    window.tnFirebase = {
+      auth, db,
+      loginGoogle: () => signInWithPopup(auth, provider),
+      saveSharedData: (data) => setDoc(sharedWalletRef, data, { merge: true }),
+      startRealtimeSync
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        console.log("Đã đăng nhập Firebase Auth:", user.email);
+        startRealtimeSync();
       }
     });
   </script>
-  <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import {
-    getAuth,
-    GoogleAuthProvider,
-    signInWithPopup,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import {
-    getFirestore,
-    doc,
-    setDoc,
-    onSnapshot
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyB5d2ij3qTyjgjFrXAl2zLCb2431VBY-MM",
-    authDomain: "tn-wallet-9549f.firebaseapp.com",
-    projectId: "tn-wallet-9549f",
-    storageBucket: "tn-wallet-9549f.firebasestorage.app",
-    messagingSenderId: "303032762408",
-    appId: "1:303032762408:web:023b1abdb45ef92370751d",
-    measurementId: "G-CDS01E5TL3"
-  };
-
-  // Khởi tạo Firebase, Auth và Firestore
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const provider = new GoogleAuthProvider();
-
-  // Trỏ tới 1 document chung duy nhất cho 2 người
-  const sharedWalletRef = doc(db, "wallets", "tn-shared");
-
-  // Gắn ra window để các hàm sẵn có trong file HTML của bạn gọi được
-  window.tnFirebase = {
-    auth,
-    db,
-    loginGoogle: () => signInWithPopup(auth, provider),
-    saveSharedData: (data) => setDoc(sharedWalletRef, data, { merge: true }),
-    listenSharedData: (callback) => {
-      onSnapshot(sharedWalletRef, (snap) => {
-        if (snap.exists()) callback(snap.data());
-      });
-    }
-  };
-
-  // Tự động theo dõi trạng thái đăng nhập
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      console.log("Đã đăng nhập:", user.email);
-    }
-  });
-</script>
 </body>
 </html>
